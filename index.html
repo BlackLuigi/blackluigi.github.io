@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/favicon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7">
+<title>醴陵瓷 · 风铃声学工作台</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1b2a3a; --ink2:#4a5b6d; --ink3:#7b8a99;
+  --line:#dbe2ea; --line2:#e9eef3; --bg:#f2f4f7; --card:#ffffff;
+  --glaze:#e9f0f6; --blue:#2a5f8f; --blue2:#4c82ad; --blue-soft:#eaf2f9;
+  --clay:#a2552f; --ok:#2f6f52; --warn:#8a5a1a;
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --shadow:0 1px 2px rgba(27,42,58,.04), 0 3px 12px rgba(27,42,58,.05);
+  --tabbar-h:58px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:400;line-height:1.65;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(42,95,143,.3)}
+a:hover{border-bottom-color:var(--blue)}
+h1,h2,h3{font-family:var(--serif)}
+button{font-family:inherit;color:inherit}
+
+/* ============ 顶栏 ============ */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(242,244,247,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1200px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;height:56px}
+.brand{display:flex;flex-direction:column;justify-content:center;line-height:1.25;white-space:nowrap}
+.brand b{font-family:var(--serif);font-size:18px;font-weight:900;letter-spacing:.4px}
+.brand span{font-size:11px;color:var(--ink3);letter-spacing:.4px}
+.tabs{display:flex;gap:4px;margin-left:6px}
+.tabbtn{appearance:none;border:0;background:none;padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tabbtn:hover{background:#e8eef4;color:var(--ink)}
+.tabbtn.on{background:var(--blue);color:#fff;font-weight:500}
+.util{margin-left:auto;display:flex;align-items:center;gap:6px}
+.ubtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:8px;height:32px;padding:0 10px;font-size:12.5px;color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.ubtn:hover:not(:disabled){border-color:var(--blue2);color:var(--blue)}
+.ubtn:disabled{opacity:.36;cursor:default}
+.savehint{font-size:11.5px;color:var(--ink3);margin-right:4px;white-space:nowrap}
+.tabbar{display:none}
+
+main{max-width:1200px;margin:0 auto;padding:14px 18px 60px}
+section.tab{display:none}
+section.tab.on{display:block}
+section.subtab{display:none}
+section.subtab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin:0 0 10px;font-weight:700;letter-spacing:.3px}
+.card h4{font-size:13px;color:var(--ink3);margin:14px 0 6px;font-weight:500}
+.lead{font-size:13.5px;color:var(--ink2);margin:2px 0 10px;max-width:920px}
+.lead-sm{font-size:12.5px;color:var(--ink3);margin:-4px 0 12px;max-width:920px}
+.hint{font-size:12px;color:var(--ink3);line-height:1.55;margin-top:3px}
+
+/* ============ 按钮 ============ */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;min-height:38px;padding:0 14px;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn:hover:not(:disabled){border-color:var(--blue2);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.btn.primary:hover:not(:disabled){background:#24527c;border-color:#24527c;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink2)}
+.btn.sm{min-height:32px;padding:0 11px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--clay);border-color:#e3c3b3;background:#fff}
+.btn.danger:hover:not(:disabled),.btn.danger.armed{background:var(--clay);border-color:var(--clay);color:#fff}
+.btn.primary.playing{background:#1f4a72}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ============ 通用表单 ============ */
+.field{margin-bottom:12px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.field label b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);height:26px;margin:0}
+select,input[type=number],input[type=text]{width:100%;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;font-family:var(--sans);font-size:13.5px;background:#fff;color:var(--ink)}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px}
+.pill2{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink2);font-family:var(--sans);white-space:nowrap;min-height:34px}
+.pill2:hover{border-color:var(--blue);color:var(--blue)}
+.pill2.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+
+/* ============ 工作台：风格条 ============ */
+.stylebar{margin-bottom:10px}
+.stylepills{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.stylepills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 13px;text-align:left;cursor:pointer;font-size:13.5px;line-height:1.3;color:var(--ink);max-width:240px}
+.pill small{display:block;font-size:11px;color:var(--ink3);margin-top:2px;font-weight:400}
+.pill:hover{border-color:var(--blue2)}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill.on small{color:rgba(255,255,255,.78)}
+.pill.add{border-style:dashed;color:var(--ink2)}
+.style-summary{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:2px}
+.ss-name{font-weight:600;color:var(--ink);margin-right:8px}
+.ss-kv{display:inline-block;margin-right:12px}
+.style-more{margin-top:2px;font-size:12.5px;color:var(--ink2)}
+.style-more summary{cursor:pointer;color:var(--blue);width:max-content}
+.det-grid{display:grid;gap:4px;margin-top:6px;font-size:12.5px}
+.det-grid b{color:var(--ink);margin-right:6px}
+
+/* ============ 生成器（可折叠） ============ */
+.gencard{padding:0;margin-bottom:12px;overflow:hidden}
+.gencard > summary{cursor:pointer;padding:11px 16px;font-size:13.5px;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gencard > summary::-webkit-details-marker{display:none}
+.gencard > summary:before{content:'▸';color:var(--blue);font-size:12px}
+.gencard[open] > summary:before{content:'▾'}
+.gencard > summary .hint{font-weight:400;margin:0}
+.genbody{padding:4px 16px 16px;border-top:1px solid var(--line2)}
+.genbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-items:start}
+.genbox .field{margin-bottom:0}
+.genbox .span2{grid-column:span 2}
+.genbox .spanall{grid-column:1/-1}
+.genbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ============ 工作台：三块栅格 ============ */
+.wsgrid{display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-areas:"stage side" "list side";gap:14px;align-items:start}
+.stagecard{grid-area:stage;padding:10px 12px 12px}
+.sidecard{grid-area:side;position:sticky;top:70px;max-height:calc(100vh - 84px);overflow:auto}
+.listcard{grid-area:list}
+#stage{width:100%;height:380px;display:block;cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage.unlock{touch-action:none;cursor:grab}
+#stage.unlock.grabbing{cursor:grabbing}
+.tscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#sheetWrap{overscroll-behavior-x:contain}
+#modeTable{min-width:430px}
+#sheetWrap>table{min-width:620px}
+#wave{width:100%;height:148px;display:block;margin-top:8px;border-radius:10px;background:linear-gradient(180deg,#f7fafc,#e8f0f7)}
+.transport{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.bpmbox{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
+.bpmbox input{width:116px}
+.spacer{flex:1 1 auto}
+.stagehint{font-size:12px;color:var(--ink3);text-align:center;margin-top:6px}
+
+/* ============ 检查面板（选中单元） ============ */
+.sidehead{display:flex;align-items:center;justify-content:space-between;font-family:var(--serif);font-weight:700;font-size:15px;margin-bottom:10px}
+.sheet-close{display:none}
+.empty{font-size:13px;color:var(--ink2)}
+.empty b{display:block;font-size:14px;color:var(--ink);margin-bottom:6px}
+.empty ul{margin:0;padding-left:18px}
+.empty li{margin-bottom:4px}
+.insp-top{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.insp-top .idx{flex:0 0 auto;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:13px}
+.insp-note{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.insp-note b{font-family:var(--serif);font-size:23px;line-height:1.1}
+.insp-note .hz{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.insp-sub{font-size:12px;color:var(--ink3);margin-top:2px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.btnrow .btn{flex:1 1 0;min-width:68px;padding:0 8px}
+.sl{display:block;margin-bottom:4px}
+.sl span{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+.sl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.insp-row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.insp-row .lab{font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;flex-wrap:wrap}
+.seg button{appearance:none;border:0;background:transparent;padding:4px 11px;font-size:12.5px;color:var(--ink2);cursor:pointer;min-height:30px}
+.seg button + button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--blue);color:#fff;font-weight:500}
+.seg.wrap button + button{border-left:0}
+.palette{max-height:186px;overflow:auto;border:1px solid var(--line2);border-radius:10px;padding:8px;background:#fafbfd;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.mchip{appearance:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 8px;font-size:12.5px;cursor:pointer;background:#fff;color:var(--ink2);display:inline-flex;align-items:center;gap:5px;min-height:30px;line-height:1.3}
+.mchip i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.14);flex:0 0 auto}
+.mchip:hover{border-color:var(--blue2);color:var(--blue)}
+.mchip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+.insp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* ============ 编组清单 ============ */
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.listhead h3{font-size:16px;margin:0}
+.listhead h3 span{font-weight:400;font-size:12.5px;color:var(--ink3);font-family:var(--sans)}
+.listtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.unitlist{display:flex;flex-direction:column;gap:6px;max-height:330px;overflow:auto;padding:2px}
+.urow{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 10px;cursor:pointer;min-height:40px;font-size:13px}
+.urow:hover{border-color:var(--blue2)}
+.urow.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 2px rgba(42,95,143,.12)}
+.uidx{min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:6px;background:#eef3f8;color:var(--blue);font-size:11.5px;font-weight:700;flex:0 0 auto}
+.udot{flex:0 0 auto;display:flex}
+.udot i{display:block;width:12px;height:12px;border-radius:50%;border:1px solid}
+.unote{font-family:var(--serif);font-weight:700;font-size:15px;min-width:36px}
+.ufreq{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:62px}
+.umeta{font-size:12px;color:var(--ink2);flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.listfoot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* ============ 调音台 / 结果卡 ============ */
+.grid2{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--glaze);border-radius:11px;padding:10px 12px;border:1px solid #d5e2ee}
+.stat .k{font-size:12px;color:var(--ink2)}
+.stat .v{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:500;color:var(--ink2);margin-left:3px}
+.stat .n{font-size:11.5px;color:var(--ink2);line-height:1.45}
+.stat.hl{background:#fff6ee;border-color:#f0dcc8}
+.stat.hl .v{color:var(--clay)}
+.linkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px}
+.linkstat{font-size:12.5px;color:var(--ink2);flex:1 1 160px}
+
+/* ============ 表格 / 文本通用 ============ */
+table{width:100%;border-collapse:collapse;font-size:13px}
+#matTable td:nth-child(2){white-space:nowrap}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-weight:500;color:var(--ink2);font-size:12px;letter-spacing:.2px;background:#f7f9fb;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.main td{background:#eef5fb}
+.tip{font-size:12.5px;color:var(--warn);background:#fbf6ec;border-left:3px solid #d9b26a;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{font-size:12.5px;color:var(--ok);background:#eff7f2;border-left:3px solid #79b394;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid2>*,.two-col>*,.big>*,.genbox>*,.wsgrid>*{min-width:0}
+ul.tight{margin:6px 0 0;padding-left:18px}
+ul.tight li{margin-bottom:5px;font-size:13.5px}
+ol.tight{margin:6px 0 0;padding-left:20px}
+ol.tight li{margin-bottom:6px;font-size:13.5px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);background:#fff;margin-right:4px;white-space:nowrap;font-family:var(--sans);vertical-align:middle}
+.tag.b{border-color:#bcd3e6;color:var(--blue);background:#f1f7fc}
+.tag.g{border-color:#b9d8c6;color:var(--ok);background:#f0f8f3}
+.tag.w{border-color:#e4c98e;color:var(--warn);background:#fcf7ea}
+.tag.r{border-color:#e3b7a4;color:var(--clay);background:#fbf1ec}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+pre.code{background:#16212d;color:#e3ebf2;border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.65;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+.refs li{font-size:12.8px;color:var(--ink2);margin-bottom:7px;line-height:1.6}
+.refs b{color:var(--ink);font-weight:500}
+.refs a{word-break:break-all}
+.diagram{width:100%;max-width:520px;display:block;margin:4px auto}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0}
+.checkline{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-bottom:6px}
+.checkline i{flex:0 0 auto;width:16px;height:16px;border:1.5px solid var(--blue2);border-radius:4px;margin-top:3px}
+.tbar{display:grid;grid-template-columns:52px 1fr 34px;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);margin-bottom:5px}
+.tbar .track{height:8px;background:#e6edf3;border-radius:99px;overflow:hidden}
+.tbar .fill{height:100%;background:linear-gradient(90deg,#4c82ad,#2a5f8f);border-radius:99px}
+.tbar .v{text-align:right;font-variant-numeric:tabular-nums}
+#chart{max-width:680px}
+footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);font-size:12px}
+
+/* ============ 资料子页签 ============ */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.subpill{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--ink2);cursor:pointer;min-height:36px}
+.subpill:hover{border-color:var(--blue2);color:var(--blue)}
+.subpill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+
+/* ============ Toast ============ */
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#1f2d3c;color:#fff;font-size:13px;padding:9px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.22);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{appearance:none;border:0;background:none;color:#9ecbff;font-weight:600;font-size:13px;cursor:pointer;padding:0;flex:0 0 auto}
+
+/* ============ 响应式（手机 / 窄屏） ============ */
+@media(max-width:980px){
+  .topbar-in{height:50px;padding:0 14px;gap:8px}
+  .brand span{display:none}
+  .brand b{font-size:16.5px}
+  .tabs{display:none}
+  .savehint{display:none}
+  .ubt{display:none}
+  .ubtn{padding:0 9px;height:34px;font-size:15px}
+  main{padding:10px 12px calc(var(--tabbar-h) + 26px)}
+  .card{padding:13px 14px;border-radius:13px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:60}
+  .tabbar button{flex:1 1 0;appearance:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink3);cursor:pointer;padding:0;line-height:1.2}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button.on{background:transparent;color:var(--blue);font-weight:600}
+  .toast{bottom:calc(var(--tabbar-h) + 16px)}
+  .btn{min-height:42px}
+  .btn.sm{min-height:36px}
+  .seg button{min-height:36px;padding:4px 13px}
+  .mchip{min-height:36px;padding:4px 12px 4px 9px}
+  .urow{min-height:48px;flex-wrap:wrap;row-gap:0}
+  .umeta{flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;font-size:11.5px;color:var(--ink3);line-height:1.4;margin-top:-1px}
+  .pill2{min-height:38px}
+
+  .wsgrid{display:block}
+  .listcard{margin-top:12px}
+  #stage{height:252px}
+  #wave{height:60px}
+  .gencard > summary .hint{display:none}
+  .big-fixed{position:sticky;top:50px;z-index:24;background:var(--bg);margin:0 -12px 8px;padding:8px 12px 9px;border-bottom:1px solid var(--line)}
+  .big.big-fixed{gap:6px;margin-bottom:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .big-fixed .stat{padding:7px 8px}
+  .big-fixed .stat .k{font-size:10.5px;line-height:1.3}
+  .big-fixed .stat .v{font-size:19px}
+  .big-fixed .stat .v small{font-size:10px}
+  .big-fixed .stat .n{font-size:10.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .big.big-fixed .stat:last-child{grid-column:auto}
+  /* 检查面板 → 底部抽屉 */
+  .sidecard{position:fixed;left:0;right:0;bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom,0px));top:auto;z-index:50;margin:0;border-radius:18px 18px 0 0;max-height:68vh;overflow:auto;transform:translateY(115%);transition:transform .26s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 34px rgba(15,30,45,.25);padding:8px 16px 18px;visibility:hidden}
+  .sidecard.open{transform:translateY(0);visibility:visible}
+  .sidecard:before{content:'';display:block;width:38px;height:4px;border-radius:99px;background:#d5dde5;margin:0 auto 8px}
+  .sheet-close{display:inline-flex!important}
+  .grid2{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .big{grid-template-columns:1fr 1fr}
+  .big .stat:last-child{grid-column:1/-1}
+  .stat .v{font-size:22px}
+  .stylepills{margin:0 -12px;padding-left:12px;padding-right:12px}
+  .genbox{grid-template-columns:1fr 1fr}
+  .genbox .span2{grid-column:span 2}
+  .unitlist{max-height:300px}
+  table{font-size:12.5px}
+  th,td{padding:6px 6px}
+  .kv{grid-template-columns:1fr;gap:0}
+  .kv dt{margin-top:6px}
+}
+@media(max-width:700px){
+  #matTable{min-width:760px}
+  #matTable th{white-space:nowrap}
+  #matTable td:nth-child(7){min-width:150px}
+  #matTable td:nth-child(8){min-width:150px}
+}
+
+/* ---- v2.1 自绘选择器（替代原生 select，应用内 WebView 也能列出全部选项） ---- */
+.pickbtn{appearance:none;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:13.5px;color:var(--ink);text-align:left;cursor:pointer}
+.pickbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pickbtn i{font-style:normal;color:var(--blue);font-size:12.5px;flex:0 0 auto;font-weight:500}
+.pickbtn:hover{border-color:var(--blue2)}
+.pickbtn:active{background:var(--blue-soft)}
+.pillrow.tight{gap:6px}
+.pillrow.tight .pill2{padding:5px 10px;font-size:12.5px;min-height:31px}
+.pickmask{position:fixed;inset:0;z-index:80;background:rgba(15,30,50,.45);display:none;align-items:flex-end;justify-content:center}
+.pickmask.open{display:flex}
+.pickbox{background:#fff;width:min(560px,100%);max-height:84vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pickhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 6px;font-size:15px;color:var(--ink)}
+.pickhead{flex:0 0 auto}
+.xbtn{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;color:var(--ink2);cursor:pointer;font-family:var(--sans);flex:0 0 auto}
+.picktabs{padding:2px 14px 8px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:0 0 auto}
+.picktabs .pill2{flex:0 0 auto}
+.picklist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 12px 16px;display:grid;grid-template-columns:1fr;gap:6px}
+.pickitem{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;font-family:var(--sans);font-size:14px;color:var(--ink);cursor:pointer;line-height:1.4}
+.pickitem b{font-weight:500}
+.pickitem small{font-size:11.5px;color:var(--ink3)}
+.pickitem.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.pickitem.on small{color:var(--blue2)}
+.pickitem:active{background:#eef3f8}
+@media(min-width:700px){
+  .pickmask{align-items:center}
+  .pickbox{border-radius:16px;max-height:80vh}
+}
+@media(max-width:700px){
+  #baseHz,#maxHz{font-size:16px}
+}
+
+#sheetWrap th,#sheetWrap td{padding-left:6px;padding-right:6px}
+
+/* 排版锁 / 两步确认 */
+.pill.arm{background:#fff1e8!important;border-color:#c2410c!important;color:#9a3412!important}
+.pill.arm small{color:#9a3412!important}
+.btn.arm{background:#fff1e8!important;border-color:#c2410c!important;color:#9a3412!important}
+#moveLock.on{background:#fff1e8;border-color:#c2410c;color:#9a3412}
+@media(max-width:980px){ .two-col{grid-template-columns:minmax(0,1fr)} .sidecard{max-height:64vh} }
+
+/* v2.2 调音台公式折叠 + 手机结果置顶 */
+.tunemore{margin:0 0 10px;font-size:12.5px;color:var(--ink2)}
+.tunemore summary{cursor:pointer;color:var(--blue);font-size:12.5px;width:max-content;max-width:100%;list-style:none}
+.tunemore summary::-webkit-details-marker{display:none}
+.tunemore[open] summary{margin-bottom:2px}
+
+.swhint{display:none;font-size:11.5px;color:var(--blue2);margin:5px 0 0}
+@media(max-width:980px){ .swhint{display:block} }
+
+/* ---- 材质混编方向卡 ---- */
+.mixbody{padding:2px 16px 14px}
+.mixdesc{font-size:13px;color:var(--ink2);line-height:1.7;margin:9px 0 6px}
+.mixprev{font-size:13px;color:var(--ink);background:var(--blue-soft);border-radius:9px;padding:8px 11px;margin:6px 0 10px;line-height:1.6}
+.mixrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mixrow .btn:disabled{opacity:.55}
+@media(max-width:700px){
+  .mixcard > summary .hint{display:inline;font-weight:400}
+  #mixDirs .pill2{font-size:12.5px;min-height:31px;padding:5px 10px}
+}
+
+/* ---- v2.3 材质混编方向（常驻卡片：一点就是换好，不用再按套用） ---- */
+.mixcard2{padding:12px 16px 14px}
+.mixhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+.mixhead b{font-size:14.5px;color:var(--ink);font-weight:600}
+.mixhead .hint{margin:0}
+.mixcard2 .mixdesc{margin:6px 0 4px}
+.mixstate{font-size:12.5px;line-height:1.6;border-radius:9px;padding:7px 10px;margin:4px 0 0}
+.mixstate.ok{background:var(--blue-soft);color:var(--blue)}
+.mixstate.warn{background:#fff6e8;color:#9a3412}
+.mixcard2 .pill2{font-size:12.5px;min-height:32px;padding:5px 11px}
+
+/* 乐器形态：风铃（主）/ 编磬 */
+.formbar{display:flex;flex-direction:column;gap:7px;margin:0 0 6px}
+.formpills{display:flex;gap:8px}
+.fp{flex:1;appearance:none;border:1px solid var(--line);background:#f7fafc;border-radius:11px;padding:8px 11px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink2);text-align:left;cursor:pointer;line-height:1.25}
+.fp i{display:block;font-style:normal;font-weight:400;font-size:11px;color:var(--ink3);margin-top:3px}
+.fp.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.fp.on i{color:#d9e8f5}
+.formhint{font-size:12px;line-height:1.65;color:var(--ink2);background:#f4f8fb;border:1px solid #e0e9f0;border-radius:9px;padding:7px 9px}
+.formhint b{color:var(--ink)}
+
+.sweeprow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sweeplabel{font-size:12px;color:var(--ink3)}
+.beatleds{display:inline-flex;gap:5px;align-items:center;margin-left:2px}
+.beatleds i{width:8px;height:8px;border-radius:50%;background:#cfd9e3;display:inline-block;transition:background .08s,transform .08s}
+.beatleds i.on{background:var(--blue);transform:scale(1.3)}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <b>醴陵瓷 · 风铃声学工作台</b>
+      <span>风铃为主 · 编磬同台 · 可手敲 · 可按谱</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tabbtn on" data-t="workshop">工作台</button>
+      <button class="tabbtn" data-t="tune">调音台</button>
+      <button class="tabbtn" data-t="sheet">制样表</button>
+      <button class="tabbtn" data-t="mat">材料库</button>
+      <button class="tabbtn" data-t="lit">资料</button>
+    </nav>
+    <div class="util">
+      <span class="savehint" id="saveState">自动保存</span>
+      <button class="ubtn" id="btnUndo" title="撤销 (Ctrl+Z)" disabled><span>↶</span><span class="ubt">撤销</span></button>
+      <button class="ubtn" id="btnRedo" title="重做 (Ctrl+Shift+Z)" disabled><span>↷</span><span class="ubt">重做</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 工作台 ================= -->
+<section class="tab on" id="tab-workshop">
+  <div class="stylebar">
+    <div class="stylepills" id="stylePills"></div>
+    <div class="style-summary" id="styleSummary"></div>
+    <details class="style-more" id="styleMore">
+      <summary>模板说明</summary>
+      <div id="styleDetail"></div>
+    </details>
+  </div>
+
+  <div class="card mixcard2" id="mixCard">
+    <div class="mixhead"><b>材质混编方向</b><span class="hint" id="mixNow">—</span></div>
+    <div class="pillrow tight" id="mixDirs" style="margin:7px 0 3px"></div>
+    <div class="mixdesc" id="mixDesc"></div>
+    <div class="mixstate" id="mixState"></div>
+  </div>
+  <details class="card gencard" id="genDetails">
+    <summary>自定音域生成器 <span class="hint">选调式、音域、材质方案，生成一套新编组——不会改动你现在的排列，除非你点「生成」</span></summary>
+    <div class="genbody">
+      <div class="genbox">
+        <div class="field spanall"><label>调式</label>
+          <div class="pillrow" id="gScaleRow">
+            <button type="button" class="pill2 on" data-v="5">五声（宫商角徵羽）</button>
+            <button type="button" class="pill2" data-v="6a">六声 · 加清角</button>
+            <button type="button" class="pill2" data-v="6b">六声 · 加变宫</button>
+            <button type="button" class="pill2" data-v="7">七声清乐</button>
+            <button type="button" class="pill2" data-v="7y">七声雅乐</button>
+            <button type="button" class="pill2" data-v="7z">七声燕乐</button>
+            <button type="button" class="pill2" data-v="12">十二平均律</button>
+          </div></div>
+        <div class="field spanall"><label>宫音（主音）· 点一个</label>
+          <div class="pillrow tight" id="gBaseRow"></div></div>
+        <div class="field"><label>最低音</label>
+          <button type="button" class="pickbtn" id="gLowBtn"><span id="gLowName">—</span><i>选择 ▾</i></button></div>
+        <div class="field"><label>最高音</label>
+          <button type="button" class="pickbtn" id="gHighBtn"><span id="gHighName">—</span><i>选择 ▾</i></button></div>
+        <div class="field"><label>材质方案</label>
+          <button type="button" class="pickbtn" id="gPlanBtn"><span id="gPlanName">—</span><i>选择 ▾</i></button></div>
+        <div class="field"><label>瓷片壁厚 h <b><span id="gHShow">4.5</span> mm</b></label>
+          <input type="range" id="gH" min="2" max="10" step="0.5" value="4.5">
+          <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div></div>
+        <div class="field"><label>整体尺寸倍率 <b><span id="gMShow">1.00</span>×</b></label>
+          <input type="range" id="gMul" min="0.7" max="1.4" step="0.01" value="1">
+          <div class="hint">整组等比缩放：音阶关系不变，音高随尺寸整体移动（片 f∝1/倍率²，放大 1.2× ≈ 降 6 个半音），用来适配工坊尺寸上限。</div></div>
+        <div class="field spanall genbtns">
+          <button class="btn primary" id="gGo">按这个音域生成新编组</button>
+          <button class="btn ghost" id="gApply">套用到当前编组（保留材质顺序）</button>
+          <span class="hint" id="gPreview" style="margin:0"></span>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="wsgrid">
+    <div class="card stagecard">
+      <div class="formbar">
+        <div class="formpills" id="formPills">
+          <button type="button" class="fp on" data-form="chime">🎐 风铃<i>悬线吊挂 · 打击乐声部（默认）</i></button>
+          <button type="button" class="fp" data-form="qing">编磬<i>木架短钩 · 槌击定音</i></button>
+        </div>
+        <div class="formhint" id="formHint">—</div>
+        <div class="sweeprow" id="sweepRow">
+          <span class="sweeplabel">演奏员手法：</span>
+          <button type="button" class="btn sm" id="btnSweepUp">扫奏 ↑ 由低到高</button>
+          <button type="button" class="btn sm" id="btnSweepDown">扫奏 ↓ 由高到低</button>
+        </div>
+        <button type="button" class="btn sm" id="btnQingAll" style="display:none;align-self:flex-start">一键换成全套磬片（金属/竹木换醴陵瓷，可撤销）</button>
+      </div>
+      <canvas id="stage"></canvas>
+      <div class="transport">
+        <button class="btn primary" id="btnPlay">▶ 自动演示</button>
+        <button class="btn" id="btnStop">■ 停止</button>
+        <label class="bpmbox">速度 <b id="bpmShow" style="font-variant-numeric:tabular-nums">112</b> bpm
+          <input type="range" id="bpm" min="48" max="150" step="1" value="112"></label>
+        <span class="beatleds" id="beatLeds" title="拍点灯：4 拍一循环，跟着速度和音频时钟亮（不是装饰）" aria-label="拍点"><i></i><i></i><i></i><i></i></span>
+        <span class="spacer"></span>
+        <button class="btn sm" id="moveLock" aria-pressed="false" title="锁住排版，手滑不会把风铃拖走">🔒 排版已锁</button>
+        <button class="btn sm" id="trDown">♭ 降半音</button>
+        <button class="btn sm" id="trUp">♯ 升半音</button>
+      </div>
+      <canvas id="wave"></canvas>
+      <div class="stagehint" id="stageHint">点一件 = 选中并敲响（不会挪位）· 要挪位置先点「🔒 排版已锁」· 键盘 1–9 = 快速敲 · 所有改动可撤销</div>
+    </div>
+
+    <aside class="card sidecard" id="inspectorCard">
+      <div class="sidehead"><span>选中单元</span><button class="btn sm ghost sheet-close" id="inspClose">收起 ▾</button></div>
+      <div id="editor"></div>
+    </aside>
+
+    <div class="card listcard">
+      <div class="listhead">
+        <h3>当前编组 <span id="unitCount"></span></h3>
+        <div class="listtools">
+          <button class="btn sm" id="addPlate">＋ 瓷片</button>
+          <button class="btn sm" id="addTube">＋ 管</button>
+          <button class="btn sm" id="addBar">＋ 条</button>
+          <button class="btn sm" id="addCopy">＋ 复制</button>
+          <button class="btn sm ghost" id="btnEven" title="把所有单元均匀排开并复位高度">均分</button>
+          <button class="btn sm ghost" id="btnScatter" title="随机错落排布">散排</button>
+          <button class="btn sm ghost" id="btnRearrange">按风格重排</button>
+        </div>
+      </div>
+      <div id="unitList" class="unitlist"></div>
+      <div class="listfoot">
+        <button class="btn sm" id="dlDesign">导出设计表 CSV</button>
+        <button class="btn sm danger" id="btnClear">清空编组</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 调音台 ================= -->
+<section class="tab" id="tab-tune">
+  <details class="tunemore">
+    <summary>公式与口径（薄板 Kirchhoff 圆板理论）▾</summary>
+    <p class="lead">输入一片自由边界圆瓷片（或玻璃片）的材料与尺寸，得到它的模态频率表：(2,0) 是敲边缘的主音，(0,1) 是敲正中的中心音；椭圆化 ε 给出侧鼓音（双音）。</p>
+    <p class="lead-sm">薄板 Kirchhoff 理论：<span class="mono">f = λ²/(2πa²)·h·√(E / 12ρ(1−ν²))</span>，λ² 为自由圆板特征值（按泊松比插值，由 Bessel 特征方程数值求解）。</p>
+  </details>
+
+  <div class="card linkbar">
+    <button class="btn sm" id="tuneFromSel">← 从工作台选中件导入</button>
+    <span class="linkstat" id="tuneStatus">自由试算 · 不影响工作台</span>
+    <button class="btn sm ghost" id="tuneWrite" disabled>写回工作台这一片</button>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>输入</h3>
+      <div class="field">
+        <label>材料 <b style="font-weight:400;color:var(--ink3);font-size:11.5px" id="matCountInline"></b></label>
+        <button type="button" class="pickbtn" id="matPick"><span id="matPickName">—</span><i>换材料 ▾</i></button>
+        <div class="hint" id="matNote"></div>
+      </div>
+      <div class="field">
+        <label>半径 a <b><span id="va">80</span> mm</b></label>
+        <input type="range" id="ra" min="20" max="220" step="1" value="80">
+      </div>
+      <div class="field">
+        <label>壁厚 h <b><span id="vh">5.0</span> mm</b></label>
+        <input type="range" id="rh" min="1" max="20" step="0.1" value="5">
+      </div>
+      <div class="field">
+        <label>椭圆化 ε = 1 − 短轴/长轴 <b><span id="ve">0.25</span></b></label>
+        <input type="range" id="re" min="0" max="0.6" step="0.01" value="0.25">
+        <div class="hint">0 = 正圆（单音）；越大越"合瓦"。侧音 = 主音 ×(1+κ·ε)·(1+δh)。</div>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn sm ghost" id="setMinor">一键：侧音 = 小三度</button>
+          <button class="btn sm ghost" id="setMajor">一键：侧音 = 大三度</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>劈裂系数 κ <b><span id="vk">0.33</span></b></label>
+        <input type="range" id="rk" min="0.1" max="0.6" step="0.01" value="0.33">
+        <div class="hint">默认 0.33：按椭圆环（长短轴 2:1）实测 1561→1815 Hz 反推，κ≈0.326。建议用两片试样标定成自己的值。</div>
+      </div>
+      <div class="field">
+        <label>两侧壁厚差 δh <b><span id="vd">0</span> %</b></label>
+        <input type="range" id="rd" min="-20" max="20" step="1" value="0">
+        <div class="hint">侧向加厚 → 侧鼓音升高（f∝h）。</div>
+      </div>
+      <div class="field">
+        <label>弧度修正 k<sub>弧</sub> <b><span id="vka">1.00</span></b></label>
+        <input type="range" id="rka" min="1" max="1.8" step="0.01" value="1">
+        <div class="hint">弧面比平板刚度大、频率更高，但增大多少与弧高有关，本页不给理论值。先按 1.00 平板算，做出 0 / 5 / 10 mm 弧高试样后把实测比填进来。</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="big">
+        <div class="stat"><div class="k">主音 · (2,0) 敲边缘</div><div class="v" id="oMain">—</div><div class="n" id="oMainN">—</div></div>
+        <div class="stat"><div class="k">中心音 · (0,1) 敲正中</div><div class="v" id="oMid">—</div><div class="n" id="oMidN">—</div></div>
+        <div class="stat hl"><div class="k">侧鼓音 · 双音（敲两侧）</div><div class="v" id="oSide">—</div><div class="n" id="oSideN">—</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>这片材料的音色画像</h3>
+        <div id="timbreBars"></div>
+        <div class="hint" id="timbreDesc" style="margin-top:4px"></div>
+      </div>
+      <div class="card">
+        <h3>模态频率表</h3>
+        <table id="modeTable">
+          <thead><tr><th>模态</th><th>振型</th><th class="num">λ²</th><th class="num">频率 / Hz</th><th class="num">相对主音</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="swhint">← 表格可左右滑动，看全 5 列 →</div>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn sm" id="playMain">▶ 试听主音</button>
+          <button class="btn sm" id="playMid">▶ 试听中心音</button>
+          <button class="btn sm" id="playBoth">▶ 试听双音（先正鼓后侧鼓）</button>
+        </div>
+        <svg id="chart" viewBox="0 0 680 190" class="diagram"></svg>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>敏感度（做样时先盯这两个数）</h3>
+        <div class="kv" id="sens"></div>
+        <div class="tip" id="tipBox"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 制样表 ================= -->
+<section class="tab" id="tab-sheet">
+  <p class="lead">选一组音阶，工作台按「调音台」当前材料反推每一片需要的尺寸（固定壁厚求半径，或固定半径求厚度——只针对圆瓷片），并算出把侧鼓音做到"小三度 / 大三度"各需要多少椭圆化量 ε。可下载 CSV，拿去给工坊打样。</p>
+  <div class="card">
+    <div class="two-col">
+      <div>
+        <div class="field"><label>音阶</label>
+          <div class="pillrow" id="scaleRow">
+            <button type="button" class="pill2 on" data-v="5">五声</button>
+            <button type="button" class="pill2" data-v="6a">六声·加清角</button>
+            <button type="button" class="pill2" data-v="6b">六声·加变宫</button>
+            <button type="button" class="pill2" data-v="7">七声清乐</button>
+            <button type="button" class="pill2" data-v="7y">七声雅乐</button>
+            <button type="button" class="pill2" data-v="7z">七声燕乐</button>
+            <button type="button" class="pill2" data-v="12">十二平均律</button>
+          </div></div>
+        <div class="field"><label>起始音（宫 / 主音）· 点一个音名</label>
+          <div class="pillrow tight" id="baseRow"></div></div>
+        <div class="field"><label>八度（2 最低沉，7 最尖）</label>
+          <div class="pillrow tight" id="octRow"></div></div>
+        <div class="field"><label>或：直接填宫音频率（Hz，留空 = 用上面音名+八度）</label>
+          <input type="number" id="baseHz" inputmode="decimal" step="0.01" min="20" max="20000" placeholder="例如 261.63 = C4，220 = A3">
+        </div>
+        <div class="field"><label>音域上限（Hz，可留空）</label>
+          <input type="number" id="maxHz" inputmode="decimal" step="1" min="20" max="30000" placeholder="例如 1200：只保留 ≤ 1200 Hz 的音">
+        </div>
+        <div class="field"><label>反推方式</label>
+          <div class="pillrow" id="modeRow">
+            <button type="button" class="pill2 on" data-v="h">固定壁厚 h → 求半径 a</button>
+            <button type="button" class="pill2" data-v="a">固定半径 a → 求厚度 h</button>
+          </div></div>
+        <div class="hint" id="sheetParams" style="margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="genSheet">重新生成</button>
+          <button class="btn ghost" id="dlSheet">下载 CSV</button>
+        </div>
+        <div class="hint" style="margin-top:8px">烧成收缩不在公式里。成瓷后尺寸 = 生坯尺寸×(1−收缩率)，当前收缩率：<b id="shrinkShow">0%</b>（在「材料库」页可调）。</div>
+      </div>
+      <div>
+        <div class="ok" id="sheetNote">—</div>
+        <div id="sheetWrap" style="overflow:auto"></div>
+        <div class="swhint">← 表格可左右滑动，看全所有列 →</div>
+        <div class="hint" id="sheetTip"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 材料库 ================= -->
+<section class="tab" id="tab-mat">
+  <p class="lead">当前 <b id="matCount">—</b> 种材质，各带 E / ρ / ν、余音 t60（按 440 Hz 标定）和音色描述。余音按文献损耗因子 η 换算：T60 = 2.2 / (f·η)，同一材质音越低余音越长、高次泛音一闪就没。带 * 的参数是估计值或文献典型值，做样前请拿自家同批次料敲一下、用右侧的反推器算出 E 再替换。<b>点任意一行</b>会把该材料填进「调音台」。</p>
+
+  <div class="card">
+    <div class="insp-row" style="margin-top:0">
+      <span class="lab">筛选</span>
+      <div class="seg wrap" id="matFilterRow">
+        <button data-cat="all" class="on">全部</button>
+        <button data-cat="陶瓷">陶瓷</button>
+        <button data-cat="玻璃">玻璃</button>
+        <button data-cat="金属">金属</button>
+        <button data-cat="木材">木材</button>
+        <button data-cat="竹材">竹材</button>
+        <button data-cat="其他">其他</button>
+      </div>
+      <span class="hint" style="margin:0" id="matShowCount"></span>
+    </div>
+    <div style="overflow:auto;margin-top:8px">
+      <table id="matTable">
+        <thead><tr><th>材料</th><th>类</th><th class="num">E / GPa</th><th class="num">ρ</th><th class="num">ν</th><th class="num">t60@440 / s</th><th>听感</th><th>出处 / 备注</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="swhint">← 表格可左右滑动，看「听感」和「出处」 →</div>
+    <p class="hint" style="margin-top:8px">t60@440 = 440 Hz 处衰减 60 dB 的余音时长（按文献损耗因子 η 换算的估计，不是本批实测）：金属管 8–12 s、瓷/玻璃 4–5 s、石英玻璃 14 s、竹 0.9 s、木 0.5–0.9 s、低温陶 0.35 s。实际音高下：t60(f) ≈ t60@440 × 440 / f；E/ρ/ν 后带 * 的在“出处”栏注明为估计。</p>
+  </div>
+
+  <div class="two-col" style="margin-top:14px">
+    <div class="card">
+      <h3>改参数 / 反推 E</h3>
+      <h4>当前材料可覆盖的参数（改完调音台跟着变）</h4>
+      <div id="matEdit"></div>
+      <div class="field"><label>烧成收缩率 <b><span id="vsh">0</span> %</b></label>
+        <input type="range" id="rsh" min="0" max="18" step="0.5" value="0">
+        <div class="hint">日用瓷/炻器 1200–1300 ℃ 收缩常在 10%–14%（经验提示，必须用自家泥实测）。</div></div>
+      <div class="ok" id="greenNote"></div>
+      <h4>实测反推（圆片，敲一次就能算）</h4>
+      <p class="hint" style="margin:0 0 8px">公式由 <span class="mono">f = λ²/(2πa²)·h·√(E/12ρ(1−ν²))</span> 反解：<span class="mono">E = 12ρ(1−ν²)·(2π f a² / (λ² h))²</span></p>
+      <div class="two-col" style="gap:10px">
+        <div class="field"><label>实测主音频率 f（Hz）</label><input type="number" id="invF" value="1200" step="1"></div>
+        <div class="field"><label>半径 a（mm）</label><input type="number" id="invA" value="80" step="1"></div>
+        <div class="field"><label>厚度 h（mm）</label><input type="number" id="invH" value="5" step="0.1"></div>
+        <div class="field"><label>密度 ρ（kg/m³）</label><input type="number" id="invRho" value="2400" step="10"></div>
+        <div class="field"><label>泊松比 ν</label><input type="number" id="invNu" value="0.20" step="0.01"></div>
+      </div>
+      <button class="btn" id="doInv" style="margin-top:4px">反推 E</button>
+      <div class="big" style="grid-template-columns:1fr 1fr;margin-top:12px">
+        <div class="stat"><div class="k">反推弹性模量 E</div><div class="v" id="invOut">—</div><div class="n">GPa</div></div>
+        <div class="stat"><div class="k">板中弯曲波速 √(E/12ρ(1−ν²))</div><div class="v" id="invC">—</div><div class="n">m/s</div></div>
+      </div>
+      <div class="hint">测法：悬线挂住圆片（挂在节径端点上），用手机慢动作或频谱 App 录敲击声取主峰；a、h 用卡尺各量三点取平均；ρ 用排水法或称重÷体积。</div>
+    </div>
+
+    <div class="card">
+      <h3>醴陵釉下五彩瓷 vs 景德镇绢云母质瓷</h3>
+      <table>
+        <thead><tr><th style="width:76px">对比项</th><th>醴陵</th><th>景德镇</th></tr></thead>
+        <tbody>
+          <tr><td>原料体系</td><td>优质粘土矿物 + 长石 + 石英（地标坯泥：SiO₂ 64–72%、Al₂O₃ 19–26%、K₂O+Na₂O 3–6%）</td><td>瓷石 + 高岭土二元配方（绢云母–石英–高岭石体系，元代起）</td></tr>
+          <tr><td>烧成</td><td>1370±50 ℃ 还原（釉下彩：素坯上作画→罩透明釉→入窑）</td><td>1280–1330 ℃ 还原（氧化透彻、还原后白里泛青）</td></tr>
+          <tr><td>胎体</td><td>高铝硬质瓷、薄胎高白、致密硬脆</td><td>网络状莫来石 + 较多玻璃相，残留石英少，气孔极少（吸水率≤0.5%）</td></tr>
+          <tr><td>"声如磬"的来由</td><td>瓷化程度高、气孔极少；薄胎 + 高温 → 硬、脆、余音长</td><td>同上：瓷化好、结构致密 → 击之"金石声"</td></tr>
+          <tr><td>预计音色</td><td>更亮、更脆、穿透力强（高铝 + 更高烧成温度）<span class="tag w">推断，待测</span></td><td>清雅温润，比醴陵略"柔"、余音略"润"<span class="tag w">推断，待测</span></td></tr>
+          <tr><td>已有实证</td><td>暂无公开的醴陵瓷乐器声学实测——这是空白，也是你们申报书里的创新点</td><td>1985 年瓷瓯 → 1999 年 13 品种 18 件套；瓷编磬按十二平均律；瓷瓯 42 块盘、两个半八度；瓷乐器音准不受温湿度影响</td></tr>
+        </tbody>
+      </table>
+      <div class="tip">没有检索到"醴陵 vs 景德镇同尺寸瓷片声学参数"的直接对照实测（知网「醴陵 陶瓷 乐器」仅 2 条，都是美术教育/设计文化）。所以上表"预计音色"是按原料与烧成文献推的，<b>不能直接当结论写</b>，必须做下面这个对比实验。</div>
+      <h4>对比实验（可直接写进申报书）</h4>
+      <ol class="tight">
+        <li><b>取样</b>：醴陵、景德镇同规格泥各 6 片，同一尺寸：圆片 a=80 mm、h=5 mm（另各做 3 片 h=6 mm 做厚度对照）。</li>
+        <li><b>测</b>：① 基频 f（录敲击，取主峰）→ 用反推公式算 E；② 衰减时间 T60；③ 泛音比 (0,1)/(2,0) 与理论 1.55 的偏差；④ 称重算 ρ。</li>
+        <li><b>比</b>：两组均值±标准差 + 双样本 t 检验；再画"亮度（高频能量占比）–余音（T60）"散点图，谁亮谁润一目了然。</li>
+        <li><b>用</b>：结果直接决定——主音瓷片用醴陵还是景德镇；抒情风格的低音大瓷盘用谁；抗战风格的瓷片打点用谁。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 资料 ================= -->
+<section class="tab" id="tab-lit">
+  <div class="subtabs" id="subnav">
+    <button class="subpill on" data-sub="dual">原理 · 双音与敲击</button>
+    <button class="subpill" data-sub="lit">文献 · 开源 · 检索记录</button>
+    <button class="subpill" data-sub="team">团队包</button>
+  </div>
+
+  <section class="subtab on" id="sub-dual">
+  <div class="two-col">
+    <div class="card">
+      <h3>为什么圆片只能出一个音，合瓦能出两个</h3>
+      <svg class="diagram" viewBox="0 0 520 250" aria-label="圆片与椭圆片的节线示意">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a2552f"/></marker>
+        </defs>
+        <circle cx="130" cy="115" r="78" fill="#eef5fb" stroke="#2a5f8f" stroke-width="1.6"/>
+        <line x1="75" y1="60" x2="185" y2="170" stroke="#7b8a99" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="75" y1="170" x2="185" y2="60" stroke="#7b8a99" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <circle cx="130" cy="115" r="4" fill="#a2552f"/>
+        <path d="M112,137 L99,150" stroke="#a2552f" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="130" y="38" text-anchor="middle" font-size="13" fill="#1b2a3a" font-weight="500">正圆片 · (2,0) 两节径</text>
+        <text x="130" y="222" text-anchor="middle" font-size="12" fill="#4a5b6d">两条正交节径（虚线）把圆片分成四瓣</text>
+        <text x="130" y="240" text-anchor="middle" font-size="12" fill="#4a5b6d">正中心在节线上 → 敲正中激不起它，只出 (0,1)</text>
+        <ellipse cx="390" cy="115" rx="92" ry="58" fill="#fbf3ec" stroke="#a2552f" stroke-width="1.6"/>
+        <line x1="300" y1="115" x2="480" y2="115" stroke="#7b8a99" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <circle cx="390" cy="115" r="4" fill="#2a5f8f"/>
+        <circle cx="390" cy="57" r="4" fill="#2a5f8f"/>
+        <text x="390" y="38" text-anchor="middle" font-size="13" fill="#1b2a3a" font-weight="500">椭圆 / 合瓦片 · 简并劈裂</text>
+        <text x="390" y="196" text-anchor="middle" font-size="12" fill="#4a5b6d">长轴方向软、短轴方向硬 → 原来同一频率的一对</text>
+        <text x="390" y="214" text-anchor="middle" font-size="12" fill="#4a5b6d">模态分成"对称 / 反对称"两个，敲长轴端出正鼓音，</text>
+        <text x="390" y="232" text-anchor="middle" font-size="12" fill="#4a5b6d">敲 45° 侧边出侧鼓音（正鼓音与侧鼓音差三度）</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3>可查到的实证数字</h3>
+      <ul class="tight">
+        <li><b>建水紫陶方板（ANSYS 自由模态）</b>：<span class="mono">f ∝ h</span>（h/l≤10% 时线性），<span class="mono">f ∝ 1/l²</span>，<span class="mono">f ∝ √E</span>，<span class="mono">f ∝ 1/√ρ</span>；做了 12 片带调音孔的瓷板，音域 2093–3951 Hz，音准误差 &lt;3 Hz。<span class="tag b">陶瓷学报 2025</span></li>
+        <li><b>陶板 / 陶筒实验（台湾中学生科展）</b>：陶板厚度与频率成 1 次正比、长度成 2 次反比、宽度影响不大；陶板支撑在 9/40 处响度最大；磨短可升调。</li>
+        <li><b>素烧 vs 釉烧陶瓷（Bridges 2023）</b>：同一条瓷板，素烧 E≈11.3 GPa → cone-6（约 1220 ℃）E≈22.2 GPa，频率几乎翻倍；密度仅 2005→2180 kg/m³。也就是说<b>烧成温度比配料更能决定音高</b>。</li>
+        <li><b>陶瓷花盆 / 陶瓷钟</b>：最低分音 <span class="mono">f ≈ 20575·d<sup>−2.296</sup>·t<sup>0.8654</sup></span>（d、t 以米计），磨薄边沿只降不升。</li>
+        <li><b>双音编钟</b>：正鼓音节线过侧鼓、侧鼓音节线过正鼓，所以敲哪边只激起哪一组；正、侧鼓音差小三度或大三度；调音靠磨内壁，只能磨低不能磨高。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:16px">
+    <div class="card">
+      <h3>其它材质为什么"一听就不一样"</h3>
+      <ul class="tight">
+        <li><b>金属管（铜 / 铝）</b>：自由-自由梁，<span class="mono">f₁ = 22.3733/(4πL²)·√(E/2ρ)·√(D²+W²)</span>（D 取平均管径＝外径−壁厚，W 为壁厚）；泛音是 2.76、5.40、8.93 倍，非谐；内耗极小 → 余音长、金属亮。吊点放在 22.4% 处，泛音被压、基音最响。<span class="tag b">Wikipedia / leehite / Hibberts</span></li>
+        <li><b>木条（木琴音板）</b>：<span class="mono">f₁ = 1.028·(h/L²)·√(E/ρ)</span>；木琴用热带硬木是因为"内耗极低"，但几何上它短而厚 → 声一出来就收，干脆。</li>
+        <li><b>竹筒</b>：打竹钟（阿美族 Kakeng）的实测是"管内深度越深频率越低"；材质上顺纹 E 约 10–20 GPa、ρ≈0.8，介于木和瓷之间，带一点空腔感。</li>
+        <li><b>玻璃</b>：E≈67 GPa、ρ≈2421、ν=0.23（屏东科大量测）；泛音少 → 最"干净"的一声"叮——"。</li>
+        <li><b>瓷</b>：E 从素烧 11 到高铝 115 GPa 横跨十倍，所以"陶瓷"两个字根本不是一个音色——配方和烧成决定一切。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>"敲外面"和"敲里面"差在哪</h3>
+      <ol class="tight">
+        <li><b>接触时间</b>：硬槌接触短 → 高频模态被激得多，声更"脆、亮"；软槌接触长 → 只剩低频主导，声更"钝、暖"。</li>
+        <li><b>阻尼</b>：里敲时手、挂绳更靠近击点，若不扶在节线上会把主模态按掉。</li>
+        <li><b>空气腔</b>：深腔件（钟形、碗形、竹筒）里敲会多一份腔内空气共振；浅弧片差别很小。</li>
+      </ol>
+      <div class="tip">同一件在里、外表面敲，<b>固有频率不变</b>（模态是结构本身的属性）；变的是音色、响度和余音。</div>
+    </div>
+  </div>
+  </section>
+
+  <section class="subtab" id="sub-lit">
+    <p class="lead">三轮检索记录都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing。下表里的数字都是当晚页面上的原文，不沿用旧记录。</p>
+<div class="card" style="border-left:3px solid #2a5f8f">
+      <h3>先分清：哪些是风铃的直接依据，哪些是编磬/编钟的参照</h3>
+      <p class="lead" style="margin:0">这个工作台的主形态是<b>风铃</b>。下面文献里，圆管/管钟风铃的损耗因子、泛音列、管长公式是风铃的直接依据；编钟、编磬（石/瓷磬片）的实测是“同源参照”——同属被敲的悬/架置弹性体，衰减规律相通，但编磬片架在托上、接触点吃振更多，余音比同材质的风铃短（工作台按 0.62× 估算，待实测修正）。编磬是工作台里的第二个形态，不是主角。</p>
+      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 损耗因子 → 投稿格式。</p>
+    </div>
+  <div class="card">
+    <h3>八平台检索记录</h3>
+    <table>
+      <thead><tr><th>平台</th><th>检索词</th><th class="num">命中</th><th>结果 / 说明</th></tr></thead>
+      <tbody>
+        <tr><td>知网 CNKI</td><td>主题：陶瓷 乐器 / 陶瓷 乐器 声学 / 陶瓷 风铃 / 醴陵 陶瓷 乐器 / 陶瓷 固有频率</td><td class="num">226 / 17 / 16 / 2 / 2115</td><td><span class="tag g">可用</span>未登录直接可检，无滑块。更正：226 是「陶瓷 乐器」的命中数，之前记到了「陶瓷 乐器 声学」名下，后者实际只有 17 条。「陶瓷 固有频率」多为压电/超声，和瓷片不沾边，只能当噪声</td></tr>
+        <tr><td>知网 CNKI（第三轮新命中）</td><td>—</td><td class="num">—</td><td><span class="tag g">可用</span>刘辉文,赵雪政,董新忠《瓷乐器声学特性的实验分析与研究》（中国陶瓷 2010）；于芳《新型瓷乐器——"瓷马林巴""瓷拍筒"的设计研究》（中国陶瓷 2015）；张复宇《陶瓷乐器研究》（沈阳理工硕士 2008）；李涛《基于频响分析的陶瓷手机扩音器声学特性研究与设计》（浙江理工硕士 2021）；杨莉娟《听见长沙窑——长沙窑瓷乐器浅析》（景德镇陶瓷 2026-08-28）；罗澄宇,张佳欣《陶瓷乐器发展史及其音乐声学特性探究》（陶瓷科学与艺术 2025(8):42-43）</td></tr>
+        <tr><td>万方</td><td>陶瓷乐器（本轮）</td><td class="num">—</td><td><span class="tag w">受限</span>本轮弹滑块验证，两次接管后仍停在 verify 页，没拿到新数字；前轮记录保留：陶瓷 乐器 声学 21 / 陶瓷乐器 211（含罗澄宇 2025、刘妍玲 2007）</td></tr>
+        <tr><td>维普</td><td>陶瓷乐器（任意字段）</td><td class="num">中文 271 / 全部 1669</td><td><span class="tag g">可用</span>未登录可直接检。旧记录 92 条已过期，按本轮中文 271 更新（期刊 138、学位 28、会议 4、专利 78、标准 23）。新增：王建涛《非遗传承视角下陶瓷乐器音质优化的配方创新路径》（中华手工 2025(16):10–12）；于芳《景德镇陶瓷乐器的发展综述》（中国陶瓷 2021(6):101–106）；刘妍玲,邵奇《我国的陶瓷乐器》（中国陶瓷 2007(12):88–90）</td></tr>
+        <tr><td>PubScholar</td><td>瓷瓯 / 陶瓷打击乐器 / 陶瓷 乐器 声学</td><td class="num">38 / 1 / 103,709</td><td><span class="tag g">可用</span>整词才准：带空格的检索按 OR 拆，数字虚高。新命中：贾鸥,郝容静,王昱瑾,周小儒《古陶瓷打击乐器的历史演进与文化传承研究——从"击缶而歌"到现代设计》（艺术科技 2025(11):4–6）；"瓷瓯"结果里也翻到定窑白瓷"声如磬"的记载</td></tr>
+        <tr><td>OpenSign（清华）</td><td>陶瓷乐器 / 编钟 振动</td><td class="num">28,585 / 78,601</td><td><span class="tag g">可用</span>同样是 OR 分词，只能看头部；命中刘欢欢,刘佑年,叶升平《基于3D设计及FDM快速成型的编钟铸造实践》（铸造设备与工艺 2014）</td></tr>
+        <tr><td>Web of Science</td><td>ceramic bell vibration acoustics / ceramic acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>本轮登录账号 hexi he，页脚明确写 "Web of Science Free View"；Smart Search 两次提交均报 "Invalid query. Please check that the timespan is within the selected database's coverage."，仍取不到记录；SCI 系论文由 Nature、综合检索补齐</td></tr>
+        <tr><td>Nature 官网</td><td>ceramic bell acoustics / chladni plate resonance</td><td class="num">12 / 6</td><td><span class="tag g">可用</span>新增：npj Heritage Science 2026-06-13 "Newly tested bell pitches prove presence of chromatic scale in eleventh-century BCE China"；Nature 1964 "Sonic Investigations on Internal Damping in Solids"；Sci Rep 板振动、Chladni 对称破缺仍可用</td></tr>
+        <tr><td>ScienceDirect（SCI 库）</td><td>ceramic percussion acoustics</td><td class="num">—</td><td><span class="tag w">受限</span>"Are you a robot?" 人机验证，两次接管后换 IP 仍被拦，本轮没有结果</td></tr>
+        <tr><td>浏览器通用检索（Bing）</td><td>醴陵瓷 弹性模量 声学 检测 陶瓷 乐器</td><td class="num">144,000</td><td><span class="tag g">可用</span>前 10 条全是醴陵城市、旅游、百科、政府网，没有一条声学实测——"醴陵瓷缺公开声学数据"这个判断站得住</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:16px;border-left:3px solid #a2552f">
+    <h3>第三轮（2026-12-22 晚）浏览器实检：查出的问题和改法</h3>
+    <ol class="tight">
+      <li><b>管钟公式的 D 定义写错了。</b>原句"D=外径+内径（平均直径）"自相矛盾：平均直径是 (外径+内径)/2，也就是 外径−壁厚。照"外径+内径"直接代进去，√(D²+W²) 会大一倍，频率直接高八度。公式本身没错，错的是定义；已把界面上的"管径 Ø"改成"平均管径 Ø（=外径−壁厚）"，本页公式与 AI 提示词也一并改了。</li>
+      <li><b>知网 226 不是"陶瓷 乐器 声学"。</b>226 是"陶瓷 乐器"的命中数；"陶瓷 乐器 声学"只有 17 条。旧表把两行对错了位，已拆开写。</li>
+      <li><b>维普 92 条过期了。</b>本轮"陶瓷乐器"中文 271 条（全部 1669），顺手挖到一篇讲配方的：王建涛《非遗传承视角下陶瓷乐器音质优化的配方创新路径》（中华手工 2025(16)），和醴陵泥料配方这条线对得上。</li>
+      <li><b>紫陶余音的数别信太满。</b>《陶瓷学报》2025 那篇建水紫陶论文里：12 片板 2093–3951 Hz、音准绝对误差 &lt;3 Hz、音量 50–75 dB、<b>音长只有 0.29–0.46 s</b>、阻尼比约 0.0006。工作台给"紫陶釉烧"的 t60@440 = 1.6 s 明显偏乐观，只能当未标定的估值；做样前拿自家泥实测一次再回填。</li>
+      <li><b>核对过、没问题的：</b>Applied Acoustics 的 Guide for Authors 现行原文写 Highlights "maximum 100 characters including spaces per bullet point"（通用 Elsevier 网页写 85，期刊自己的口径优先，页面写 100 是对的）；《声学技术》"综述/研究论文≥8000 字、简报≥3000 字、摘要 300 字左右、GB/T 7714—2015、单位保密证明"也对得上。</li>
+    </ol>
+    <h4>第三轮新捡到的文献（能直接进的参考文献）</h4>
+    <ol class="refs" style="padding-left:20px;margin-top:6px">
+      <li>贾鸥, 郝容静, 王昱瑾, 周小儒. 古陶瓷打击乐器的历史演进与文化传承研究——从"击缶而歌"到现代设计[J]. 艺术科技, 2025(11): 4–6.（PubScholar 整词"陶瓷打击乐器"唯一命中）</li>
+      <li>刘辉文, 赵雪政, 董新忠. 瓷乐器声学特性的实验分析与研究[J]. 中国陶瓷, 2010.（知网；目前最贴"瓷乐器声学实验"的中文期刊文献）</li>
+      <li>于芳. 新型瓷乐器——"瓷马林巴""瓷拍筒"的设计研究[J]. 中国陶瓷, 2015.（知网）· 于芳. 景德镇陶瓷乐器的发展综述[J]. 中国陶瓷, 2021(6): 101–106.（维普）</li>
+      <li>王建涛. 非遗传承视角下陶瓷乐器音质优化的配方创新路径[J]. 中华手工, 2025(16): 10–12.（维普；配方/声阻抗方向）</li>
+      <li>杨莉娟. 听见长沙窑——长沙窑瓷乐器浅析[J]. 景德镇陶瓷, 2026-08-28.（知网；湖南本地瓷乐器，可作醴陵的旁证）</li>
+      <li>Newly tested bell pitches prove presence of chromatic scale in eleventh-century BCE China[N]. npj Heritage Science, 2026-06-13.（Nature 官网，12 条结果里的第一条；测音证明十一世纪前中国已有十二律）</li>
+      <li>张复宇. 陶瓷乐器研究[D]. 沈阳理工大学, 2008.（知网硕士论文）· 李涛. 基于频响分析的陶瓷手机扩音器声学特性研究与设计[D]. 浙江理工大学, 2021.（知网硕士论文，方法可借）</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>本轮新增的关键文献（材质 · 音色）</h3>
+    <ol class="refs" style="padding-left:20px;margin-top:6px">
+      <li><b>管钟公式与泛音</b>：<a href="https://en.wikipedia.org/wiki/Wind_chime" target="_blank">Wind chime（Wikipedia）</a> · <a href="https://www.leehite.org/Chimes.htm" target="_blank">Lee Hite · Chime Design and Build</a>（泛音 2.76/5.40/8.93/13.34，吊点 22.4%）· <a href="https://www.hibberts.co.uk/tubular-bells/" target="_blank">Hibberts · Tubular bells</a>（61 根管 769 个分音拟合 <span class="mono">fn=K·√(a²+b²)/L²·(2n+c)^1.651</span>）</li>
+      <li><b>铜管钟实验</b>：<a href="https://www.acoustics.asn.au/conference_proceedings/ICA2010/cdrom-ICA2010/papers/p1020.pdf" target="_blank">ICA 2010 · tubular tower bells</a>（厚壁黄铜管基频可用 Flügge 薄壳公式预测；管钟音高常比第 4 分音低八度）</li>
+      <li><b>铜钟材料参数</b>：<a href="https://val.npust.edu.tw/wp-content/uploads/2021/11/313-%E4%B8%8D%E5%90%8C%E9%8A%85%E9%90%98%E4%B9%8B%E6%8C%AF%E5%8B%95%E6%A8%A1%E6%85%8B%E8%88%87%E7%99%BC%E8%81%B2%E6%A9%9F%E5%88%B6%E6%8E%A2%E8%A8%8E.pdf" target="_blank">屏东科大 · 不同铜钟之振动模态与发声机制</a>（E 96–118 GPa，ρ 7850–8300，ν 0.34，阻尼极小）</li>
+      <li><b>材料常数表</b>：<a href="https://sbc.seu.edu.cn/_upload/article/07/f8/668ac5974839a6f6e84551062b96/d8c0b4ca-68c3-4873-95a2-3f0c1158abce.pdf" target="_blank">东南大学 · 常用材料性质参数</a>（黄铜 96–110 GPa / ν 0.34 / ρ 8400–8600；铜及合金 110–120；铝 70–79；玻璃 48–83）</li>
+      <li><b>玻璃</b>：<a href="https://val.npust.edu.tw/wp-content/uploads/2021/11/272-DESIGN-AND-PERCUSSION-SOUND-EVALUATION-OF-HARMONIC-GLASS-PLATE.pdf" target="_blank">屏东科大 · Harmonic Glass Plate</a>（玻璃板 E=67 GPa、ρ=2420.9、ν=0.23；玻璃板可被设计成带谐音）</li>
+      <li><b>木头</b>：<a href="https://pubs.aip.org/asa/jasa/article/131/1/807/823942/Acoustical-properties-of-wood-in-string" target="_blank">JASA 2012 · Acoustical properties of wood…tuned idiophones</a>（452 种木：木琴音板共性=极低内耗；音板用低密度高 E 木材）· <a href="https://journals.caf.ac.cn/article/doi/10.13348/j.cnki.sjlyyj.2021.0011.y" target="_blank">《木竹材声学振动特性研究进展》</a>（比动弹性模量 E′/ρ、声阻抗、声辐射品质常数 R=v/ρ、损耗角 tanδ）</li>
+      <li><b>竹子</b>：<a href="https://www.ntsec.edu.tw/Attachments/Science/10279_nphssf2013-080111.pdf" target="_blank">台湾科教馆 · 打出不同声音：竹钟 Kakeng 的秘密</a>（管越深频率越低）· <a href="https://bioresources.cnr.ncsu.edu/wp-content/uploads/2022/01/BioRes_17_1_1670_Hamdan_RZM_Study_Vibro_Acoustic_Charact_Bamboo_Angklung_Inst_19501.pdf" target="_blank">BioResources 2022 · 竹制 Angklung 的振动声学</a></li>
+      <li><b>景德镇瓷乐</b>：<a href="https://news.bnu.edu.cn/zx/xzdt/85bf1116064e49039fc1c74f3a620370.htm" target="_blank">北师大 · 瓷乐：陶瓷与音乐的美丽邂逅</a>（1985 瓷瓯 → 13 品种；瓷编磬十二平均律；瓷瓯 42 盘两个半八度）· <a href="https://lgc.jci.edu.cn/info/1006/1407.htm" target="_blank">景德镇陶瓷大学 · 景德镇瓷器为何声如磬</a>（绢云母质瓷、1280–1330 ℃、莫来石+玻璃相、气孔极少）· <a href="https://news.gmw.cn/2024-10/16/content_37616089.htm" target="_blank">光明网 · 瓷乐</a>（音准音质不受温湿度影响）</li>
+      <li><b>醴陵</b>：<a href="https://zt.voc.com.cn/Topic/cymlxd/mobile/article/201504/201504200849494022.html" target="_blank">华声在线 · 醴陵：千年窑火今更红</a>（釉下五彩、薄胎高白玉瓷"声如磬"）· 地理标志产品 醴陵瓷器（坯泥 SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原）</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>第一轮核心文献（陶瓷板 / 双音编钟，仍有效）</h3>
+    <ol class="refs" style="padding-left:20px;margin-top:6px">
+      <li><a href="https://www.sciopen.com/local/article_pdf/10.13957/j.cnki.tcxb.2025.02.019.pdf" target="_blank">《陶瓷学报》2025 · 基于有限元的建水紫陶振动特性应用研究</a>（最贴题：ANSYS 自由模态 + 12 片调音孔瓷板）</li>
+      <li><a href="https://www.mathartfun.com/fractaldiversions/BridgesFathauer2023.pdf" target="_blank">Bridges 2023 · Ceramic Bells</a>（素烧 E=11.3/ρ=2005；cone-6 E=22.2/ρ=2180；瓷条 f≈1.028(a/L²)√(E/ρ)）</li>
+      <li><a href="https://www.jac.ac.cn/cn/article/pdf/preview/10.15949/j.cnki.0371-0025.1980.03.001.pdf" target="_blank">《声学学报》1980 · 古编钟的声学特性</a> · <a href="https://jac.ac.cn/cn/article/pdf/preview/10.15949/j.cnki.0371-0025.1983.03.001.pdf" target="_blank">《声学学报》1983 · 椭圆截锥的弯曲振动和编钟</a></li>
+      <li><a href="https://lxsj.cstam.org.cn/cn/article/pdf/preview/10.6052/1000-0992-2002-411.pdf" target="_blank">《力学与实践》2002 · 中国乐钟的双音特性</a> · <a href="https://dxwl.bnu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=6816" target="_blank">《大学物理》2004 · 中华古编钟的乐钟性质研究</a></li>
+      <li><a href="https://pdfs.semanticscholar.org/cdfe/c27f2d7d406d3cd9b844832c1a927ae5f0cc.pdf" target="_blank">屏东科大 · Acoustic Design of Elliptical Bells for Chime Sound Simulation</a>（椭圆环 2:1 → 1561/1815 Hz，本工作台 κ 的标定来源）</li>
+      <li><a href="https://www.mdpi.com/2624-599X/8/2/34" target="_blank">Acoustics 2026 · Vibration and Sound Radiation of Percussion Instruments</a> · <a href="https://www.nature.com/articles/s41598-018-29244-6" target="_blank">Sci Rep 2018 · Chladni symmetry breaking</a> · <a href="https://www.hibberts.co.uk/ceramic-bells/" target="_blank">Hibberts · Ceramic bells</a>（f≈20575·d^−2.296·t^0.8654）</li>
+    </ol>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>GitHub 开源项目（能借力的）</h3>
+    <table>
+      <thead><tr><th>仓库</th><th>能干什么</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/odoare/ModalDish" target="_blank">odoare/ModalDish</a> <span class="tag b">27★ C++</span></td><td>任意形状板的有限元模态 + 音频插件（gong / cymbal 物理建模）。想把"敲一下就出声"做成物理模型，这是最近的起点</td></tr>
+        <tr><td><a href="https://github.com/CuriousAvenger/pyChladniPlate" target="_blank">CuriousAvenger/pyChladniPlate</a> <span class="tag b">Python</span></td><td>克拉尼板振型仿真 + 图像匹配，可做"节线预测 vs 撒砂实测"</td></tr>
+        <tr><td><a href="https://github.com/ecker-lab/Learning_Vibrating_Plates" target="_blank">ecker-lab/Learning_Vibrating_Plates</a> <span class="tag b">PyTorch</span></td><td>板的振动预测数据集与网络，可做"代理模型"快速试尺寸</td></tr>
+        <tr><td><a href="https://github.com/lyk6756/RecPlateVibration" target="_blank">lyk6756/RecPlateVibration</a> <span class="tag b">MATLAB</span></td><td>自由-自由矩形板 Ritz 法固有频率</td></tr>
+        <tr><td><a href="https://github.com/speyyman/chladni" target="_blank">speyyman/chladni</a> <span class="tag b">TypeScript</span></td><td>浏览器里的自由方板/圆板克拉尼图演示，可借来做展陈互动</td></tr>
+        <tr><td><a href="https://github.com/lacorrep/vibrations-of-mindlin-plates" target="_blank">lacorrep/vibrations-of-mindlin-plates</a></td><td>Mindlin 中厚板固有频率——瓷片 h/a>0.1 时比薄板理论准</td></tr>
+        <tr><td><a href="https://github.com/Sageblatt/plate_inverse_problem" target="_blank">Sageblatt/plate_inverse_problem</a></td><td>可微 FEM（JAX）+ 梯度优化，可反推厚度分布把模态调到目标频率</td></tr>
+        <tr><td><a href="https://github.com/lilyvanoekel/pockyplocky" target="_blank">lilyvanoekel/pockyplocky</a></td><td>调音打击乐器的模态合成插件（CLAP，Rust）</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin-top:8px">结论不变：<b>没有现成的"多材质风铃/陶瓷风铃调音"开源项目</b>。可组合的路线：薄板/梁解析式（本页）→ ANSYS 或 CalculiX 做真实弧面与混合结构模态 → ModalDish 出声 → 实测标定。</p>
+  </div>
+    <div class="card" style="margin-top:16px">
+      <h3>第三轮：余音为什么短、各材质应该多长（损耗因子 η 与 T60）</h3>
+      <p class="hint" style="margin:0 0 6px">余音长度不是拍脑袋定的：自由衰减时振幅按 e<sup>−π f η t</sup> 掉，衰减 60 dB 的时间 T60 = 2.2 / (f · η)。η 是材料损耗因子（内耗 tanδ = 1/Q）。所以 η 越小余音越长；同一件东西，音越低余音越长、高次泛音一闪即没。</p>
+      <table>
+        <thead><tr><th>材料 / 对象</th><th>损耗因子 η 或实测衰减</th><th>换算 T60</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td>黄铜（多晶）</td><td>纵向 0.2–1×10⁻³；弯曲 &lt;1×10⁻³；阻尼比 ζ&lt;0.5×10⁻³</td><td>@440 Hz ≈ 5–25 s（取 η≈5×10⁻⁴ → 10 s）</td><td>Vibrationdata《Damping Properties of Materials》Rev D；Cremer &amp; Heckl（SolidWorks 阻尼比表）</td></tr>
+          <tr><td>钢 / 铜</td><td>钢 0.2–3×10⁻⁴；铜 ≈2×10⁻³</td><td>钢只算内耗 @440 ≈ 17–25 s → 加悬挂损耗取 9 s</td><td>同上</td></tr>
+          <tr><td>青铜编钟（实物）</td><td>衰减常数 α 0.66–1.42 s⁻¹（示波器实测）；合瓦越扁 α 越大（0.42→1.99 s⁻¹）</td><td>6.9/α ≈ 5–10 s</td><td>《古编钟的声学特性》声学学报 1980；《古编钟为什么不是圆的？》力学与实践 1996；《中华古编钟的乐钟性质研究》大学物理 2004（圆管衰减到同一弱音的时间是扁率 0.75 椭圆管的 3 倍）</td></tr>
+          <tr><td>氧化铝陶瓷</td><td>室温 Q⁻¹ = 2.0×10⁻⁴（1–2 kHz 弯曲振动）</td><td>只算内耗 @440 ≈ 25 s → 加悬挂/辐射取 4–5 s</td><td>Shimada 等，J. Mater. Sci. 1984（Al₂O₃/Si₃N₄ 内耗）</td></tr>
+          <tr><td>玻璃</td><td>η 1×10⁻⁴ – 5×10⁻³；熔融石英 Q 可达 5.7×10⁷ @726 Hz</td><td>普通玻璃/硼硅 @440 ≈ 4–6 s；石英玻璃 14 s 以上</td><td>COMSOL《Damping in Structural Dynamics》；arXiv gr-qc/0009035</td></tr>
+          <tr><td>木材（98 种）</td><td>tanδ 3.9×10⁻³ – 18.7×10⁻³</td><td>@440 ≈ 0.3–1.3 s → 取 0.45–0.9 s</td><td>Brémaud 等，Annals of Forest Science 2011；《木竹材声学振动特性研究进展》世界林业研究 2021</td></tr>
+          <tr><td>对比参照</td><td>木响板 τ≈30 ms vs 金属钟琴 τ≈400 ms（差约 13 倍）</td><td>τ×6.9 → 0.2 s vs 2.8 s</td><td>Schnupp《Auditory Neuroscience》Ch.1</td></tr>
+          <tr><td>风铃管理论（低损耗）</td><td>管钟总损耗因子 η≈2×10⁻⁴；高次泛音 0.2–0.3 s 内消失，基频嗡嗡拖数秒</td><td>696 Hz 管基频只算辐射 >400 s；实际由内耗+悬挂决定</td><td>Vibrationdata 博客《Wind Chimes &amp; Aircraft Stores》2026</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:8px">本页 t60@440 的取法（都按 440 Hz 标定，实际音高按 ×440/f 换算；含绳挂节点与空气辐射的估计，不是本批实测）：金属管 8–12 s、瓷/玻璃 4–5 s、石英玻璃 14 s、竹 0.9 s、木 0.5–0.9 s、陶 0.35–0.9 s。牌子：管钟泛音比 ×2.76 / 5.40 / 8.93 / 13.34 / 18.64（Lee Hite《Chime Design and Build》、Rossing）。</p>
+    </div>
+  </section>
+
+  <section class="subtab" id="sub-team">
+    <p class="lead">这一页可以直接抄走用：给 AI 助手的智能体设定、四周实验清单、投稿格式要点。</p>
+  <div class="two-col">
+    <div class="card">
+      <h3>智能体设定卡（复制到任意 AI 平台当系统提示词）</h3>
+      <pre class="code" id="agentPrompt">你是「醴陵瓷风铃设计助手」，服务一支做陶瓷打击乐器/风铃的大学生团队。团队支持多材质混合（陶瓷、玻璃、黄铜/紫铜/青铜管、木条、竹筒）。
+
+【三类发声体的基频公式（SI 单位，a/L/h 用米）】
+1) 自由边界薄圆板（瓷片、玻璃片）：
+   f = λ²/(2πa²) · h · √(E / 12ρ(1−ν²))，λ²(2,0)≈5.36（ν=0.30）… 按 ν 插值；中心音 (0,1) λ²≈9.00；同一片 (0,1)/(2,0)≈1.49–1.68（纯五度–小六度）
+   双音：f_side = f_main·(1+κ·ε)·(1+δh)，κ 默认 0.33（待自测标定），ε=1−短轴/长轴
+2) 自由-自由圆管（金属管/竹管/玻璃管）：
+   f₁ = 22.3733/(4πL²) · √(E/(2ρ)) · √(D²+W²)；D=平均管径=(外径+内径)/2=外径−壁厚，W=壁厚；泛音 2.756 / 5.404 / 8.933 倍；吊点在 22.4% 处
+3) 自由-自由实心条（木条/木琴音板）：
+   f₁ = 1.028 · (h/L²) · √(E/ρ)；泛音 2.756 / 5.404 / 8.933 倍
+反推：E = 12ρ(1−ν²)·(2π f a²/(λ² h))²（圆板）
+
+【材料默认（GPa，kg/m³）】
+醴陵瓷 E≈70 ρ2400 ν0.20*；景德镇瓷 E≈68 ρ2380 ν0.21*；建水紫陶素烧 11.3/2005；紫陶釉烧 22.2/2180；高铝瓷 115/2600；玻璃 67/2420/0.23；黄铜 100/8500/0.34；紫铜 110/8900/0.34；青铜 110/8800；铝 70/2700；玫瑰木 16/1050；桐木 8/300；毛竹 15/780。（带*为估计）
+
+【回答要求】
+1) 给音高或尺寸 → 算出基频、音名、音分误差；给材质改换时，同步重算尺寸（保音高）或频率（保尺寸）。
+2) 永远先说明"这是理想解析估算"，弧面、釉面、厚壁(h/a>0.1)、混合联结件都需 FEM 或实测。
+3) 不编造文献；不确定的写"不确定，需实测"。
+4) 风格建议：抗战风格用铜管低音＋瓷片节奏点、进行曲节奏、短余音；抒情风格用大瓷盘/玻璃/竹管、慢速、长音留白。
+
+【风格】短句、给数字、给下一步动作；不堆形容词。</pre>
+      <button class="btn ghost" id="copyPrompt" style="margin-top:8px">复制提示词</button>
+    </div>
+    <div class="card">
+      <h3>四周实验清单（第一版样品用）</h3>
+      <p class="hint" style="margin:0 0 8px">对应 PPT 第一轮"只要材料样品和草图"、第二轮"同等条件录两次给乐团试听"。</p>
+      <div class="checkline"><i></i><span><b>第 1 周 · 泥料与烧成标定</b>：醴陵、景德镇同规格泥各 6 条 20×2.5×0.6 cm 瓷条（素烧/釉烧），敲击录谱 + 称重，反推 E、ρ、T60，填进工作台"材料库"。</span></div>
+      <div class="checkline"><i></i><span><b>第 2 周 · 圆片尺寸扫描</b>：固定 h=5 mm，做 a=50/60/70/80 mm 四片（正圆）；再各加一组弧高 5/10 mm 的弧片，测 k<sub>弧</sub>。</span></div>
+      <div class="checkline"><i></i><span><b>第 3 周 · 双音与混合试样</b>：做 ε=0.1/0.2/0.3/0.4 的椭圆片各 2 片，测正鼓/侧鼓两个峰标定 κ；另做黄铜管 D=22/W=2 与竹筒 D=28/W=5 各 2 根，量 L 验证管公式。</span></div>
+      <div class="checkline"><i></i><span><b>第 4 周 · 定型与录音</b>：按"制样表"出一组五声/七声音列，同条件各录两次（硬槌、软槌各一版）交乐团试听；整理 1 页数据表 + 频谱截图。</span></div>
+      <div class="tip">每一步都把数据回填到工作台（E、k<sub>弧</sub>、κ、管长修正），页面算出来的数就会越来越可信；没回填前，频率只能当"量级参考"。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>如果要投稿：格式按这个来</h3>
+    <div class="two-col">
+      <div>
+        <h4>中文期刊（《声学技术》《应用声学》《陶瓷学报》一类）</h4>
+        <ol class="tight">
+          <li>题名（≤20 字）→ 作者（姓名 + 单位 + 省市 + 邮编，中英文各一遍）→ 中文摘要（200 字左右：目的、方法、结果、结论）→ 关键词 3–8 个 → 英文题名/摘要/关键词（与中文一一对应）。</li>
+          <li>正文层级：<span class="mono">0 引言 → 1 → 1.1 → 1.1.1</span>；图表按引用顺序编号，先见文后见图，三线表。</li>
+          <li>量和单位按 GB 3100–3102；公式单独成行并编号（1）（2）…；符号斜体、矢量黑斜体、单位正体。</li>
+          <li>参考文献 ≥10 篇，GB/T 7714 格式：<span class="mono">作者. 题名[J]. 刊名, 年, 卷(期): 起止页.</span> 中文文献最好附英文对照；作者超 3 位写前 3 位 + 等。</li>
+          <li>必须写"作者贡献"与"利益冲突"；涉及 AI 辅助写作按投稿系统要求单独声明。</li>
+        </ol>
+      </div>
+      <div>
+        <h4>英文期刊 / 国际会议（Acta Acustica、Applied Acoustics、ICSV 等）</h4>
+        <ul class="tight">
+          <li>结构化摘要 200–250 词 + 4–6 关键词；Highlights 3–5 条（各 ≤85 字符）。</li>
+          <li>章节：1 Introduction / 2 Theory and model / 3 FEM setup (units, mesh, convergence!) / 4 Results / 5 Discussion / 6 Conclusions。</li>
+          <li>版面：SI 单位；图 ≥300 dpi 或矢量；公式用 LaTeX；参考文献用期刊样式（APA/Elsevier 编号均可，跟模板走）。</li>
+          <li>必须有 <b>网格无关性验证 / 实验对照误差表</b>；写清楚材料参数来源（"本团队实测，n=6，均值±标准差"）。</li>
+          <li>投稿前查重 &lt;15%；图不要直接搬 PPT 截图。</li>
+        </ul>
+        <div class="ok" style="margin-top:10px">适合本项目的"可投稿骨架"：《陶瓷—金属混合风铃的声学调音模型与双音设计》→ 理论式 + λ² 表（本文页）+ 管/梁公式 → ANSYS 弧片模态 → 实物测频对照 → 误差分析（E 离散/窑位/收缩）→ 一组五声混合风铃实物。</div>
+      </div>
+    </div>
+  </div>
+    <div class="card" style="margin-top:16px">
+      <h3>投稿格式核对（本轮 2026-12-22 对官网/投稿须知复核）</h3>
+      <ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">
+        <li><b>《声学技术》</b>（中文核心，官网投稿指南）：综述/研究论文不少于 8000 字，研究简报不少于 3000 字；结构 = 中英文题名、中英文摘要（300 字左右，目的/方法/结果/结论）、中英文关键词 3–8 个、中图分类号、正文、参考文献；首页脚注写基金项目（批准号）与第一作者简介；图题表题中英文对照，三线表，坐标标“物理量/单位”（如 f/Hz）；量和单位按 GB 3100–3102，数字按 GB/T 15835；参考文献按 GB/T 7714—2015 顺序编码制、正文右上角 [1] 标注，中文文献附英文对照；投稿需单位保密证明（盖章）。</li>
+        <li><b>Applied Acoustics（Elsevier，SCI）</b>：需有实验或实验验证（纯理论/纯数值不收）；摘要 ≤250 词，关键词 1–7 个；Highlights 必交：3–5 条、每条 ≤100 字符（含空格），单独文件；另交 Statement of Novelty and Significance ≤100 词（新颖性/意义/方法创新/主要结果）；参考文献顺序编码制；提供 LaTeX 模板。</li>
+      </ul>
+    </div>
+  </section>
+</section>
+
+<footer class="wrap" style="max-width:1200px;margin:0 auto;padding-left:18px;padding-right:18px">
+  醴陵瓷 · 风铃声学工作台（多材质 DIY 版）｜ 解析式计算 + 文献调研整理 ｜ 2026-12-22
+</footer>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button class="tabbtn on" data-t="workshop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M7 4v5"/><circle cx="7" cy="11.5" r="2.2"/><path d="M12 4v7"/><circle cx="12" cy="14" r="2.6"/><path d="M17 4v5"/><circle cx="17" cy="11.5" r="2.2"/></svg><span>工作台</span></button>
+  <button class="tabbtn" data-t="tune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>调音台</span></button>
+  <button class="tabbtn" data-t="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span>制样表</span></button>
+  <button class="tabbtn" data-t="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 8l-9 4.5L3 8z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16 9 4.5 9-4.5"/></svg><span>材料库</span></button>
+  <button class="tabbtn" data-t="lit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 5.5v15"/><path d="M8 7.5h8M8 11h6"/></svg><span>资料</span></button>
+</nav>
+
+<div class="pickmask" id="pickMask" aria-hidden="true">
+  <div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+    <div class="pickhead"><b id="pickTitle">选择</b><button type="button" class="xbtn" id="pickClose">关闭 ✕</button></div>
+    <div class="pillrow tight picktabs" id="pickTabs" style="display:none"></div>
+    <div class="picklist" id="pickList"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script>
+/* =====================================================================
+   0. 基础数据（沿用原版）
+   ===================================================================== */
+var NU_GRID = [0.15, 0.20, 0.25, 0.30];
+var MODES = [
+  {id:'20', label:'(2,0)', desc:'两节径 · 主音（敲边缘）', v:[5.791,5.655,5.511,5.358]},
+  {id:'01', label:'(0,1)', desc:'一节圆 · 敲正中（伞形）', v:[8.649,8.772,8.890,9.003]},
+  {id:'30', label:'(3,0)', desc:'三节径', v:[13.288,13.027,12.744,12.439]},
+  {id:'40', label:'(4,0)', desc:'四节径', v:[23.142,22.747,22.312,21.835]},
+  {id:'50', label:'(5,0)', desc:'五节径', v:[35.298,34.759,34.160,33.495]},
+  {id:'21', label:'(2,1)', desc:'两节径 + 一节圆', v:[35.350,35.319,35.290,35.260]},
+  {id:'02', label:'(0,2)', desc:'两节圆', v:[38.114,38.226,38.335,38.443]}
+];
+var PARTIALS = {plate:[1,1.551,2.304,4.023,6.15], tube:[1,2.756,5.404,8.933,13.34], bar:[1,2.756,5.404,8.933]};
+var KIND_CN = {plate:'片', tube:'管', bar:'条'};
+var MATS = [
+  {id:'liling', cat:'陶瓷', name:'醴陵釉下五彩瓷（薄胎硬质瓷）', short:'醴陵瓷', E:70, rho:2400, nu:0.20,
+   amps:[1,0.30,0.12,0.05], decay:4.8, def:{plateH:4.5}, tim:{b:.85,s:.80,w:.30,m:.60}, col:['#f2f7fb','#cfe0ee','#3f74a3'],
+   desc:'亮、脆、余音长，带一点金属感——"声如磬"的主力。',
+   src:'醴陵瓷器地标：SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原；E/ρ/ν 为待实测估计*'},
+  {id:'jdz', cat:'陶瓷', name:'景德镇绢云母质瓷', short:'景瓷', E:68, rho:2380, nu:0.21,
+   amps:[1,0.26,0.09,0.035], decay:4.2, def:{plateH:5}, tim:{b:.72,s:.68,w:.45,m:.50}, col:['#f7f4ef','#e3e0d8','#8a9bb0'],
+   desc:'清雅温润，比醴陵略柔、余音略短。',
+   src:'景德镇陶瓷大学：瓷石+高岭土二元配方，1280–1330 ℃ 还原，莫来石+玻璃相，气孔极少；E/ρ/ν 为估计*'},
+  {id:'zs_raw', cat:'陶瓷', name:'建水紫陶 · 素烧（≈1065 ℃）', short:'紫陶素', E:11.3, rho:2005, nu:0.25,
+   amps:[1,0.12,0.03,0.0], decay:0.55, def:{plateH:6}, tim:{b:.25,s:.15,w:.70,m:.05}, col:['#c9826b','#b8705a','#5a2f1f'],
+   desc:'闷、短、土感，像敲一块厚瓦片。',
+   src:'Bridges 2023 实测 E=11.3 GPa、ρ=2005；ν 为估计*；《陶瓷学报》2025 同窑类紫陶板实测音长仅 0.29–0.46 s，本行余音为偏乐观估值*'},
+  {id:'zs_fire', cat:'陶瓷', name:'建水紫陶 · 釉烧 cone-6（≈1220 ℃）', short:'紫陶釉', E:22.2, rho:2180, nu:0.22,
+   amps:[1,0.20,0.06,0.02], decay:1.6, def:{plateH:6}, tim:{b:.45,s:.40,w:.60,m:.15}, col:['#d99a7c','#c88a6a','#6a3a26'],
+   desc:'亮了一些，但还是陶的厚实感。',
+   src:'Bridges 2023 实测 E=22.2 GPa、ρ=2180；ν 为估计*；《陶瓷学报》2025 同窑类紫陶板实测音长仅 0.29–0.46 s，本行余音为偏乐观估值*'},
+  {id:'alu_cer', cat:'陶瓷', name:'高铝瓷（1250 ℃）', short:'高铝瓷', E:115, rho:2600, nu:0.20,
+   amps:[1,0.34,0.15,0.07], decay:5.5, def:{plateH:4}, tim:{b:.95,s:.90,w:.15,m:.75}, col:['#f4f8fa','#d8e4ec','#7c93a6'],
+   desc:'最硬最脆：极亮、穿透强、余音很长。',
+   src:'AIP Conf. Proc. 2429, 020039 (2021)：E=115 GPa、ν=0.20；ρ 为估计*'},
+  {id:'glass', cat:'玻璃', name:'钠钙玻璃', short:'玻璃', E:67, rho:2420, nu:0.23,
+   amps:[1,0.18,0.05,0.02], decay:4.5, def:{plateH:4,tubeD:16,tubeW:1.5}, tim:{b:.70,s:.95,w:.20,m:.35}, col:['#eaf7fc','#bfe0ef','#6fa8c4'],
+   desc:'清澈、泛音少、余音最长：一声"叮——"。',
+   src:'屏东科大 Harmonic Glass Plate：ρ=2420.9、E=67 GPa、ν=0.23（实测）'},
+  {id:'brass', cat:'金属', name:'黄铜 H62 管', short:'黄铜', E:100, rho:8500, nu:0.34,
+   amps:[1,0.55,0.32,0.20,0.10], decay:11, def:{tubeD:22,tubeW:2}, tim:{b:.90,s:.85,w:.40,m:1.0}, col:['#f5e39a','#c9a227','#8a6a12'],
+   desc:'明亮、泛音丰富、金属尾音长。',
+   src:'东南大学《常用材料性质参数》：黄铜 E 96–110 GPa、ν 0.34、ρ 8400–8600'},
+  {id:'copper', cat:'金属', name:'紫铜管', short:'紫铜', E:110, rho:8900, nu:0.34,
+   amps:[1,0.45,0.25,0.14,0.07], decay:10, def:{tubeD:22,tubeW:2}, tim:{b:.78,s:.85,w:.55,m:.90}, col:['#f2c2a4','#b8613a','#7a3a1f'],
+   desc:'比黄铜暖一点，亮而不刺。',
+   src:'东南大学表：铜及合金 E 110–120 GPa、ν 0.33–0.36、ρ≈8900'},
+  {id:'bronze', cat:'金属', name:'锡青铜（钟体）', short:'青铜', E:110, rho:8800, nu:0.34,
+   amps:[1,0.50,0.30,0.20,0.10], decay:12, def:{tubeD:24,tubeW:3}, tim:{b:.82,s:1.0,w:.50,m:.95}, col:['#d9c08a','#8a6a3a','#5a421f'],
+   desc:'厚重、钟感、余音最长。',
+   src:'东南大学表：青铜 E 96–120 GPa、ν 0.34、ρ 8200–8800；屏东铜钟实测 E 96–118 GPa'},
+  {id:'alu', cat:'金属', name:'铝合金管', short:'铝', E:70, rho:2700, nu:0.33,
+   amps:[1,0.42,0.22,0.10], decay:7, def:{tubeD:20,tubeW:1.5}, tim:{b:.80,s:.50,w:.25,m:.70}, col:['#eef2f5','#b9c3cc','#7b8a99'],
+   desc:'轻、亮、余音中等、稍"薄"。',
+   src:'东南大学表：铝合金 E 70–79 GPa、ν 0.33、ρ 2600–2800'},
+  {id:'rosewood', cat:'木材', name:'玫瑰木 / 红木（木琴音板）', short:'玫瑰木', E:16, rho:1050, nu:0.30,
+   amps:[1,0.20,0.06,0.02], decay:0.85, def:{barH:12}, tim:{b:.50,s:.22,w:.75,m:.0}, col:['#c08a5e','#8a5a36','#4e2c18'],
+   desc:'干脆、基音清楚、几乎没有尾巴——木琴的"哒"。',
+   src:'JASA 2012：木琴/音板用热带硬木共性为极低内耗；E=16、ρ=1050 为典型值，须实测*'},
+  {id:'tong', cat:'木材', name:'桐木', short:'桐木', E:8, rho:300, nu:0.30,
+   amps:[1,0.10,0.02], decay:0.45, def:{barH:14}, tim:{b:.20,s:.10,w:.80,m:.0}, col:['#e3cba8','#c9a878','#8a6a44'],
+   desc:'轻、软、闷、很短——做铺底的"木鱼感"。',
+   src:'E、ρ 为桐木常用估计值*'},
+  {id:'bamboo', cat:'竹材', name:'毛竹筒（顺纹）', short:'毛竹', E:15, rho:780, nu:0.30,
+   amps:[1,0.22,0.08,0.03], decay:0.9, def:{tubeD:28,tubeW:5}, tim:{b:.45,s:.28,w:.85,m:.05}, col:['#e2d6a8','#b7a76a','#7d6f3a'],
+   desc:'暖中带空腔感，干爽短促——"笃"。',
+   src:'《木竹材声学振动特性研究进展》等：竹顺纹 E 约 10–20 GPa；E=15、ρ=780 为取值，须实测*'},
+  /* ---- 第二批材质 ---- */
+  {id:'longquan', cat:'陶瓷', name:'龙泉青瓷（厚釉）', short:'龙泉青', E:75, rho:2420, nu:0.21,
+   amps:[1,0.28,0.10,0.04], decay:3.8, def:{plateH:4.5}, tim:{b:.78,s:.82,w:.40,m:.55}, col:['#e3f2ea','#9fc7b4','#3f7563'],
+   desc:'青翠温润，清而沉，余音长。',
+   src:'瓯江瓷土+紫金土，还原烧；E/ρ/ν 为待实测估计*'},
+  {id:'dehua', cat:'陶瓷', name:'德化白瓷（象牙白）', short:'德化白', E:72, rho:2380, nu:0.20,
+   amps:[1,0.30,0.12,0.05], decay:4.5, def:{plateH:4}, tim:{b:.88,s:.82,w:.30,m:.55}, col:['#fbf8f1','#ece4d4','#a8977c'],
+   desc:'薄、硬、脆亮，像白玉相碰。',
+   src:'德化高岭土，约 1300 ℃ 还原；E/ρ/ν 为估计*'},
+  {id:'ru', cat:'陶瓷', name:'汝瓷（天青釉）', short:'汝瓷', E:74, rho:2400, nu:0.21,
+   amps:[1,0.27,0.10,0.035], decay:3.6, def:{plateH:4.5}, tim:{b:.70,s:.75,w:.50,m:.50}, col:['#e4eff2','#a9c9d6','#5b7f92'],
+   desc:'雨过天青，声清而不尖，带一点闷。',
+   src:'汝瓷配方文献少，E/ρ/ν 为估计*'},
+  {id:'bone', cat:'陶瓷', name:'骨瓷（骨粉质瓷）', short:'骨瓷', E:85, rho:2300, nu:0.20,
+   amps:[1,0.32,0.14,0.06], decay:4.2, def:{plateH:3.5}, tim:{b:.92,s:.88,w:.20,m:.60}, col:['#fcfaf4','#efe9da','#b7a888'],
+   desc:'最薄最轻的瓷：极清脆、余音很长。',
+   src:'骨炭+高岭土+长石；E=85 为估计*'},
+  {id:'zisha', cat:'陶瓷', name:'宜兴紫砂（素烧）', short:'紫砂', E:30, rho:2200, nu:0.24,
+   amps:[1,0.16,0.05,0.01], decay:0.7, def:{plateH:6}, tim:{b:.35,s:.28,w:.75,m:.08}, col:['#c98c6e','#9a5c42','#4e2a1c'],
+   desc:'介于陶与瓷之间：厚实、略带沙感。',
+   src:'紫砂含铁高、呈团粒结构，E=30 为估计*'},
+  {id:'terracotta', cat:'陶瓷', name:'红陶 / 低温陶', short:'红陶', E:6, rho:1800, nu:0.25,
+   amps:[1,0.06,0.01], decay:0.35, def:{plateH:8}, tim:{b:.12,s:.08,w:.85,m:.0}, col:['#d98a6a','#b55a3a','#6a2f1a'],
+   desc:'沉闷短促，敲瓦罐的"笃"。',
+   src:'黏土 800–1000 ℃ 素烧；E≈6 为估计*'},
+  {id:'stoneware', cat:'陶瓷', name:'炻器 / 粗陶', short:'炻器', E:35, rho:2250, nu:0.24,
+   amps:[1,0.18,0.06,0.02], decay:0.9, def:{plateH:6}, tim:{b:.40,s:.32,w:.70,m:.10}, col:['#cdb79a','#a08867','#5a4a35'],
+   desc:'厚实、略闷、尾巴短。',
+   src:'1200–1300 ℃ 烧成、吸水率 0.5–3%；E=35 为估计*'},
+  {id:'glass_boro', cat:'玻璃', name:'高硼硅玻璃', short:'硼硅', E:64, rho:2230, nu:0.20,
+   amps:[1,0.20,0.06,0.02], decay:5.2, def:{plateH:3.5}, tim:{b:.75,s:.92,w:.20,m:.35}, col:['#e9f6fb','#b6dcee','#6aa2bf'],
+   desc:'轻、耐热、清亮，比钠钙玻璃略"薄"。',
+   src:'硼硅玻璃 E≈64 GPa、ρ≈2230 为常用值*'},
+  {id:'crystal', cat:'玻璃', name:'铅晶质玻璃', short:'晶玻', E:58, rho:3100, nu:0.22,
+   amps:[1,0.22,0.07,0.03], decay:4, def:{plateH:4}, tim:{b:.82,s:1.0,w:.35,m:.45}, col:['#f1f6ff','#c6d2ea','#7f8fb5'],
+   desc:'厚重、闪、余音最长——水晶杯的"当——"。',
+   src:'含 PbO 24% 以上；E≈58、ρ≈3100 为典型值*'},
+  {id:'steel', cat:'金属', name:'不锈钢 304 管', short:'不锈钢', E:193, rho:7930, nu:0.29,
+   amps:[1,0.50,0.30,0.18,0.08], decay:9, def:{tubeD:20,tubeW:1.5}, tim:{b:.92,s:.78,w:.25,m:.95}, col:['#f1f3f5','#b5bcc4','#6f7a85'],
+   desc:'硬、亮、余音中长，带钢丝光泽。',
+   src:'304 不锈钢：E=193 GPa、ρ=7930、ν=0.29（工程手册常用值）'},
+  {id:'iron', cat:'金属', name:'碳钢 / 铁管', short:'钢', E:205, rho:7850, nu:0.29,
+   amps:[1,0.46,0.26,0.15,0.06], decay:8, def:{tubeD:22,tubeW:2}, tim:{b:.85,s:.65,w:.30,m:.90}, col:['#d9dee3','#8d98a3','#3f4750'],
+   desc:'沉、硬，余音比铜短，带"铁"的冷。',
+   src:'碳钢 E≈200–210 GPa、ρ≈7850、ν=0.29'},
+  {id:'silver', cat:'金属', name:'银（925 银管）', short:'银', E:76, rho:10400, nu:0.37,
+   amps:[1,0.40,0.22,0.12,0.05], decay:9, def:{tubeD:16,tubeW:1}, tim:{b:.70,s:.80,w:.50,m:.85}, col:['#f4f4f0','#c9cbd0','#8a8f96'],
+   desc:'柔亮、略"沙"、密度大所以同尺寸音更低。',
+   src:'纯银 E≈76–83 GPa、ρ≈10490、ν≈0.37；925 银取接近值*'},
+  {id:'spruce', cat:'木材', name:'云杉（面板材）', short:'云杉', E:11, rho:420, nu:0.30,
+   amps:[1,0.16,0.05,0.02], decay:0.45, def:{barH:12}, tim:{b:.55,s:.15,w:.70,m:.0}, col:['#e9d3ad','#c8a878','#86694a'],
+   desc:'轻、传声快，清脆短促。',
+   src:'云杉顺纹 E≈9–12 GPa、ρ≈400–450；取 E=11、ρ=420*'},
+  {id:'maple', cat:'木材', name:'枫木（硬木棒料）', short:'枫木', E:13, rho:720, nu:0.30,
+   amps:[1,0.20,0.07,0.02], decay:0.55, def:{barH:11}, tim:{b:.62,s:.22,w:.60,m:.0}, col:['#f0dcb8','#d2ad7a','#8f6c45'],
+   desc:'亮而硬、木琴感，尾音干净。',
+   src:'枫木 E≈12–14 GPa、ρ≈700–750*'},
+  {id:'ebony', cat:'木材', name:'乌木 / 黑檀', short:'乌木', E:20, rho:1200, nu:0.30,
+   amps:[1,0.24,0.09,0.03], decay:0.9, def:{barH:12}, tim:{b:.70,s:.32,w:.65,m:.0}, col:['#8a7a70','#4a3a32','#1e1613'],
+   desc:'最硬的木：木条里最亮、最"瓷"的一条。',
+   src:'黑檀 E≈18–22 GPa、ρ≈1150–1300*'},
+  {id:'walnut', cat:'木材', name:'胡桃木', short:'胡桃', E:12, rho:660, nu:0.30,
+   amps:[1,0.15,0.04,0.01], decay:0.5, def:{barH:12}, tim:{b:.40,s:.18,w:.82,m:.0}, col:['#b99270','#86603f','#4c3423'],
+   desc:'温暖，中低频多，短而厚。',
+   src:'胡桃 E≈10–14 GPa、ρ≈600–700*'},
+  {id:'acrylic', cat:'其他', name:'亚克力（PMMA 板）', short:'亚克力', E:3.2, rho:1180, nu:0.35,
+   amps:[1,0.10,0.03], decay:0.4, def:{plateH:5}, tim:{b:.30,s:.22,w:.75,m:.0}, col:['#f2f7fb','#cfe2f0','#88a9c2'],
+   desc:'软、闷、短——玩具感，适合做低龄互动件。',
+   src:'PMMA：E≈3.2 GPa、ρ≈1180、ν≈0.35'},
+  {id:'jade', cat:'其他', name:'玉石（岫玉 / 软玉）', short:'玉石', E:85, rho:2950, nu:0.25,
+   amps:[1,0.24,0.08,0.03], decay:3, def:{plateH:4}, tim:{b:.72,s:.70,w:.55,m:.45}, col:['#e3f0e2','#a8c9a6','#5a7d5c'],
+   desc:'温润清凉，余音中等偏长，"叮"里带润。',
+   src:'软玉 E≈70–90 GPa、ρ≈2900–3000；取 85/2950 为估计*'},
+  {id:'slate', cat:'其他', name:'青石 / 石板', short:'青石', E:45, rho:2600, nu:0.25,
+   amps:[1,0.14,0.04,0.01], decay:3.5, def:{plateH:8}, tim:{b:.38,s:.25,w:.72,m:.05}, col:['#c9d2d6','#8e9ba1','#4d5a61'],
+   desc:'沉、闷、短，像石磬但远没有青铜清亮。',
+   src:'石灰岩类 E≈40–50 GPa、ρ≈2500–2700*'},
+  {id:'carbon', cat:'其他', name:'碳纤维复合管', short:'碳管', E:140, rho:1550, nu:0.30,
+   amps:[1,0.42,0.24,0.12], decay:2.5, def:{tubeD:20,tubeW:1.5}, tim:{b:.86,s:.45,w:.20,m:.60}, col:['#d5d8dc','#4d545c','#1c1f23'],
+   desc:'轻、硬、亮而短，比金属"干"。',
+   src:'单向碳纤维复合材料顺纹 E≈120–160 GPa、ρ≈1500–1600*'},
+  /* ---- 第三批材质（扩充到 42 种） ---- */
+  {id:'qingbai', cat:'陶瓷', name:'青白瓷（影青）', short:'青白瓷', E:71, rho:2380, nu:0.20,
+   amps:[1,0.29,0.11,0.045], decay:4.2, def:{plateH:4}, tim:{b:.84,s:.80,w:.35,m:.55}, col:['#eaf4f6','#b9d6de','#5f8f9e'],
+   desc:'薄胎透光，声清亮带一点水润。',
+   src:'景德镇湖田窑系青白瓷；E/ρ/ν 为估计*'},
+  {id:'zro2', cat:'陶瓷', name:'氧化锆陶瓷（陶瓷刀同款）', short:'氧化锆', E:210, rho:6000, nu:0.30,
+   amps:[1,0.38,0.18,0.09,0.04], decay:3.5, def:{plateH:3}, tim:{b:.95,s:.88,w:.12,m:.72}, col:['#f7f6f2','#dedbd2','#8f8a7c'],
+   desc:'比高铝瓷还硬还重：极亮、极脆，一片小薄片就很高。',
+   src:'3Y-TZP 氧化锆：E≈200–220 GPa、ρ≈6000、ν≈0.30（常用陶瓷力学值）'},
+  {id:'quartzglass', cat:'玻璃', name:'石英玻璃', short:'石英玻', E:73, rho:2200, nu:0.17,
+   amps:[1,0.15,0.04,0.015], decay:14, def:{plateH:4}, tim:{b:.76,s:.98,w:.18,m:.30}, col:['#eef8ff','#c2e0f2','#6f9dbb'],
+   desc:'最纯最清的一声"叮——"，余音极长。',
+   src:'熔融石英：E≈72–74 GPa、ρ≈2200、ν≈0.17（常用值）'},
+  {id:'shell', cat:'其他', name:'贝壳 / 鲍贝片', short:'贝壳', E:80, rho:2800, nu:0.28,
+   amps:[1,0.30,0.14,0.06], decay:1.2, def:{plateH:3}, tim:{b:.80,s:.55,w:.35,m:.55}, col:['#f7f1e6','#d8c8b4','#8f9fb0'],
+   desc:'珍珠母层叠结构：亮、带一点"沙沙"的彩，余音中短。',
+   src:'碳酸钙珍珠层 E≈70–90 GPa、ρ≈2700–2900；取 80/2800 为估计*'},
+  {id:'bamboo_bar', cat:'竹材', name:'楠竹板（竹条）', short:'竹条', E:16, rho:780, nu:0.30,
+   amps:[1,0.20,0.07,0.02], decay:0.7, def:{barH:10}, tim:{b:.50,s:.30,w:.82,m:.05}, col:['#e6d8a6','#bfae6e','#7d6f3a'],
+   desc:'比木条更"干"更脆，带竹青的清苦感。',
+   src:'竹顺纹 E≈10–20 GPa；E=16、ρ=780 为取值*'},
+  {id:'titanium', cat:'金属', name:'钛合金管（TC4）', short:'钛', E:110, rho:4500, nu:0.34,
+   amps:[1,0.48,0.26,0.14,0.06], decay:8, def:{tubeD:20,tubeW:1.5}, tim:{b:.86,s:.80,w:.32,m:.88}, col:['#e8eaec','#a9b0b8','#5c646d'],
+   desc:'比钢轻一半、比铜硬：亮、干、尾巴干净。',
+   src:'TC4（Ti-6Al-4V）：E≈110–114 GPa、ρ≈4430–4500、ν≈0.34（常用值）'},
+  {id:'granite', cat:'其他', name:'花岗岩', short:'花岗岩', E:50, rho:2700, nu:0.26,
+   amps:[1,0.25,0.09,0.03], decay:3, def:{plateH:10}, tim:{b:.46,s:.28,w:.68,m:.08}, col:['#d8d2cb','#a39a90','#5b544d'],
+   desc:'重、实、闷，带砂粒感，尾巴短。',
+   src:'花岗岩 E≈40–60 GPa、ρ≈2600–2800；取 50/2700 为估计*'},
+  {id:'marble', cat:'其他', name:'大理石', short:'大理石', E:55, rho:2700, nu:0.27,
+   amps:[1,0.30,0.10,0.04], decay:2.2, def:{plateH:10}, tim:{b:.55,s:.35,w:.62,m:.10}, col:['#f0eee9','#c9c4ba','#787166'],
+   desc:'比青石亮一点，石磬的"冷"。',
+   src:'方解石类大理石 E≈50–60 GPa、ρ≈2700；取 55/2700 为估计*'},
+  {id:'resin', cat:'其他', name:'光敏树脂（3D 打印件）', short:'树脂', E:2.8, rho:1180, nu:0.36,
+   amps:[1,0.12,0.04], decay:0.3, def:{plateH:4}, tim:{b:.28,s:.15,w:.72,m:.0}, col:['#f3f5f7','#d8dde2','#9aa4ad'],
+   desc:'软、闷、极短——适合打印异形外壳，不适合当发声主体。',
+   src:'光敏树脂 E≈2–3 GPa、ρ≈1150–1200 为典型值*'},
+  {id:'concrete', cat:'其他', name:'混凝土 / 水泥板', short:'水泥', E:30, rho:2300, nu:0.20,
+   amps:[1,0.16,0.05,0.01], decay:0.4, def:{plateH:12}, tim:{b:.30,s:.18,w:.75,m:.05}, col:['#cfd2d4','#a2a7aa','#5d6266'],
+   desc:'又沉又闷又短，工业风/粗野风的"咚"。',
+   src:'普通混凝土 E≈25–35 GPa、ρ≈2300–2400（常用值）'},
+  {id:'gypsum', cat:'其他', name:'石膏', short:'石膏', E:3, rho:2300, nu:0.25,
+   amps:[1,0.05,0.01], decay:0.15, def:{plateH:8}, tim:{b:.12,s:.06,w:.80,m:.0}, col:['#f4f4f2','#dededb','#a6a6a2'],
+   desc:'几乎不响，敲一下"噗"就没了——只适合做模具或填空题材。',
+   src:'石膏 E≈2–4 GPa、ρ≈2300 为典型值*'}
+];
+var MAT_BY = {}; MATS.forEach(function(m){MAT_BY[m.id]=m;});
+
+/* =====================================================================
+   1. 工具函数 & 物理（沿用原版）
+   ===================================================================== */
+function lam2(mode, nu){
+  var v = mode.v, x = NU_GRID;
+  if(nu <= x[0]) return v[0] + (nu-x[0])*(v[1]-v[0])/(x[1]-x[0]);
+  if(nu >= x[3]) return v[3] + (nu-x[3])*(v[3]-v[2])/(x[3]-x[2]);
+  for(var i=0;i<3;i++){ if(nu >= x[i] && nu <= x[i+1]) return v[i] + (nu-x[i])*(v[i+1]-v[i])/(x[i+1]-x[i]); }
+  return v[3];
+}
+function midiToF(m){ return 440*Math.pow(2,(m-69)/12); }
+var NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function noteOf(f){
+  if(!isFinite(f) || f<=0) return {name:'—', midi:0, cents:0};
+  var midi = 69 + 12*Math.log2(f/440);
+  var r = Math.round(midi);
+  var cents = Math.round((midi - r)*100);
+  var name = NOTE[((r%12)+12)%12] + (Math.floor(r/12)-1);
+  return {name:name, midi:r, cents:cents};
+}
+function centsBetween(f1,f2){ return Math.round(1200*Math.log2(f2/f1)); }
+function intervalName(ratio){
+  var st = 12*Math.log2(ratio);
+  var map = [[0,'同度'],[1,'小二度'],[2,'大二度'],[3,'小三度'],[4,'大三度'],[5,'纯四度'],[6,'三全音'],[7,'纯五度'],[8,'小六度'],[9,'大六度'],[10,'小七度'],[11,'大七度'],[12,'八度']];
+  var near = map[0];
+  for(var i=0;i<map.length;i++){ if(Math.abs(st-map[i][0]) <= Math.abs(st-near[0])) near = map[i]; }
+  var c = Math.round(1200*Math.log2(ratio));
+  return (Math.abs(st-near[0])<0.35 ? near[1] : ('≈'+near[1]+'附近')) + '（' + (st>0?'+':'') + st.toFixed(2) + ' 个半音 / ' + c + ' 音分）';
+}
+function fmtHz(f){ return f>=1000 ? Math.round(f).toLocaleString('en-US') : f.toFixed(1); }
+function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+
+/* 物理：三类发声体（输入 mm，内部转 m） */
+function plateFreq(E,rho,nu,a,h){ var am=a/1000, hm=h/1000; return lam2(MODES[0],nu)/(2*Math.PI*am*am)*hm*Math.sqrt(E*1e9/(12*rho*(1-nu*nu))); }
+function tubeFreq(E,rho,D,W,L){ var Dm=D/1000, Wm=W/1000, Lm=L/1000; return 22.3733/(4*Math.PI*Lm*Lm)*Math.sqrt(E*1e9/(2*rho))*Math.sqrt(Dm*Dm+Wm*Wm); }
+function barFreq(E,rho,h,L){ var hm=h/1000, Lm=L/1000; return 1.0278*hm/(Lm*Lm)*Math.sqrt(E*1e9/rho); }
+function solvePlateA(f,E,rho,nu,h){ var c=Math.sqrt(E*1e9/(12*rho*(1-nu*nu))); return Math.sqrt(lam2(MODES[0],nu)*(h/1000)*c/(2*Math.PI*f))*1000; }
+function solveTubeL(f,E,rho,D,W){ var Dm=D/1000, Wm=W/1000; return Math.sqrt(22.3733/(4*Math.PI*f)*Math.sqrt(E*1e9/(2*rho))*Math.sqrt(Dm*Dm+Wm*Wm))*1000; }
+function solveBarL(f,E,rho,h){ return Math.sqrt(1.0278*(h/1000)*Math.sqrt(E*1e9/rho)/f)*1000; }
+function plateFreqFor(lam,E,rho,nu,a,h){ var am=a/1000, hm=h/1000; return lam/(2*Math.PI*am*am)*hm*Math.sqrt(E*1e9/(12*rho*(1-nu*nu))); }
+
+/* =====================================================================
+   2. 全局状态
+   ===================================================================== */
+var S = {mat:'liling', E:70, rho:2400, nu:0.20, a:80, h:5.0, eps:0.25, kappa:0.33, dh:0, karc:1.0, shrink:0};
+var DESIGN = {style:'war', form:'chime', units:[], trans:0, sel:-1};
+var PLAY = {on:false, beat:0.5, sched:null, events:[], loopEnd:0, a0:0, beatOn:-1};
+var HITS = [];
+var DRAG = null, PICK = null;
+var TUNE = {link:-1};
+var GSCALE = '5';
+var SHEET_SCALE = '5';
+var SHEET = {base:0, oct:5, mode:'h', baseHz:null, maxHz:null};
+var GENSEL = {base:9, low:57, high:81, plan:'liling'};
+var lastSheet = null;
+var MATFILTER = 'all';
+var MATTAB_CAT = 'all';
+var LS_KEY = 'liling_chime_workbench_v2';
+var HIST = {stack:[], idx:-1};
+
+/* =====================================================================
+   3. 单元操作
+   ===================================================================== */
+function makeUnit(matId, kind, midi, optH){
+  var m = MAT_BY[matId]||MATS[0], f = midiToF(midi), def = m.def||{};
+  var u = {mat:m.id, kind:kind, midi:midi, mul:1};
+  if(kind==='plate'){ u.h = optH || def.plateH || 5; u.a = solvePlateA(f, m.E, m.rho, m.nu, u.h); }
+  else if(kind==='tube'){ u.D = def.tubeD || 22; u.W = def.tubeW || 2.5; u.L = solveTubeL(f, m.E, m.rho, u.D, u.W); }
+  else { u.h = optH || def.barH || 10; u.L = solveBarL(f, m.E, m.rho, u.h); }
+  return u;
+}
+function unitConst(u){
+  var m = MAT_BY[u.mat] || MATS[0];
+  return {
+    E: (typeof u.E==='number' ? u.E : m.E),
+    rho: (typeof u.rho==='number' ? u.rho : m.rho),
+    nu: (typeof u.nu==='number' ? u.nu : m.nu),
+    m: m
+  };
+}
+function unitFreq(u){
+  var c = unitConst(u);
+  if(u.kind==='plate') return plateFreq(c.E, c.rho, c.nu, u.a*u.mul, u.h);
+  if(u.kind==='tube') return tubeFreq(c.E, c.rho, u.D, u.W, u.L*u.mul);
+  return barFreq(c.E, c.rho, u.h, u.L*u.mul);
+}
+function unitDim(u){
+  if(u.kind==='plate') return 'Ø'+(2*u.a*u.mul).toFixed(0)+'×h'+u.h.toFixed(1)+' mm';
+  if(u.kind==='tube') return 'L'+(u.L*u.mul).toFixed(0)+'×Ø'+u.D.toFixed(0)+'×壁'+u.W.toFixed(1)+' mm';
+  return 'L'+(u.L*u.mul).toFixed(0)+'×h'+u.h.toFixed(1)+' mm';
+}
+/* 换材质 / 换形状：保持频率完全不变，按新参数重算尺寸 */
+function convertUnit(u, matId, kind){
+  var m = MAT_BY[matId]||MATS[0], f = unitFreq(u), def = m.def||{};
+  var same = (matId === u.mat);
+  var E = same && typeof u.E==='number' ? u.E : m.E;
+  var rho = same && typeof u.rho==='number' ? u.rho : m.rho;
+  var nu = same && typeof u.nu==='number' ? u.nu : m.nu;
+  var nc = {mat:m.id, kind:kind, midi:Math.round(noteOf(f).midi), mul:1};
+  if(u.px!==undefined) nc.px = u.px;
+  if(u.py!==undefined) nc.py = u.py;
+  if(u.deg) nc.deg = u.deg;
+  if(kind==='plate'){
+    var h = (u.kind==='plate') ? u.h : (def.plateH||5);
+    nc.h = h; nc.a = solvePlateA(f, E, rho, nu, h);
+  } else if(kind==='tube'){
+    var D = (u.kind==='tube') ? u.D : (def.tubeD||22);
+    var W = (u.kind==='tube') ? u.W : (def.tubeW||2);
+    nc.D = D; nc.W = W; nc.L = solveTubeL(f, E, rho, D, W);
+  } else {
+    var bh = (u.kind==='bar') ? u.h : (def.barH||10);
+    nc.h = bh; nc.L = solveBarL(f, E, rho, bh);
+  }
+  if(same){
+    if(typeof u.E==='number') nc.E = u.E;
+    if(typeof u.rho==='number') nc.rho = u.rho;
+    if(typeof u.nu==='number') nc.nu = u.nu;
+  }
+  return nc;
+}
+function normalizeMul(u){
+  if(u.mul<0.5 || u.mul>1.8){
+    if(u.kind==='plate'){ u.a *= u.mul; } else { u.L *= u.mul; }
+    u.mul = 1;
+  }
+}
+function retune(u, d){
+  var f0 = unitFreq(u), f1 = f0*Math.pow(2, d/12);
+  u.mul = u.mul*Math.sqrt(f0/f1);
+  u.midi = (u.midi||noteOf(f0).midi) + d;
+  normalizeMul(u);
+}
+function validUnit(u){
+  if(!u || !MAT_BY[u.mat]) return false;
+  if(['plate','tube','bar'].indexOf(u.kind)<0) return false;
+  if(typeof u.mul!=='number' || !isFinite(u.mul) || u.mul<=0) u.mul = 1;
+  if(u.kind==='plate') return isFinite(u.a)&&u.a>0 && isFinite(u.h)&&u.h>0;
+  if(u.kind==='tube') return isFinite(u.L)&&u.L>0 && isFinite(u.D)&&u.D>0 && isFinite(u.W)&&u.W>0;
+  return isFinite(u.L)&&u.L>0 && isFinite(u.h)&&u.h>0;
+}
+
+/* =====================================================================
+   4. 音频引擎 + 流动音波
+   ===================================================================== */
+var DPR = Math.min(2, window.devicePixelRatio||1);
+var AUDIO = {ctx:null, master:null};
+function ensureCtx(){
+  if(!AUDIO.ctx){
+    var AC = window.AudioContext||window.webkitAudioContext;
+    AUDIO.ctx = new AC();
+    AUDIO.master = AUDIO.ctx.createGain();
+    AUDIO.master.gain.value = 0.36;
+    if(AUDIO.ctx.createDynamicsCompressor){
+      var comp = AUDIO.ctx.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 18; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.25;
+      AUDIO.master.connect(comp); comp.connect(AUDIO.ctx.destination);
+    } else {
+      AUDIO.master.connect(AUDIO.ctx.destination);
+    }
+  }
+  if(AUDIO.ctx.state === 'suspended'){ try{ AUDIO.ctx.resume(); }catch(e){} }
+  return AUDIO.ctx;
+}
+function t60Of(m, f){
+  // 余音随频率走：材质表给的是 440 Hz 标定的 t60；内耗主导时 T60 = 2.2/(f·η) ∝ 1/f
+  // → 同一个材料，低音余音更长、高音余音更短（所以大瓷片悠长、小瓷片短促，高次泛音一闪即没）
+  var base = (m && typeof m==='object') ? m.decay : m;
+  if(!base || !isFinite(base)) base = 1.5;
+  return clamp(base * (440 / Math.max(60, f)), 0.06, 40);
+}
+function synthTone(f, matId, kind, when, vel, form){
+  var c = ensureCtx();
+  var t0 = (when!==undefined && when!==null) ? Math.max(when, c.currentTime+0.005) : c.currentTime+0.01;
+  var m = MAT_BY[matId];
+  var qing = ((form || DESIGN.form)==='qing');
+  var damp = qing ? 0.62 : 1.0;   // 编磬：磬片架在木托上，接触点会吃振（保守估计，待实测）
+  var parts = PARTIALS[kind]||PARTIALS.plate;
+  var out = c.createGain();
+  out.gain.value = 0.40*vel;
+  out.connect(AUDIO.master);
+  // 1) 敲击瞬态：十几毫秒的带通噪声，补上"打一下"的实体敲击感（硬脆材料更亮更脆，软材料更闷）
+  var hard = m.tim ? m.tim.b : 0.6; if(qing) hard = clamp(hard + 0.18, 0.2, 1);  // 石/木槌比风铃的碰片更硬
+  try{
+    var dur = 0.012 + 0.014*(1-hard);
+    var n = Math.max(1, Math.floor(c.sampleRate * dur));
+    var buf = c.createBuffer(1, n, c.sampleRate); var d = buf.getChannelData(0);
+    for(var i=0;i<n;i++){ d[i] = (Math.random()*2-1) * Math.exp(-i/(n*0.30)); }
+    var src = c.createBufferSource(); src.buffer = buf;
+    var bp = c.createBiquadFilter(); bp.type='bandpass';
+    bp.frequency.value = clamp(f*(2.0+3.0*hard), 600, 6500); bp.Q.value = 1.0;
+    var ng = c.createGain(); ng.gain.value = 0.50*(0.20+0.80*hard)*(qing?1.25:0.92);
+    src.connect(bp); bp.connect(ng); ng.connect(out); src.start(t0);
+  }catch(err){}
+  // 2) 各阶分音：每阶按自己的频率算余音（T60∝1/f），所以高音先走、低音拖着尾巴
+  parts.forEach(function(r,i){
+    var a = m.amps[Math.min(i, m.amps.length-1)];
+    if(a<=0.001) return;
+    var fi = f*r;
+    // 板的双峰（doublet）轻微失谐 → 缓慢拍频，听感"空、闪、活"；管/条的拍频弱一些
+    var beat = (kind==='plate') ? (m.cat==='玻璃'?0.0016:(m.cat==='陶瓷'?0.0011:0.0008)) : (kind==='tube'?0.0006:0.0003);
+    var oscs = (i<=1) ? [[0,a],[beat, a*0.42]] : [[0,a]];
+    oscs.forEach(function(pair){
+      var fr = fi*(1+pair[0]);
+      var o = c.createOscillator(); o.type='sine'; o.frequency.value = fr;
+      var g = c.createGain();
+      var Ti = 1.3333 * t60Of(m, fr) * damp;   // 从峰值衰减到 1e-4（−80 dB）所需时间 → 实际 t60 就是 t60Of
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(Math.max(pair[1],0.0002), t0+0.0025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+0.0025+Ti);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0+0.0025+Ti+0.05);
+    });
+  });
+}
+var WAVE = {voices:[], push:function(f, vel, t, t60){
+  var tau = t60 ? clamp(t60/4.2, 0.12, 3.6) : clamp(0.35 + 260/f, 0.35, 2.2);
+  this.voices.push({f:f, a:vel, t0:t, tau: tau, ph: Math.random()*6.283});
+  if(this.voices.length>40) this.voices.splice(0, this.voices.length-40);
+}};
+function drawWave(t){
+  var cv=document.getElementById('wave'); if(!cv || !cv.offsetParent) return;
+  var r=cv.getBoundingClientRect(); if(!r.width) return;
+  var W=r.width, H=cv.clientHeight||148;
+  if(cv.width!==Math.round(W*DPR)||cv.height!==Math.round(H*DPR)){ cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); }
+  var g=cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
+  WAVE.voices = WAVE.voices.filter(function(v){ return t - v.t0 < 16; });
+  function height(x, shift){
+    var xx=x+shift, y=0;
+    y += 5*Math.sin(xx*0.012 + t*0.9) + 3.2*Math.sin(xx*0.027 - t*1.3 + 1.2) + 1.8*Math.sin(xx*0.055 + t*2.1);
+    for(var i=0;i<WAVE.voices.length;i++){
+      var v=WAVE.voices[i], age=t-v.t0; if(age<0) continue;
+      var e=v.a*Math.exp(-age/v.tau);
+      var lam=clamp(2600/Math.sqrt(v.f/50), 70, 900);
+      var k=6.283/lam, om=1.2 + v.f*0.0022;
+      y += e*34*Math.sin(k*xx - om*age*3.2 + v.ph);
+    }
+    return y;
+  }
+  var base=H*0.52;
+  var layers=[{sh:0,al:.26,sc:1},{sh:42,al:.15,sc:.78},{sh:-34,al:.10,sc:.58}];
+  layers.forEach(function(L){
+    var pts=[]; for(var x=0;x<=W;x+=4){ pts.push(height(x,L.sh)*L.sc); }
+    g.beginPath(); g.moveTo(0,H);
+    for(var j=0;j<pts.length;j++){ g.lineTo(j*4, base-pts[j]); }
+    g.lineTo(W,H); g.closePath();
+    var grd=g.createLinearGradient(0,base-60,0,H);
+    grd.addColorStop(0,'rgba(42,95,143,'+L.al+')'); grd.addColorStop(1,'rgba(42,95,143,0)');
+    g.fillStyle=grd; g.fill();
+    g.beginPath();
+    for(var j2=0;j2<pts.length;j2++){ var yy=base-pts[j2]; if(j2===0) g.moveTo(0,yy); else g.lineTo(j2*4,yy); }
+    g.strokeStyle='rgba(42,95,143,'+(L.al+0.28)+')'; g.lineWidth=1.3; g.stroke();
+  });
+}
+
+/* =====================================================================
+   5. 风格模板（沿用原版数据）+ 编组生成
+   ===================================================================== */
+function schedFromStr(str){
+  var out=[];
+  String(str).trim().split(/\s+/).forEach(function(t){
+    if(!t) return; var q=t.split(':');
+    out.push({m:+q[0], b:q[1]?+q[1]:0.5, v:q[2]?+q[2]:0.9});
+  });
+  return out;
+}
+var STYLES = {
+  war:{ key:'war', name:'抗战 · 烽火铿锵 ·《歌唱祖国》', tag:'进行曲 / 铜管主导', bpm:112, mode:'七声（含清角）· C 宫',
+    mix:'黄铜管 G3·C4·D4 ＋ 醴陵瓷片 E4·F4·G4·A4·C5',
+    order:'由低到高：低音三根铜管定调，瓷片接中高音。',
+    desc:'《歌唱祖国》（王莘 词曲）开头"五星红旗迎风飘扬，胜利歌声多么响亮；歌唱我们亲爱的祖国，从今走向繁荣富强"，按常见简谱整理、节奏取整。',
+    build:function(){ return [
+      {mat:'brass',kind:'tube',midi:55},{mat:'brass',kind:'tube',midi:60},{mat:'brass',kind:'tube',midi:62},
+      {mat:'liling',kind:'plate',midi:64,h:4.5},{mat:'liling',kind:'plate',midi:65,h:4.5},{mat:'liling',kind:'plate',midi:67,h:4.5},
+      {mat:'liling',kind:'plate',midi:69,h:4.5},{mat:'liling',kind:'plate',midi:72,h:4} ]; },
+    sched: schedFromStr('55:0.5:0.7 55:0.5:0.7 60:0.5 67:0.5 64:0.5 60:0.5 67:0.75 69:0.5 67:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.5 69:0.5 67:1.5 72:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.75 69:0.5 62:0.25 62:0.25 67:0.5 67:0.25 69:0.25 67:0.5 65:0.5 64:0.5 62:0.5 60:2')
+  },
+  liqing:{ key:'liqing', name:'抒情 · 月下流水 ·《茉莉花》', tag:'慢板 / 瓷 + 玻璃 + 竹', bpm:72, mode:'五声羽调（C 宫）',
+    mix:'醴陵瓷片 C4·A4 ＋ 景德镇瓷片 E4 ＋ 玻璃片 D4·C5 ＋ 竹管 G4',
+    order:'由低到高，材质相间：大瓷片托底、玻璃片点高音、竹管插在中间。',
+    desc:'江苏民歌《茉莉花》"好一朵美丽的茉莉花……满园花草香也香不过它"，按常见简谱整理；纯五声（1 2 3 5 6），节奏取整。',
+    build:function(){ return [
+      {mat:'liling',kind:'plate',midi:60,h:3},{mat:'glass',kind:'plate',midi:62,h:4},{mat:'jdz',kind:'plate',midi:64,h:4.5},
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:4},{mat:'glass',kind:'plate',midi:72,h:4} ]; },
+    sched: schedFromStr('64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 67:0.5 67:0.5 67:0.5 64:0.5 67:0.5 67:0.5 67:0.5 67:0.5 67:1.5 64:0.5 62:0.5 64:0.5 67:0.5 64:0.5 62:0.5 60:0.5 60:0.5 62:0.5 60:2 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:2')
+  },
+  zen:{ key:'zen', name:'禅意 · 瓷磬青岚 ·《送别》', tag:'散板 / 瓷为主 + 竹', bpm:66, mode:'七声（含变宫、清角）· C 宫',
+    mix:'醴陵瓷片 C4·D4·E4·A4·B4·E5 ＋ 景德镇瓷片 C5 ＋ 玻璃片 D5·F5 ＋ 竹管 G4',
+    order:'由低到高：最低的大瓷片托底，竹管在 G4 做"气口"，玻璃片放在最高处。',
+    desc:'李叔同《送别》"长亭外，古道边，芳草碧连天……"，按常见简谱整理，节奏取整。',
+    build:function(){ return [
+      {mat:'liling',kind:'plate',midi:60,h:4},{mat:'liling',kind:'plate',midi:62,h:4.5},{mat:'liling',kind:'plate',midi:64,h:4.5},
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:4},{mat:'liling',kind:'plate',midi:71,h:3.5},
+      {mat:'jdz',kind:'plate',midi:72,h:5},{mat:'glass',kind:'plate',midi:74,h:4},{mat:'liling',kind:'plate',midi:76,h:4},
+      {mat:'glass',kind:'plate',midi:77,h:3.5} ]; },
+    sched: schedFromStr('67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 72:0.5 74:0.5 76:0.5 74:0.5 72:0.5 74:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5 69:0.5 72:0.5 72:1.5 71:0.5 69:0.5 71:0.5 72:1.5 69:0.5 71:0.5 72:0.5 69:0.5 69:0.5 67:0.5 64:0.5 60:0.5 62:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5')
+  },
+  free:{ key:'free', name:'自由 DIY ·《孤勇者》', tag:'陈奕迅 / 流行热曲 / 全自选', bpm:78, mode:'六声加变宫（C 宫 → A 羽）',
+    mix:'黄铜管 A4·B4·C5 ＋ 醴陵瓷片 D5·E5·G5 ＋ 玻璃 A5',
+    order:'由低到高：低音三根铜管定调，中音三片醴陵瓷，最高一片玻璃。',
+    desc:'《孤勇者》（唐恬词、钱雷曲、陈奕迅唱）副歌整段，按常见简谱整理、八分音符为一拍、末音拖长；原曲 1=B，这里移到 1=C 方便风铃演奏（A4–A5）。',
+    build:function(){ return [
+      {mat:'brass',kind:'tube',midi:69},{mat:'brass',kind:'tube',midi:71},{mat:'brass',kind:'tube',midi:72},
+      {mat:'liling',kind:'plate',midi:74,h:4.5},{mat:'liling',kind:'plate',midi:76,h:4.5},{mat:'liling',kind:'plate',midi:79,h:4.5},
+      {mat:'glass',kind:'plate',midi:81,h:4} ]; },
+    sched: schedFromStr('69:0.5:0.75 71:0.5:0.75 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 69:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:1 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:0.5 79:1 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:2.5 79:0.5 79:0.5 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:3')
+  },
+  custom:{ key:'custom', name:'自定音域 · 五/六/七声', tag:'生成器', bpm:84, mode:'自选调式', mix:'自选材质方案',
+    order:'生成器按音高由低到高排好；之后每件都能拖、能换材质。',
+    desc:'上面「音域 DIY 生成器」选的：调式、主音、最低音、最高音、材质方案、壁厚。',
+    build:function(){ return genUnitsFromUI(); }, sched:null }
+};
+STYLES.war.demoName='《歌唱祖国》开头段';
+STYLES.liqing.demoName='《茉莉花》';
+STYLES.zen.demoName='《送别》';
+STYLES.free.demoName='《孤勇者》副歌';
+STYLES.custom.demoName='自编练习曲（当前排列由低到高）';
+
+function buildFromStyle(key, keepBpm, autoplay){
+  var st = STYLES[key]; if(!st) return;
+  DESIGN.style = key; DESIGN.trans = 0; DESIGN.units = []; DESIGN.sel = -1;
+  st.build().forEach(function(d){ DESIGN.units.push(makeUnit(d.mat, d.kind, d.midi, d.h)); });
+  if(!keepBpm){ setBpm(st.bpm); }
+  stopDemo();
+  commit();
+  renderAll();
+  if(autoplay) startDemo();
+}
+function setBpm(v){
+  var b=document.getElementById('bpm'); b.value=v;
+  document.getElementById('bpmShow').textContent=v;
+}
+
+/* =====================================================================
+   6. 自定音域生成器
+   ===================================================================== */
+function gRead(){
+  var sc=SCALES[GSCALE];
+  var base=GENSEL.base;
+  var low=GENSEL.low, high=GENSEL.high;
+  if(high<low){ var t=high; high=low; low=t; }
+  var notes=[];
+  for(var m=low;m<=high;m++){ var pc=((m-base)%12+12)%12; var i=sc.steps.indexOf(pc); if(i>=0) notes.push({m:m, deg:sc.names[i], name:noteOf(midiToF(m)).name}); }
+  return {sc:sc, base:base, low:low, high:high, notes:notes, plan:GENSEL.plan,
+          h:parseFloat(document.getElementById('gH').value), mul:parseFloat(document.getElementById('gMul').value)};
+}
+function gPreviewText(){
+  var g=gRead(), el=document.getElementById('gPreview');
+  if(!el) return;
+  if(!g.notes.length){ el.textContent='这个音域里一个音都没有，拉宽一点或换调式。'; return; }
+  el.textContent='将生成 '+g.notes.length+' 件：'+g.notes[0].name+'（'+g.notes[0].deg+'）… '+g.notes[g.notes.length-1].name+'（'+g.notes[g.notes.length-1].deg+'），'+g.sc.name+'，'+NOTE[g.base]+' 宫';
+}
+function syncGenLabels(){
+  var gh=document.getElementById('gH'), gm=document.getElementById('gMul');
+  if(gh) document.getElementById('gHShow').textContent=parseFloat(gh.value).toFixed(1);
+  if(gm) document.getElementById('gMShow').textContent=parseFloat(gm.value).toFixed(2);
+  gPreviewText();
+}
+function genUnitsFromUI(){
+  var g=gRead(), out=[];
+  var cyc={liling_jdz:['liling','jdz'], liling_glass:['liling','glass'], liqing:['liling','glass','jdz','bamboo'],
+           war:['brass','brass','liling'], metal:['brass','steel'], wood:['rosewood','maple','spruce']};
+  var mid=(g.low+g.high)/2;
+  g.notes.forEach(function(n,idx){
+    var mat, kind;
+    if(g.plan==='liling'){ mat='liling'; kind='plate'; }
+    else if(g.plan==='jdz'){ mat='jdz'; kind='plate'; }
+    else if(g.plan==='war'){ mat=(n.m<=mid)?'brass':'liling'; kind=(n.m<=mid)?'tube':'plate'; }
+    else if(g.plan==='liqing'){ var c=cyc.liqing[idx%cyc.liqing.length]; mat=c; kind=(c==='bamboo')?'tube':'plate'; }
+    else if(g.plan==='random'){
+      var r=MATS[Math.floor(Math.random()*MATS.length)]; mat=r.id;
+      if(r.def.tubeD && Math.random()<0.7) kind='tube';
+      else if(r.def.barH && !r.def.plateH) kind='bar';
+      else if(r.def.plateH) kind='plate';
+      else kind = r.def.tubeD ? 'tube' : 'plate';
+    }
+    else { var c2=cyc[g.plan]; mat=c2[idx%c2.length];
+      kind=(mat==='brass'||mat==='steel'||mat==='bamboo')?'tube':(mat==='rosewood'||mat==='maple'||mat==='spruce')?'bar':'plate'; }
+    var u=makeUnit(mat, kind, n.m, (kind==='plate')?g.h:undefined);
+    u.mul=g.mul; u.deg=n.deg;
+    out.push(u);
+  });
+  return out;
+}
+function runGenerator(auto){
+  var g=gRead();
+  if(!g.notes.length){ gPreviewText(); return; }
+  var planTxt=gPlanLabel(g.plan);
+  STYLES.custom.mode=g.sc.name+'（'+NOTE[g.base]+' 为宫）';
+  STYLES.custom.mix=planTxt+'；壁厚基准 '+g.h+' mm；尺寸倍率 ×'+g.mul.toFixed(2);
+  STYLES.custom.order='按音高由低到高排好；之后每件都能改。';
+  STYLES.custom.desc='由「自定音域生成器」生成：'+g.sc.name+'，'+NOTE[g.base]+' 宫，'+noteOf(midiToF(g.low)).name+'–'+noteOf(midiToF(g.high)).name+'。';
+  buildFromStyle('custom', true, auto===true);
+  toast('已按生成器生成 '+DESIGN.units.length+' 件新编组', '撤销', undo);
+}
+function applyToCurrent(){
+  var g=gRead();
+  if(!g.notes.length){ gPreviewText(); return; }
+  if(!DESIGN.units.length){ runGenerator(false); return; }
+  var prev = DESIGN.units.slice().sort(function(a,b){ return unitFreq(a)-unitFreq(b); });
+  var pat = prev.map(function(u){ return {mat:u.mat, kind:u.kind, h:u.h, D:u.D, W:u.W, mul:u.mul}; });
+  var out=[];
+  g.notes.forEach(function(n, idx){
+    var p = pat.length ? pat[idx % pat.length] : {mat:'liling', kind:'plate', h:g.h, mul:g.mul};
+    var u;
+    if(p.kind==='tube'){
+      u = makeUnit(p.mat, 'tube', n.m);
+      u.D = p.D || (MAT_BY[p.mat].def && MAT_BY[p.mat].def.tubeD) || 22;
+      u.W = p.W || (MAT_BY[p.mat].def && MAT_BY[p.mat].def.tubeW) || 2;
+      u.L = solveTubeL(midiToF(n.m), MAT_BY[p.mat].E, MAT_BY[p.mat].rho, u.D, u.W);
+    } else if(p.kind==='bar'){
+      u = makeUnit(p.mat, 'bar', n.m, (p.h||8)*1);
+    } else {
+      u = makeUnit(p.mat, 'plate', n.m, p.h||g.h);
+    }
+    u.mul = p.mul || 1; u.deg = n.deg;
+    out.push(u);
+  });
+  DESIGN.units = out; DESIGN.sel = -1; DESIGN.trans = 0; DESIGN.style = 'custom';
+  STYLES.custom.mode = g.sc.name+'（'+NOTE[g.base]+' 为宫）';
+  STYLES.custom.mix = '沿用原排列的材质顺序 × '+(pat.length||1)+' 种（共 '+out.length+' 件）';
+  STYLES.custom.order = '按音高由低到高重排，宫音 / 音域按上方所选';
+  STYLES.custom.desc = '从原排列转换而来：保留材质顺序，音阶换成 '+g.sc.name+'，音域 '+noteOf(midiToF(g.low)).name+'–'+noteOf(midiToF(g.high)).name+'。';
+  stopDemo(); commit(); renderAll();
+  toast('已把当前编组套成新音阶（'+g.sc.name+' · '+out.length+' 件）', '撤销', undo);
+}
+
+/* =====================================================================
+   7. 撤销 / 重做 / 自动保存
+   ===================================================================== */
+function cleanUnit(u){
+  var c={};
+  for(var k in u){ if(k==='swingT'||k==='vel'||k==='dragging') continue; c[k]=u[k]; }
+  return c;
+}
+function designSnap(){
+  var bpmEl = document.getElementById('bpm');
+  return JSON.stringify({
+    style: DESIGN.style, form: DESIGN.form||'chime', trans: DESIGN.trans, sel: -1,
+    bpm: bpmEl ? +bpmEl.value : 112,
+    units: DESIGN.units.map(cleanUnit)
+  });
+}
+function updateHistUI(){
+  var u=document.getElementById('btnUndo'), r=document.getElementById('btnRedo');
+  if(u) u.disabled = HIST.idx<=0;
+  if(r) r.disabled = HIST.idx>=HIST.stack.length-1;
+}
+function commit(){
+  if(commit.t){ clearTimeout(commit.t); commit.t=null; }
+  var s=designSnap();
+  if(HIST.idx>=0 && HIST.stack[HIST.idx]===s){ saveSoon(); return; }
+  HIST.stack = HIST.stack.slice(0, HIST.idx+1);
+  HIST.stack.push(s);
+  if(HIST.stack.length>80) HIST.stack.shift();
+  HIST.idx = HIST.stack.length-1;
+  updateHistUI();
+  saveSoon();
+}
+function commitSoon(){
+  if(commit.t) clearTimeout(commit.t);
+  commit.t = setTimeout(commit, 450);
+}
+function applySnap(s){
+  var d=JSON.parse(s);
+  DESIGN.style = d.style || 'war';
+  DESIGN.form = (d.form==='qing') ? 'qing' : 'chime';
+  DESIGN.trans = d.trans || 0;
+  DESIGN.units = (d.units||[]).filter(validUnit);
+  DESIGN.sel = -1;
+  if(d.bpm) setBpm(d.bpm);
+  stopDemo(); renderAll();
+  saveSoon();
+}
+function undo(){
+  if(commit.t){ clearTimeout(commit.t); commit.t=null; }
+  if(HIST.idx<=0) return;
+  HIST.idx--; applySnap(HIST.stack[HIST.idx]); updateHistUI(); toast('已撤销');
+}
+function redo(){
+  if(commit.t){ clearTimeout(commit.t); commit.t=null; }
+  if(HIST.idx>=HIST.stack.length-1) return;
+  HIST.idx++; applySnap(HIST.stack[HIST.idx]); updateHistUI(); toast('已重做');
+}
+var saveT = null;
+function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 260); }
+function saveNow(){
+  try{
+    var g = {scale:GSCALE, base:GENSEL.base, low:GENSEL.low, high:GENSEL.high, plan:GENSEL.plan,
+             h:+document.getElementById('gH').value, mul:+document.getElementById('gMul').value};
+    var sh = {scale:SHEET_SCALE, base:SHEET.base, oct:SHEET.oct, mode:SHEET.mode, baseHz:SHEET.baseHz, maxHz:SHEET.maxHz};
+    var bpmEl = document.getElementById('bpm');
+    var payload = {v:2, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
+                   S:{mat:S.mat, E:S.E, rho:S.rho, nu:S.nu, a:S.a, h:S.h, eps:S.eps, kappa:S.kappa, dh:S.dh, karc:S.karc, shrink:S.shrink},
+                   gen:g, sheet:sh};
+    localStorage.setItem(LS_KEY, JSON.stringify(payload));
+    flashSaved(true);
+  }catch(e){ flashSaved(false); }
+}
+var savedT=null;
+function flashSaved(ok){
+  var el=document.getElementById('saveState'); if(!el) return;
+  el.textContent = ok ? '已自动保存' : '保存不可用';
+  clearTimeout(savedT); savedT=setTimeout(function(){ el.textContent='自动保存'; }, 1600);
+}
+function restoreState(){
+  try{
+    var raw = localStorage.getItem(LS_KEY); if(!raw) return false;
+    var d = JSON.parse(raw);
+    if(!d || d.v!==2 || !d.design || !Array.isArray(d.design.units)) return false;
+    var units = d.design.units.filter(validUnit);
+    if(!units.length) return false;
+    // 调音台参数
+    if(d.S && MAT_BY[d.S.mat]){
+      S.mat=d.S.mat;
+      ['E','rho','nu','a','h','eps','kappa','dh','karc','shrink'].forEach(function(k){ if(typeof d.S[k]==='number' && isFinite(d.S[k])) S[k]=d.S[k]; });
+      document.getElementById('ra').value=S.a; document.getElementById('rh').value=S.h;
+      document.getElementById('re').value=S.eps; document.getElementById('rk').value=S.kappa;
+      document.getElementById('rd').value=S.dh; document.getElementById('rka').value=S.karc; document.getElementById('rsh').value=S.shrink;
+      syncMatUI();
+    }
+    // 生成器
+    if(d.gen){
+      if(SCALES[d.gen.scale]){ GSCALE=d.gen.scale; document.querySelectorAll('#gScaleRow button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===GSCALE); }); }
+      if(d.gen.base!==undefined && isFinite(+d.gen.base)) GENSEL.base=clamp(Math.round(+d.gen.base),0,11);
+      if(d.gen.low!==undefined && isFinite(+d.gen.low)) GENSEL.low=clamp(Math.round(+d.gen.low),36,72);
+      if(d.gen.high!==undefined && isFinite(+d.gen.high)) GENSEL.high=clamp(Math.round(+d.gen.high),60,108);
+      if(d.gen.plan && gPlanLabel(d.gen.plan)) GENSEL.plan=d.gen.plan;
+      if(d.gen.h!==undefined) document.getElementById('gH').value=d.gen.h;
+      if(d.gen.mul!==undefined) document.getElementById('gMul').value=d.gen.mul;
+      syncGenUI();
+    }
+    // 制样表
+    if(d.sheet){
+      if(SCALES[d.sheet.scale]){ SHEET_SCALE=d.sheet.scale; document.querySelectorAll('#scaleRow button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===SHEET_SCALE); }); }
+      if(d.sheet.base!==undefined) SHEET.base=clamp(Math.round(+d.sheet.base)||0,0,11);
+      if(d.sheet.oct!==undefined) SHEET.oct=clamp(Math.round(+d.sheet.oct)||5,2,7);
+      if(d.sheet.mode==='a'||d.sheet.mode==='h') SHEET.mode=d.sheet.mode;
+      SHEET.baseHz=(typeof d.sheet.baseHz==='number' && isFinite(d.sheet.baseHz) && d.sheet.baseHz>=20 && d.sheet.baseHz<=20000) ? d.sheet.baseHz : null;
+      SHEET.maxHz=(typeof d.sheet.maxHz==='number' && isFinite(d.sheet.maxHz) && d.sheet.maxHz>0) ? d.sheet.maxHz : null;
+      syncSheetUI();
+    }
+    DESIGN.style = STYLES[d.design.style] ? d.design.style : 'war';
+    DESIGN.form = (d.design.form==='qing') ? 'qing' : 'chime';
+    DESIGN.trans = d.design.trans||0;
+    DESIGN.units = units;
+    DESIGN.sel = -1;
+    if(d.design.bpm) setBpm(d.design.bpm);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* =====================================================================
+   8. 画面：风铃
+   ===================================================================== */
+function roundRectPath(g,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  g.beginPath(); g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h); g.lineTo(x+r,y+h);
+  g.quadraticCurveTo(x,y+h,x,y+h-r); g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y); g.closePath();
+}
+function stageMaxPy(){
+  var cv=document.getElementById('stage');
+  var H=(cv && cv.clientHeight)||380;
+  return Math.max(36, H-270);
+}
+function drawStage(t){
+  var cv=document.getElementById('stage'); if(!cv || !cv.offsetParent) return;
+  var r=cv.getBoundingClientRect(); if(!r.width) return;
+  var W=r.width, H=cv.clientHeight||380;
+  if(cv.width!==Math.round(W*DPR)||cv.height!==Math.round(H*DPR)){ cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); }
+  var g=cv.getContext('2d'); g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
+
+  var isQing = ((DESIGN.form||'chime')==='qing');
+  if(isQing){
+    // 编磬：木架（上梁 + 两根立柱 + 底座），磬片挂在梁下的小钩上
+    var wg=g.createLinearGradient(0,10,0,24); wg.addColorStop(0,'#b98a5e'); wg.addColorStop(1,'#8a5a36');
+    g.fillStyle=wg; roundRectPath(g,8,12,W-16,11,3); g.fill();
+    g.fillStyle='#7a4e2e'; g.fillRect(12,21,8,H-34); g.fillRect(W-20,21,8,H-34);
+    g.fillStyle=wg; roundRectPath(g,6,H-15,W-12,9,3); g.fill();
+    g.fillStyle='rgba(255,255,255,.16)'; g.fillRect(12,14,W-24,1.5);
+  } else {
+    // 风铃：一根横杆，下面只靠一根线吊着
+    g.fillStyle='#c8d3de'; g.fillRect(10,22,W-20,6);
+    g.fillStyle='#9fb3c4'; g.beginPath(); g.arc(14,25,5,0,6.283); g.fill(); g.beginPath(); g.arc(W-14,25,5,0,6.283); g.fill();
+  }
+
+  var n=DESIGN.units.length; HITS=[];
+  if(!n) return;
+  var maxMM=1;
+  DESIGN.units.forEach(function(u){ var mm = u.kind==='plate' ? 2*u.a*u.mul : u.L*u.mul; if(mm>maxMM) maxMM=mm; });
+  var dense = n>12 ? 0.7 : (n>8 ? 0.84 : 1);
+  var slot=(W-28)/n;
+  var maxWMM=1;
+  DESIGN.units.forEach(function(u){ var mm = u.kind==='plate' ? 2*u.a*u.mul : (u.kind==='tube' ? u.D*1.9 : u.h*1.6); if(mm>maxWMM) maxWMM=mm; });
+  var s=Math.min(0.36, (H-158)/maxMM, slot*1.05/maxWMM) * dense;
+
+  DESIGN.units.forEach(function(u,i){
+    var m=MAT_BY[u.mat];
+    var cx = (u.px!==undefined) ? 26 + u.px*(W-52) : 28+slot*(i+0.5);
+    var py = u.py||0; var dy = 10 + py;
+    var angle=0;
+    if(!isQing && u.swingT){ var age=t-u.swingT; if(age<3 && age>=0) angle = 0.17*u.vel*Math.exp(-age*2.2)*Math.sin(age*14); }
+    var wpx=14, hpx=60;
+    g.save(); g.translate(cx, 28); g.rotate(angle);
+    if(isQing){
+      g.strokeStyle='#8f6b45'; g.lineWidth=2.6; g.beginPath(); g.moveTo(0,0); g.lineTo(0,dy+3); g.stroke();
+      g.fillStyle='#8f6b45'; g.beginPath(); g.arc(0,dy+3,2.6,0,6.283); g.fill();
+    } else {
+      g.strokeStyle='#9fb3c4'; g.lineWidth=1.2; g.beginPath(); g.moveTo(0,0); g.lineTo(0,dy); g.stroke();
+    }
+    if(u.kind==='plate'){
+      var rpx=Math.max(12, u.a*u.mul*s);
+      if(isQing){
+        // 编磬：磬片是竖长、上窄下宽的板，顶上钻一个小孔
+        wpx = Math.max(20, rpx*1.5); hpx = Math.max(34, rpx*2.0);
+        var sg=g.createLinearGradient(-wpx/2,dy,wpx/2,dy+hpx);
+        sg.addColorStop(0,m.col[0]); sg.addColorStop(0.5,m.col[1]); sg.addColorStop(1,m.col[2]);
+        g.fillStyle=sg; g.beginPath();
+        g.moveTo(-wpx*0.36,dy); g.lineTo(wpx*0.36,dy);
+        g.quadraticCurveTo(wpx*0.5,dy+hpx*0.05,wpx*0.5,dy+hpx*0.15);
+        g.quadraticCurveTo(wpx*0.5,dy+hpx*0.92,wpx*0.30,dy+hpx);
+        g.lineTo(-wpx*0.30,dy+hpx);
+        g.quadraticCurveTo(-wpx*0.5,dy+hpx*0.92,-wpx*0.5,dy+hpx*0.15);
+        g.quadraticCurveTo(-wpx*0.5,dy+hpx*0.05,-wpx*0.36,dy);
+        g.closePath(); g.fill();
+        g.strokeStyle=m.col[2]; g.lineWidth=1.4; g.stroke();
+        g.fillStyle='rgba(27,42,58,.30)'; g.beginPath(); g.arc(0,dy+hpx*0.11,Math.max(1.6,wpx*0.055),0,6.283); g.fill();
+        g.fillStyle='rgba(255,255,255,.26)'; g.beginPath(); g.ellipse(-wpx*0.17,dy+hpx*0.44,wpx*0.07,hpx*0.16,-0.18,0,6.283); g.fill();
+      } else {
+      wpx=2*rpx; hpx=2*rpx;
+      g.translate(0, dy+rpx);
+      var grd=g.createRadialGradient(-rpx*0.3,-rpx*0.3,rpx*0.1,0,0,rpx);
+      grd.addColorStop(0,'#ffffff'); grd.addColorStop(0.35,m.col[0]); grd.addColorStop(1,m.col[1]);
+      g.fillStyle=grd; g.beginPath(); g.arc(0,0,rpx,0,6.283); g.fill();
+      g.strokeStyle=m.col[2]; g.lineWidth=1.4; g.stroke();
+      g.beginPath(); g.arc(0,0,Math.max(2,rpx*0.12),0,6.283); g.strokeStyle='rgba(27,42,58,.25)'; g.lineWidth=1; g.stroke();
+      g.translate(0, -(dy+rpx));
+      }
+    } else {
+      var lpx=Math.max(26, u.L*u.mul*s); hpx=lpx;
+      if(u.kind==='tube'){ wpx=clamp(u.D*s*1.9, 9, 30);
+        var tg=g.createLinearGradient(-wpx/2,0,wpx/2,0);
+        tg.addColorStop(0,m.col[2]); tg.addColorStop(0.32,m.col[1]); tg.addColorStop(0.55,m.col[0]); tg.addColorStop(1,m.col[2]);
+        g.fillStyle=tg; roundRectPath(g,-wpx/2,dy,wpx,lpx,Math.min(wpx/2,6)); g.fill();
+        g.strokeStyle='rgba(27,42,58,.35)'; g.lineWidth=1; roundRectPath(g,-wpx/2,dy,wpx,lpx,Math.min(wpx/2,6)); g.stroke();
+        g.fillStyle='rgba(20,35,50,.35)'; g.beginPath(); g.ellipse(0,dy+4,wpx*0.3,2,0,0,6.283); g.fill();
+        g.beginPath(); g.ellipse(0,dy+lpx-4,wpx*0.3,2,0,0,6.283); g.fill();
+      } else { wpx=clamp(u.h*s*1.6, 8, 24);
+        var bg=g.createLinearGradient(-wpx/2,0,wpx/2,0);
+        bg.addColorStop(0,m.col[2]); bg.addColorStop(0.35,m.col[1]); bg.addColorStop(0.6,m.col[0]); bg.addColorStop(1,m.col[2]);
+        g.fillStyle=bg; roundRectPath(g,-wpx/2,dy,wpx,lpx,3); g.fill();
+        g.strokeStyle='rgba(27,42,58,.3)'; g.lineWidth=1; roundRectPath(g,-wpx/2,dy,wpx,lpx,3); g.stroke();
+        g.strokeStyle='rgba(27,42,58,.12)'; g.lineWidth=0.8;
+        for(var q=0.25;q<1;q+=0.25){ g.beginPath(); g.moveTo(-wpx/2+2,dy+lpx*q); g.lineTo(wpx/2-2,dy+lpx*q+2); g.stroke(); }
+      }
+    }
+    if(u.swingT){
+      var ag=t-u.swingT;
+      if(ag<0.55 && ag>=0){ var al=(1-ag/0.55)*0.6; g.strokeStyle='rgba(42,95,143,'+al.toFixed(3)+')'; g.lineWidth=2;
+        g.beginPath(); g.arc(0, dy+hpx*(u.kind==='plate'?0.5:0.55), wpx/2+6+ag*46, 0, 6.283); g.stroke(); }
+    }
+    if(u.dragging){ g.strokeStyle='rgba(162,85,47,.6)'; g.lineWidth=1.4; g.setLineDash([5,4]); g.strokeRect(-wpx/2-6, -6, wpx+12, dy+hpx+14); g.setLineDash([]); }
+    g.restore();
+
+    if(i===DESIGN.sel){
+      var srx=cx-wpx/2-8, sry=23, srw=wpx+16, srh=dy+hpx+24;
+      g.fillStyle='rgba(42,95,143,.10)'; roundRectPath(g, srx, sry, srw, srh, 9); g.fill();
+      g.strokeStyle='rgba(42,95,143,.9)'; g.lineWidth=1.8; g.setLineDash([6,4]); roundRectPath(g, srx, sry, srw, srh, 9); g.stroke(); g.setLineDash([]);
+    }
+
+    var nn=noteOf(unitFreq(u));
+    g.textAlign='center';
+    g.fillStyle='#7b8a99'; g.font='10px "Noto Sans SC",sans-serif'; g.fillText(String(i+1), cx, 14);
+    var ly = 28+dy+hpx+15; if(ly>H-28) ly=H-28;
+    var narrow = slot<46;
+    g.fillStyle='#1b2a3a'; g.font='600 '+(narrow?10.5:12.5)+'px "Noto Sans SC",sans-serif'; g.fillText(nn.name, cx, ly);
+    g.fillStyle='#7b8a99'; g.font=(narrow?9:10.5)+'px "Noto Sans SC",sans-serif'; g.fillText(m.short, cx, ly+13);
+    HITS.push({cx:cx, x:cx-wpx/2-12, y:26, w:wpx+24, h:dy+hpx+30, i:i});
+  });
+}
+function strike(u, when, vel){
+  var f=unitFreq(u), form=DESIGN.form||'chime';
+  synthTone(f, u.mat, u.kind, when, vel, form);
+  var now=performance.now()/1000;
+  u.swingT = (when && AUDIO.ctx && when>AUDIO.ctx.currentTime+0.05) ? now + (when-AUDIO.ctx.currentTime) : now;
+  u.vel = vel||0.9;
+  WAVE.push(f, vel||0.9, now, t60Of(MAT_BY[u.mat], f) * (form==='qing'?0.62:1));
+}
+function normAll(W){
+  var n=DESIGN.units.length, slot=(W-28)/Math.max(1,n);
+  DESIGN.units.forEach(function(u,i){
+    if(u.px===undefined) u.px = clamp(((28+slot*(i+0.5))-26)/(W-52), 0, 1);
+    if(u.py===undefined) u.py = 0;
+  });
+}
+function placedNew(u){
+  var anyPx = DESIGN.units.some(function(x){ return x.px!==undefined; });
+  if(!anyPx) return;
+  var cw=document.getElementById('stage').getBoundingClientRect().width||600;
+  normAll(cw);
+  var prev=DESIGN.units[DESIGN.units.length-2];
+  u.px=clamp((prev? prev.px : 0.5)+0.09, 0.02, 0.98);
+  u.py=prev? (prev.py||0) : 0;
+}
+
+/* =====================================================================
+   9. 渲染：清单 / 检查面板 / 模板信息
+   ===================================================================== */
+function matPalette(selId, cat){
+  var h='';
+  MATS.forEach(function(m){
+    if(cat && cat!=='all' && m.cat!==cat) return;
+    h += '<button class="mchip'+(m.id===selId?' on':'')+'" data-mat="'+m.id+'" title="'+m.name+' · '+m.desc+'"><i style="background:'+m.col[1]+'"></i>'+m.short+'</button>';
+  });
+  return h || '<span class="hint">这个分类下没有材料</span>';
+}
+function renderUnits(){
+  var box=document.getElementById('unitList');
+  var cnt=document.getElementById('unitCount');
+  if(cnt) cnt.textContent = DESIGN.units.length ? '· '+DESIGN.units.length+' 件' : '';
+  if(!DESIGN.units.length){ box.innerHTML='<div class="hint">还没有发声单元：点上面的「＋ 瓷片 / 管 / 条」，或在顶部选一个风格模板。</div>'; return; }
+  var h='';
+  DESIGN.units.forEach(function(u,i){
+    var f=unitFreq(u), nn=noteOf(f), m=MAT_BY[u.mat];
+    h += '<div class="urow'+(i===DESIGN.sel?' sel':'')+'" data-i="'+i+'">'
+      + '<span class="uidx">'+(i+1)+'</span>'
+      + '<span class="udot"><i style="background:'+m.col[1]+';border-color:'+m.col[2]+'"></i></span>'
+      + '<span class="unote">'+nn.name+'</span>'
+      + '<span class="ufreq">'+fmtHz(f)+' Hz</span>'
+      + '<span class="umeta">'+m.short+' · '+KIND_CN[u.kind]+' · '+unitDim(u)+'</span>'
+      + (u.deg?'<span class="tag b">'+u.deg+'</span>':'')
+      + '</div>';
+  });
+  box.innerHTML=h;
+}
+function renderEditor(){
+  var el=document.getElementById('editor');
+  var i=DESIGN.sel, u=(i>=0) ? DESIGN.units[i] : null;
+  if(!u){
+    el.innerHTML = '<div class="empty"><b>点一件开始调整</b>'
+      + '<ul><li>点画面里的一件（或下方清单里的一行）→ 选中并试听</li>'
+      + '<li>在这里换材质、改尺寸、升降半音、调顺序</li>'
+      + '<li>排版默认锁住、不会手滑挪位；真要挪位置，先点「🔒 排版已锁」解锁，拖一次后自动重新上锁。所有改动都能撤销</li></ul></div>';
+    return;
+  }
+  var m=MAT_BY[u.mat], f=unitFreq(u), nn=noteOf(f);
+  var isPlate=u.kind==='plate', isTube=u.kind==='tube';
+  var tmin=isPlate?1:(isTube?0.5:4), tmax=isPlate?12:(isTube?8:30), tstep=0.1;
+  var tval=isPlate?u.h:(isTube?u.W:u.h), tlabel=isPlate?'壁厚 h':(isTube?'壁厚 W':'厚 h');
+  var ovr=(typeof u.E==='number'||typeof u.nu==='number')?' <span class="tag w">自定义参数</span>':'';
+  var cats=['all','陶瓷','玻璃','金属','木材','竹材','其他'];
+  var h=''
+   + '<div class="insp-top"><span class="idx">'+(i+1)+'</span><div><div class="insp-note"><b>'+nn.name+'</b><span class="hz">'+fmtHz(f)+' Hz</span>'+(u.deg?'<span class="tag b">'+u.deg+'</span>':'')+'</div>'
+   + '<div class="insp-sub">'+m.short+' · '+KIND_CN[u.kind]+' · '+unitDim(u)+ovr+'</div></div></div>'
+   + '<div class="btnrow">'
+   +   '<button class="btn sm" data-act="dn">♭ 降半音</button>'
+   +   '<button class="btn sm" data-act="up">♯ 升半音</button>'
+   +   '<button class="btn sm" data-act="dup">复制</button>'
+   +   '<button class="btn sm danger" data-act="del">删除</button>'
+   + '</div>'
+   + '<label class="sl"><span>尺寸 × <b>'+u.mul.toFixed(2)+'</b></span><input type="range" data-act="mul" min="0.6" max="1.8" step="0.01" value="'+clamp(u.mul,0.6,1.8)+'"></label>'
+   + '<label class="sl"><span>'+tlabel+' <b>'+tval.toFixed(1)+' mm</b></span><input type="range" data-act="thick" min="'+tmin+'" max="'+tmax+'" step="'+tstep+'" value="'+tval+'"></label>'
+   + (isTube ? '<label class="sl"><span>平均管径 Ø（=外径−壁厚） <b>'+u.D.toFixed(0)+' mm</b></span><input type="range" data-act="diam" min="8" max="60" step="1" value="'+u.D+'"></label>' : '')
+   + '<div class="insp-row"><span class="lab">形状</span><div class="seg">'
+   +   ['plate','tube','bar'].map(function(k){ return '<button data-kind="'+k+'" class="'+(u.kind===k?'on':'')+'">'+KIND_CN[k]+'</button>'; }).join('')
+   + '</div><span class="lab" style="margin-left:auto">顺序</span><div class="seg"><button data-act="ordprev" title="在清单中前移">◀</button><button data-act="ordnext" title="在清单中后移">▶</button></div></div>'
+   + '<div class="insp-row"><span class="lab">材质</span><div class="seg wrap">'
+   +   cats.map(function(c){ return '<button data-cat="'+c+'" class="'+(MATFILTER===c?'on':'')+'">'+(c==='all'?'全部':c)+'</button>'; }).join('')
+   + '</div></div>'
+   + '<div class="palette" id="palette">'+matPalette(u.mat, MATFILTER)+'</div>'
+   + '<div class="insp-foot"><span class="hint">换材质 / 形状：音高保持，尺寸自动重算</span>'
+   +   '<button class="btn sm ghost" data-act="toTune">调音台精算 →</button></div>';
+  el.innerHTML=h;
+}
+/* =====================================================================
+   9b. 材质混编方向（按风格给建议配伍；只给方向，不锁死）
+   ===================================================================== */
+var MIXSEL = {dir:null, style:null};
+function mixCycRule(list, hFor){
+  return function(u, r, n){
+    var id = list[r % list.length], kind;
+    if(id==='bamboo'||id==='brass'||id==='steel') kind='tube';
+    else if(id==='rosewood'||id==='maple'||id==='spruce') kind='bar';
+    else kind='plate';
+    var o = {mat:id, kind:kind};
+    if(kind==='plate') o.h = hFor ? hFor(id, r, n) : 4;
+    return o;
+  };
+}
+var MIXDIRS = {
+  war: [
+    {v:'A', label:'铜管领奏（模板原配）',
+     desc:'低音 3 根黄铜管定调 → 中高音 5 片醴陵薄胎瓷片（h 4–4.5）。亮、硬、铿锵，铜管是骨架。',
+     rule:function(u,r,n){ return r<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r>=n-1?4:4.5)}; }},
+    {v:'B', label:'一铜定音 · 其余全瓷',
+     desc:'只留最低一根黄铜管压阵，其余全换醴陵瓷片，低音两片加厚到 h 5.5 补浑厚。省铜管、整体更“瓷”。',
+     rule:function(u,r,n){ return r===0 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r<3?5.5:4.5)}; }},
+    {v:'C', label:'全瓷铿锵',
+     desc:'整组不掺金属：低音用厚胎（h 6）大瓷片扛低频，高音薄胎（h 4）。全套陶瓷、成本最低，但没有铜管那股金属亮感。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<Math.max(1,Math.round(n/3))?6:4)}; }}
+  ],
+  liqing: [
+    {v:'A', label:'瓷·玻璃·竹 相间',
+     desc:'由低到高循环：醴陵瓷片 → 玻璃片 → 景德镇瓷片 → 竹管。瓷托底、玻璃点高音、竹在中间透气。',
+     rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id,r){ return id==='jdz'?4.5:(r===0?3:4); })},
+    {v:'B', label:'瓷为主 · 玻璃点睛',
+     desc:'中低音全用醴陵瓷片（h 4），只最高两件换玻璃片提亮。温润里带一点亮，不放竹。',
+     rule:function(u,r,n){ return r>=n-2 ? {mat:'glass',kind:'plate',h:4} : {mat:'liling',kind:'plate',h:4}; }},
+    {v:'C', label:'竹韵流水 · 瓷底竹中',
+     desc:'最低两件醴陵瓷片托底，中间两件竹管，高音两件玻璃片。更空、更慢。',
+     rule:function(u,r,n){ if(r<2) return {mat:'liling',kind:'plate',h:3.5}; if(r<4) return {mat:'bamboo',kind:'tube'}; return {mat:'glass',kind:'plate',h:4}; }}
+  ],
+  zen: [
+    {v:'A', label:'瓷片为主 · 竹作气口',
+     desc:'醴陵瓷片打底；约三分之一处放一根竹管作气口，约三分之二处放一件景德镇瓷片，最高两件换玻璃片。',
+     rule:function(u,r,n){ if(r===3) return {mat:'bamboo',kind:'tube'}; if(r===6) return {mat:'jdz',kind:'plate',h:5}; if(r===7) return {mat:'glass',kind:'plate',h:4}; if(r===9) return {mat:'glass',kind:'plate',h:3.5}; return {mat:'liling',kind:'plate',h:(r===1||r===2?4.5:(r===5?3.5:4))}; }},
+    {v:'B', label:'全瓷片（不掺玻璃竹）',
+     desc:'全部醴陵瓷片：低音厚胎 h 5、高音薄胎 h 3.5。最沉、余音长、音色最统一。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<n/3?5:3.5)}; }},
+    {v:'C', label:'竹瓷二重 · 瓷底竹间',
+     desc:'由低到高瓷片 ↔ 竹管隔一件一换，不放玻璃。更空、更“木”。',
+     rule:mixCycRule(['liling','bamboo'], function(){ return 4; })}
+  ],
+  free: [
+    {v:'A', label:'铜管起句 · 瓷片接副歌（模板原配）',
+     desc:'低音 3 根黄铜管起句，中音 3 片醴陵瓷片接副歌，最高 1 片玻璃。',
+     rule:function(u,r,n){ if(r<3) return {mat:'brass',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:4.5}; }},
+    {v:'B', label:'全瓷自奏',
+     desc:'整组醴陵瓷片：低音两件厚胎 h 5.5，其余 h 4.5。统一、便宜。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<2?5.5:4.5)}; }},
+    {v:'C', label:'瓷 + 不锈钢管',
+     desc:'低音两件不锈钢管（亮、硬、传得远）起句，其余醴陵瓷片，最高一件玻璃。',
+     rule:function(u,r,n){ if(r<2) return {mat:'steel',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:4.5}; }}
+  ],
+  custom: [
+    {v:'C1', label:'全醴陵瓷片', desc:'整组醴陵釉下五彩瓷薄胎片（h 4.5）。最统一、成本最好算。', rule:mixCycRule(['liling'], function(){ return 4.5; })},
+    {v:'C2', label:'醴陵瓷 + 景德镇瓷 交替', desc:'两窑瓷片由低到高交替，声音接近、釉色有层次。', rule:mixCycRule(['liling','jdz'], function(){ return 4.5; })},
+    {v:'C3', label:'醴陵瓷 + 玻璃 交替', desc:'瓷片托底、玻璃片点高音；玻璃更亮、余音更短。', rule:mixCycRule(['liling','glass'], function(){ return 4; })},
+    {v:'C4', label:'瓷 + 玻璃 + 景德镇 + 竹', desc:'四样循环：瓷 → 玻璃 → 景瓷 → 竹管，层次最多。', rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id){ return id==='jdz'?4.5:4; })},
+    {v:'C5', label:'低音铜管 + 高音瓷片', desc:'较低的一半用黄铜管起句，较高的一半用醴陵瓷片。', rule:function(u,r,n){ return r<Math.ceil(n/2) ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:4.5}; }},
+    {v:'C6', label:'全金属管（黄铜 / 不锈钢交替）', desc:'整组金属管：黄铜温、不锈钢亮。', rule:mixCycRule(['brass','steel'])},
+    {v:'C7', label:'全木条（玫瑰木 / 枫木 / 云杉）', desc:'整组木条：声音短、干、暖，像木琴。', rule:mixCycRule(['rosewood','maple','spruce'])}
+  ]
+};
+function mixDirList(){ var k = MIXDIRS[DESIGN.style] ? DESIGN.style : 'custom'; return {key:k, list:MIXDIRS[k]}; }
+function mixCurDir(){
+  var md = mixDirList();
+  if(MIXSEL.style!==DESIGN.style || !md.list.some(function(d){ return d.v===MIXSEL.dir; })){ MIXSEL.style=DESIGN.style; MIXSEL.dir=md.list[0].v; }
+  for(var i=0;i<md.list.length;i++) if(md.list[i].v===MIXSEL.dir) return md.list[i];
+  return md.list[0];
+}
+function mixPlan(dir){
+  var u=DESIGN.units, idx=u.map(function(_,i){ return i; }).sort(function(a,b){ return unitFreq(u[a])-unitFreq(u[b]); });
+  var n=idx.length, items=[];
+  idx.forEach(function(ui, r){ var o=dir.rule(u[ui], r, n); if(o) items.push({i:ui, o:o, u:u[ui]}); });
+  return items;
+}
+function mixSummary(items){
+  var c={}; items.forEach(function(it){ var k=MAT_BY[it.o.mat].short; c[k]=(c[k]||0)+1; });
+  return Object.keys(c).map(function(k){ return k+'×'+c[k]; }).join(' + ')||'—';
+}
+function mixMatches(items){
+  return items.length>0 && items.every(function(it){
+    var u=it.u, o=it.o; if(u.mat!==o.mat || u.kind!==o.kind) return false;
+    if(u.kind==='plate' && typeof o.h==='number' && Math.abs(u.h-o.h)>0.05) return false;
+    return true;
+  });
+}
+function mixNowText(){
+  var c={}; DESIGN.units.forEach(function(u){ var k=MAT_BY[u.mat].short; c[k]=(c[k]||0)+1; });
+  return Object.keys(c).map(function(k){ return k+'×'+c[k]; }).join(' + ')||'空';
+}
+function mixMatchedDir(){
+  var md=mixDirList();
+  for(var i=0;i<md.list.length;i++){ var items=mixPlan(md.list[i]); if(mixMatches(items)) return md.list[i]; }
+  return null;
+}
+function renderMixCard(){
+  var box=document.getElementById('mixDirs'); if(!box) return;
+  var md=mixDirList(), matched=mixMatchedDir(), cur=matched||mixCurDir();
+  var items=mixPlan(cur), sum=mixSummary(items);
+  box.innerHTML='';
+  md.list.forEach(function(d){
+    var b=document.createElement('button'); b.type='button';
+    var isOn = matched ? (matched.v===d.v) : (d.v===cur.v);
+    b.className='pill2'+(isOn?' on':''); b.textContent=d.label+(matched&&matched.v===d.v?' ✓':'');
+    b.addEventListener('click', function(){ chooseMixDir(d); });
+    box.appendChild(b);
+  });
+  document.getElementById('mixDesc').textContent = cur.desc + (items.length ? '  这套配比：'+sum+'。' : '');
+  var st=document.getElementById('mixState');
+  st.className = 'mixstate'+(matched?' ok':' warn');
+  st.textContent = matched
+    ? '✓ 已是这套，打开就是定好的 · 不用再调。只是方向、不锁死：想换就点上面任一方向，一下换好（音高不变、可撤销）；想细改直接点清单里任意一件。'
+    : '当前材质被手动改过，不属于上面任何一套 —— 点上面任一方向可一下换回，也可以继续逐件改。';
+  var now=document.getElementById('mixNow'); if(now) now.textContent = '当前：'+mixNowText();
+}
+function chooseMixDir(d){
+  var items=mixPlan(d); if(!items.length){ toast('当前编组是空的，先选个风格模板或生成一组'); return; }
+  if(mixMatches(items)){ toast('现在就是「'+d.label+'」这套，不用再套'); return; }
+  applyMixDir(d);
+}
+function applyMixDir(dir){
+  dir = dir || mixCurDir();
+  var items=mixPlan(dir); if(!items.length) return;
+  var byIdx={}; items.forEach(function(it){ byIdx[it.i]=it.o; });
+  DESIGN.units = DESIGN.units.map(function(u, i){
+    var o=byIdx[i]; if(!o) return u;
+    var f=unitFreq(u), nu=convertUnit(u, o.mat, o.kind);
+    if(nu.kind==='plate' && typeof o.h==='number'){ nu.h=o.h; var c=unitConst(nu); nu.a=solvePlateA(f, c.E, c.rho, c.nu, nu.h); }
+    return nu;
+  });
+  DESIGN.sel=-1;
+  MIXSEL.style=DESIGN.style; MIXSEL.dir=dir.v;
+  commit(); renderAll();
+  toast('已换成「'+dir.label+'」· '+mixSummary(items)+' · 可撤销，仍可逐件改', '撤销', undo);
+}
+
+function renderStyleInfo(){
+  var st=STYLES[DESIGN.style]||STYLES.war;
+  var lo=Infinity, hi=0; DESIGN.units.forEach(function(u){ var f=unitFreq(u); if(f<lo) lo=f; if(f>hi) hi=f; });
+  var counts={}; DESIGN.units.forEach(function(u){ var k=MAT_BY[u.mat].short; counts[k]=(counts[k]||0)+1; });
+  var mixTxt=Object.keys(counts).map(function(k){ return k+'×'+counts[k]; }).join(' + ')||'—';
+  var rangeTxt=DESIGN.units.length ? (noteOf(lo).name+'–'+noteOf(hi).name+' · '+(Math.log2(hi/lo)).toFixed(2)+' 八度') : '—';
+  var hzTxt=DESIGN.units.length ? (fmtHz(lo)+' – '+fmtHz(hi)+' Hz') : '—';
+  var bpmEl=document.getElementById('bpm');
+  document.getElementById('styleSummary').innerHTML =
+    '<span class="ss-name">'+st.name+'</span>'
+    + '<span class="ss-kv">音域 '+rangeTxt+' · '+DESIGN.units.length+' 件</span>'
+    + '<span class="ss-kv">'+st.mode+' · '+(bpmEl?bpmEl.value:st.bpm)+' bpm</span>'
+    + '<span class="ss-kv">材质：'+mixTxt+'</span>';
+  document.getElementById('styleDetail').innerHTML =
+    '<div class="det-grid">'
+    + '<div><b>音域（Hz）</b>'+hzTxt+'</div>'
+    + '<div><b>模板配比</b>'+st.mix+'</div>'
+    + '<div><b>排列</b>'+st.order+'</div>'
+    + '<div><b>节奏 / 曲目</b>'+st.desc+'</div>'
+    + '</div>';
+  var rb=document.getElementById('btnRearrange');
+  if(rb) rb.textContent = (DESIGN.style==='free') ? '按音高重排' : (DESIGN.style==='custom' ? '按生成器重排' : '按风格重排');
+  document.querySelectorAll('#stylePills .pill').forEach(function(p){ p.classList.toggle('on', p.dataset.s===DESIGN.style); });
+  renderMixCard();
+}
+function updateInspectorSheet(){
+  var card=document.getElementById('inspectorCard'); if(!card) return;
+  card.classList.toggle('open', DESIGN.sel>=0 && DESIGN.units[DESIGN.sel]);
+}
+function renderForm(){
+  var f = ((DESIGN.form||'chime')==='qing') ? 'qing' : 'chime';
+  var pills=document.getElementById('formPills'); if(!pills) return;
+  pills.querySelectorAll('button[data-form]').forEach(function(b){ b.classList.toggle('on', b.dataset.form===f); });
+  var hint=document.getElementById('formHint');
+  if(hint){
+    hint.innerHTML = (f==='qing')
+      ? '<b>编磬：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。点「自动演示」按当前曲调在拍点上一句句敲。'
+      : '<b>风铃（默认）：</b>在乐团 / 室内乐里它是<b>打击乐声部</b>——什么时候响由谱和演奏员决定，不是靠风：按谱在拍点上敲单音，或手从一端一掠而过做<b>扫奏</b>（树铃式刮奏，约 0.34 秒扫完整排）。管/片只靠一根线吊着，节点几乎不吃振动，所以轻碰也能拖很长。';
+  }
+  var qb=document.getElementById('btnQingAll'); if(qb) qb.style.display = (f==='qing') ? '' : 'none';
+  var sw=document.getElementById('sweepRow'); if(sw) sw.style.display = (f==='qing') ? 'none' : '';
+}
+function setForm(f){
+  f = (f==='qing') ? 'qing' : 'chime';
+  if((DESIGN.form||'chime')===f) return;
+  if(PLAY.on) stopDemo();
+  DESIGN.form=f;
+  commit(); renderAll();
+  toast(f==='qing' ? '切到「编磬」：木架、短钩、槌击，余音短一截' : '切回「风铃」：悬线、轻碰、余音长');
+}
+function convertAllToQingPlates(){
+  if(!DESIGN.units.length){ toast('编组是空的：先加几件，或选个模板'); return; }
+  DESIGN.units = DESIGN.units.map(function(u){
+    var m = MAT_BY[u.mat]||MATS[0];
+    var keep = (m.cat==='陶瓷' || m.cat==='玻璃' || u.mat==='jade' || u.mat==='slate' || u.mat==='granite' || u.mat==='marble');
+    return convertUnit(u, keep ? u.mat : 'liling', 'plate');
+  });
+  DESIGN.sel=-1;
+  commit(); renderAll();
+  toast('已换成全套磬片（金属/竹木的换成醴陵瓷）· 可撤销');
+}
+function renderAll(){ renderUnits(); renderEditor(); renderStyleInfo(); renderMixCard(); renderForm(); updateTuneLinkBar(); updateInspectorSheet(); }
+
+/* =====================================================================
+   10. Toast
+   ===================================================================== */
+var toastT=null;
+function hideToast(){ var el=document.getElementById('toast'); if(el) el.classList.remove('show'); }
+function toast(msg, actionLabel, actionFn){
+  var el=document.getElementById('toast'); if(!el) return;
+  el.innerHTML='';
+  var s=document.createElement('span'); s.textContent=msg; el.appendChild(s);
+  if(actionLabel){
+    var b=document.createElement('button'); b.type='button'; b.textContent=actionLabel;
+    b.addEventListener('click', function(){ hideToast(); if(actionFn) actionFn(); });
+    el.appendChild(b);
+  }
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(hideToast, actionLabel?4200:1900);
+}
+
+/* =====================================================================
+   11. 播放调度
+   ===================================================================== */
+function pickUnit(midi){
+  var f = midiToF(midi + DESIGN.trans), best=null, bd=1e9;
+  DESIGN.units.forEach(function(u){ var d=Math.abs(1200*Math.log2(unitFreq(u)/f)); if(d<bd){ bd=d; best=u; } });
+  return best;
+}
+function autoArp(){
+  var arr=[]; DESIGN.units.forEach(function(u){ var nn=noteOf(unitFreq(u)); arr.push({m:nn.midi, b:1, v:.85}); });
+  return arr;
+}
+function scheduleLoop(){
+  var c=AUDIO.ctx; if(!c) return; var t0=Math.max(c.currentTime+0.12, PLAY.loopEnd||0);
+  var acc=0;
+  var src = PLAY.sched || autoArp();
+  src.forEach(function(s){ PLAY.events.push({m:s.m, t:t0+acc*PLAY.beat, v:s.v}); acc+=s.b; });
+  PLAY.loopEnd = t0 + acc*PLAY.beat;
+}
+function sweep(dir){
+  // 扫奏（树铃式刮奏）：演奏员的手/刮棒从一排的一端掠到另一端，相邻的件依次挨敲
+  if(!DESIGN.units.length){ toast('编组是空的：先加几件，或选个模板'); return; }
+  var c=ensureCtx();
+  var arr=DESIGN.units.map(function(u,i){ return {u:u, f:unitFreq(u), i:i}; }).sort(function(a,b){ return a.f-b.f; });
+  if(dir<0) arr.reverse();
+  var base=c.currentTime+0.04, span=0.34, n=arr.length;
+  arr.forEach(function(it,k){
+    var p=k/Math.max(1,n-1);
+    // 中段略重、两头略轻；±5 ms、±0.03 的抖动只是人手的误差，不是随机风
+    var when=base+span*p+(Math.random()-0.5)*0.010;
+    var vel=0.44+0.28*Math.sin(Math.PI*Math.min(1,p*1.12))+(Math.random()-0.5)*0.06;
+    strike(it.u, when, Math.max(0.3, Math.min(0.9, vel)));
+  });
+  toast(dir>0 ? '扫奏 ↑：手从低音那头掠到高音这头（约 0.34 s）' : '扫奏 ↓：手从高音那头掠到低音这头（约 0.34 s）');
+}
+function startDemo(){
+  if(!DESIGN.units.length){ toast('编组是空的：先加几件，或在顶部选一个模板'); return; }
+  ensureCtx();
+  var st=STYLES[DESIGN.style]||STYLES.war;
+  var isChime = ((DESIGN.form||'chime')==='chime');
+  PLAY.beat = 60/(+document.getElementById('bpm').value || st.bpm);
+  PLAY.sched = st.sched || autoArp();
+  PLAY.events = []; PLAY.loopEnd = 0; PLAY.on = true;
+  PLAY.a0 = (AUDIO.ctx ? AUDIO.ctx.currentTime : 0) + 0.12; PLAY.beatOn = -1;
+  scheduleLoop();
+  var b=document.getElementById('btnPlay'); b.textContent = isChime ? '▶ 演示中（按谱敲）…' : '▶ 编磬演示中…'; b.classList.add('playing');
+}
+function stopDemo(){
+  PLAY.on=false; PLAY.events=[]; PLAY.loopEnd=0; PLAY.beatOn=-1;
+  document.querySelectorAll('#beatLeds i').forEach(function(i){ i.classList.remove('on'); });
+  var b=document.getElementById('btnPlay'); if(b){ b.textContent='▶ 自动演示'; b.classList.remove('playing'); }
+}
+function loop(){
+  var t=performance.now()/1000;
+  if(PLAY.on && AUDIO.ctx){
+    var c=AUDIO.ctx;
+    while(PLAY.events.length && PLAY.events[0].t <= c.currentTime + 0.04){
+      var ev=PLAY.events.shift(); var u=pickUnit(ev.m);
+      if(u) strike(u, ev.t, ev.v);
+    }
+    if(c.currentTime > PLAY.loopEnd - 0.08) scheduleLoop();
+    if(PLAY.beat>0){
+      var bi = Math.floor((c.currentTime - PLAY.a0)/PLAY.beat) % 4; if(bi<0) bi=0;
+      if(bi!==PLAY.beatOn){
+        PLAY.beatOn=bi;
+        var leds=document.querySelectorAll('#beatLeds i');
+        for(var li=0; li<leds.length; li++) leds[li].classList.toggle('on', li===bi);
+      }
+    }
+  }
+  drawStage(t); drawWave(t);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 生成器 / 制样表 自绘选项辅助 ---------- */
+var GPLANS = [
+  {v:'liling', label:'全醴陵瓷片（单一材质）', sub:'整组同一种醴陵釉下五彩瓷片'},
+  {v:'jdz', label:'全景德镇瓷片', sub:'整组景德镇瓷片'},
+  {v:'liling_jdz', label:'醴陵瓷 + 景德镇瓷 交替', sub:'两窑瓷片一比一交替排'},
+  {v:'liling_glass', label:'醴陵瓷 + 玻璃 交替', sub:'瓷片与高硼硅玻璃片交替'},
+  {v:'liqing', label:'抒情：瓷 + 玻璃 + 竹 混编', sub:'慢板 / 流行曲，柔和'},
+  {v:'war', label:'铿锵：低音黄铜管 + 醴陵瓷片', sub:'进行曲 / 主旋律，低音区用黄铜管'},
+  {v:'metal', label:'全金属管（黄铜 + 不锈钢交替）', sub:'金属风铃'},
+  {v:'wood', label:'全木条（玫瑰木 + 枫木 + 云杉）', sub:'木质风铃'},
+  {v:'random', label:'随机混搭（每片不同材质）', sub:'从 '+MATS.length+' 种里随机抽'}
+];
+function gPlanLabel(v){
+  for(var i=0;i<GPLANS.length;i++) if(GPLANS[i].v===v) return GPLANS[i].label;
+  return '';
+}
+function midiItems(lo,hi){
+  var out=[]; for(var m=lo;m<=hi;m++){ var f=midiToF(m); out.push({v:m, label:noteOf(f).name, sub:Math.round(f)+' Hz'}); }
+  return out;
+}
+function syncGenUI(){
+  document.querySelectorAll('#gBaseRow button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v===GENSEL.base); });
+  var lo=document.getElementById('gLowName'), hi=document.getElementById('gHighName'), pl=document.getElementById('gPlanName');
+  if(lo){ var fl=midiToF(GENSEL.low); lo.textContent=noteOf(fl).name+' · '+Math.round(fl)+' Hz'; }
+  if(hi){ var fh=midiToF(GENSEL.high); hi.textContent=noteOf(fh).name+' · '+Math.round(fh)+' Hz'; }
+  if(pl) pl.textContent=gPlanLabel(GENSEL.plan)||'—';
+  syncGenLabels();
+}
+function syncSheetUI(){
+  document.querySelectorAll('#baseRow button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v===SHEET.base); });
+  document.querySelectorAll('#octRow button').forEach(function(b){ b.classList.toggle('on', +b.dataset.v===SHEET.oct); });
+  document.querySelectorAll('#modeRow button').forEach(function(b){ b.classList.toggle('on', b.dataset.v===SHEET.mode); });
+  var bh=document.getElementById('baseHz'), mh=document.getElementById('maxHz');
+  if(bh) bh.value=(SHEET.baseHz==null?'':SHEET.baseHz);
+  if(mh) mh.value=(SHEET.maxHz==null?'':SHEET.maxHz);
+}
+
+/* =====================================================================
+   12. 单音调音台
+   ===================================================================== */
+var selMat = null;
+function initMatPicker(){
+  var nm=document.getElementById('matPickName'); if(nm) nm.textContent=(MAT_BY[S.mat]? MAT_BY[S.mat].name : '—');
+  var c=document.getElementById('matCountInline'); if(c) c.textContent='共 '+MATS.length+' 种，点这里换';
+}
+/* ---------- 自绘选择面板（不依赖原生 <select>） ---------- */
+var PICKER = {onPick:null, items:[], tabs:null, tab:'all', value:null};
+function openPicker(opt){
+  PICKER.onPick=opt.onPick||null; PICKER.items=opt.items||[]; PICKER.tabs=opt.tabs||null; PICKER.tab='all'; PICKER.value=opt.value;
+  document.getElementById('pickTitle').textContent=opt.title||'选择';
+  var tabsEl=document.getElementById('pickTabs');
+  if(opt.tabs && opt.tabs.length){
+    tabsEl.style.display='';
+    tabsEl.innerHTML=opt.tabs.map(function(t){ return '<button type="button" class="pill2'+(t.k==='all'?' on':'')+'" data-k="'+t.k+'">'+t.n+'</button>'; }).join('');
+  } else { tabsEl.style.display='none'; tabsEl.innerHTML=''; }
+  renderPickList();
+  var m=document.getElementById('pickMask'); m.classList.add('open'); m.setAttribute('aria-hidden','false');
+  document.getElementById('pickList').scrollTop=0;
+}
+function renderPickList(){
+  var list=PICKER.items.filter(function(it){ return !PICKER.tabs || PICKER.tab==='all' || it.cat===PICKER.tab; });
+  var box=document.getElementById('pickList'); box.innerHTML='';
+  list.forEach(function(it){
+    var b=document.createElement('button'); b.type='button';
+    b.className='pickitem'+(String(it.v)===String(PICKER.value)?' on':'');
+    b.innerHTML='<b></b>'+(it.sub?'<small></small>':'');
+    b.querySelector('b').textContent=it.label;
+    if(it.sub) b.querySelector('small').textContent=it.sub;
+    b.addEventListener('click', function(){ var cb=PICKER.onPick; closePicker(); if(cb) cb(it.v, it); });
+    box.appendChild(b);
+  });
+  if(!list.length) box.innerHTML='<div class="hint" style="padding:10px">这一类里没有可选项。</div>';
+}
+function closePicker(){
+  var m=document.getElementById('pickMask'); if(!m) return;
+  m.classList.remove('open'); m.setAttribute('aria-hidden','true'); PICKER.onPick=null;
+}
+function openMatPicker(){
+  var cats=[]; MATS.forEach(function(m){ if(cats.indexOf(m.cat)<0) cats.push(m.cat); });
+  openPicker({
+    title:'换材料（'+MATS.length+' 种可选）',
+    tabs:[{k:'all',n:'全部 '+MATS.length}].concat(cats.map(function(c){ return {k:c,n:c}; })),
+    items:MATS.map(function(m){ return {v:m.id, label:m.name, sub:m.cat+' · E='+m.E+' GPa · ρ='+m.rho+' kg/m³ · t60@440 '+m.decay+' s', cat:m.cat}; }),
+    value:S.mat,
+    onPick:function(id){ setTuneMat(id); }
+  });
+}
+function setTuneMat(id){
+  var m=MAT_BY[id]; if(!m) return;
+  S.mat=m.id; S.E=m.E; S.rho=m.rho; S.nu=m.nu;
+  if(m.def && m.def.plateH){ S.h=m.def.plateH; var rh=document.getElementById('rh'); if(rh) rh.value=S.h; }
+  syncMatUI(); renderTune(); saveSoon();
+  if(document.getElementById('tab-sheet').classList.contains('on')) buildSheet();
+  toast('已换成「'+m.short+'」');
+}
+function syncMatUI(){
+  var m=MAT_BY[S.mat];
+  var pickName=document.getElementById('matPickName'); if(pickName) pickName.textContent=m.name;
+  document.getElementById('matNote').textContent=m.src;
+  var box=document.getElementById('matEdit');
+  box.innerHTML='<div class="two-col" style="gap:10px">'
+    + '<div class="field"><label>E（GPa）</label><input type="number" id="inE" step="0.1" value="'+S.E.toFixed(2)+'"></div>'
+    + '<div class="field"><label>ρ（kg/m³）</label><input type="number" id="inRho" step="10" value="'+S.rho+'"></div>'
+    + '<div class="field"><label>ν（泊松比）</label><input type="number" id="inNu" step="0.005" value="'+S.nu+'"></div>'
+    + '</div>';
+  document.getElementById('inE').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(isFinite(v)&&v>0){S.E=v; renderTune();} });
+  document.getElementById('inRho').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(isFinite(v)&&v>0){S.rho=v; renderTune();} });
+  document.getElementById('inNu').addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(isFinite(v)&&v>=0&&v<0.5){S.nu=v; renderTune();} });
+}
+function timbreHTML(m){
+  var rows=[['亮度',m.tim.b],['余音',m.tim.s],['暖度',m.tim.w],['金属感',m.tim.m]];
+  return rows.map(function(r){
+    var p=Math.round(r[1]*100);
+    return '<div class="tbar"><span>'+r[0]+'</span><span class="track"><span class="fill" style="width:'+p+'%"></span></span><span class="v">'+p+'</span></div>';
+  }).join('');
+}
+function renderTune(){
+  document.getElementById('va').textContent=S.a.toFixed(0);
+  document.getElementById('vh').textContent=S.h.toFixed(1);
+  document.getElementById('ve').textContent=S.eps.toFixed(2);
+  document.getElementById('vk').textContent=S.kappa.toFixed(2);
+  document.getElementById('vd').textContent=S.dh;
+  document.getElementById('vka').textContent=S.karc.toFixed(2);
+  document.getElementById('vsh').textContent=S.shrink;
+  var ss=document.getElementById('shrinkShow'); if(ss) ss.textContent=S.shrink+'%';
+
+  var E=S.E, rho=S.rho, nu=S.nu, a=S.a, h=S.h;
+  var m=MAT_BY[S.mat];
+  document.getElementById('timbreBars').innerHTML=timbreHTML(m);
+  document.getElementById('timbreDesc').textContent='【'+m.name+'】'+m.desc+'（余音 t60@440≈'+m.decay+' s，泛音幅度 '+m.amps.slice(1).join(' / ')+'）';
+
+  var fs = MODES.map(function(md){ var l=lam2(md,nu); return {m:md, l:l, f:plateFreqFor(l,E,rho,nu,a,h)*S.karc}; });
+  var fMain=fs[0].f, fMid=fs[1].f;
+  var fSide=fMain*(1+S.kappa*S.eps)*(1+S.dh/100);
+  var nMain=noteOf(fMain), nMid=noteOf(fMid), nSide=noteOf(fSide);
+  function sub(n){ return n.cents===0 ? '（准）' : (n.cents>0 ? '（+'+n.cents+'′）' : '（'+n.cents+'′）'); }
+  document.getElementById('oMain').innerHTML=fmtHz(fMain)+'<small>Hz</small>';
+  document.getElementById('oMainN').textContent=nMain.name+sub(nMain)+' · ε=0 时的单音';
+  document.getElementById('oMid').innerHTML=fmtHz(fMid)+'<small>Hz</small>';
+  document.getElementById('oMidN').textContent=nMid.name+sub(nMid)+' · 比主音高 '+centsBetween(fMain,fMid)+' 分';
+  document.getElementById('oSide').innerHTML=fmtHz(fSide)+'<small>Hz</small>';
+  document.getElementById('oSideN').textContent=nSide.name+sub(nSide)+' · 与主音差 '+intervalName(fSide/fMain);
+
+  var tb=document.querySelector('#modeTable tbody'); tb.innerHTML='';
+  var maxF=Math.max.apply(null, fs.map(function(x){return x.f;}));
+  fs.forEach(function(x,idx){
+    var tr=document.createElement('tr'); if(idx===0) tr.className='main';
+    var nn=noteOf(x.f);
+    tr.innerHTML='<td>'+x.m.label+'</td><td>'+x.m.desc+'</td><td class="num">'+x.l.toFixed(3)+'</td><td class="num">'+fmtHz(x.f)+'</td><td class="num">'+nn.name+' · '+centsBetween(fMain,x.f)+'′</td>';
+    tb.appendChild(tr);
+  });
+
+  var svg=document.getElementById('chart');
+  var W=680, H=190, padL=14, padB=30, padT=26;
+  var bw=(W-2*padL)/fs.length, s='';
+  fs.forEach(function(x,i){
+    var hgt=Math.max(10, (x.f/(maxF*1.08))*(H-padT-padB));
+    var cx=padL+i*bw;
+    var fill=i===0 ? '#2a5f8f' : (i===1 ? '#a2552f' : '#9fb6c9');
+    s += '<rect x="'+(cx+bw*0.2)+'" y="'+(H-padB-hgt)+'" width="'+(bw*0.6)+'" height="'+hgt+'" rx="3" fill="'+fill+'"></rect>';
+    s += '<text x="'+(cx+bw/2)+'" y="'+(H-padB-hgt-6)+'" text-anchor="middle" font-size="11" fill="#1b2a3a">'+Math.round(x.f)+'</text>';
+    s += '<text x="'+(cx+bw/2)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11.5" fill="#4a5b6d">'+x.m.label+'</text>';
+  });
+  s += '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+W+'" y2="'+(H-padB)+'" stroke="#c9d3de" stroke-width="1"></line>';
+  svg.innerHTML=s;
+
+  document.getElementById('sens').innerHTML='<dt>厚度 +1%</dt><dd>主音约 +1.00%（严格线性）</dd>'
+    + '<dt>半径 +1%</dt><dd>主音约 −2.00%（平方反比）</dd>'
+    + '<dt>E +1%</dt><dd>主音约 +0.50%（开方）</dd>'
+    + '<dt>密度 +1%</dt><dd>主音约 −0.50%</dd>'
+    + '<dt>薄板适用性 h/a</dt><dd>当前 '+(h/a).toFixed(3)+(h/a>0.1?' —— 已超过 0.1，薄板理论会偏高估，建议 Mindlin 或 FEM 校核':'（≤0.1，薄板理论可用）')+'</dd>'
+    + '<dt>波长尺度 a/h</dt><dd>'+(a/h).toFixed(1)+'（越厚越"钟"、越薄越"片"）</dd>';
+
+  var tip=document.getElementById('tipBox'), msg='';
+  if(h/a>0.1){ msg='注意：h/a='+(h/a).toFixed(2)+' 偏厚，薄板假设开始失效，实际频率会比这里算的略低，建议做一片同尺寸试样核对。'; }
+  else if(fMain>4000){ msg='主音已到 '+Math.round(fMain)+' Hz（人耳对 4 kHz 以上乐音辨高能力下降，乐团编配时多数乐器够不到），想要实用的中音区，加大 a 或减薄 h。'; }
+  else if(fMain<300){ msg='主音 '+fMain.toFixed(0)+' Hz 偏低，这么薄的瓷片做到这个尺寸容易变形开裂；可以考虑改成"小片高音 + 共鸣筒"或换多孔陶。'; }
+  else { msg='当前参数落在常见瓷片打击乐器的可听区（约 300 Hz–4 kHz），可先按这个尺寸做 2 片对照样。'; }
+  function reach(R){
+    var need=(R-1)/S.kappa;
+    if(need<=0.6) return 'ε='+need.toFixed(2);
+    var dd=(R/(1+S.kappa*0.6)-1)*100;
+    return 'ε=0.60 再配 δh '+(dd>0?'+':'')+dd.toFixed(1)+'%';
+  }
+  msg += ' ｜ 当前侧音比 '+(fSide/fMain).toFixed(3)+'。做到小三度：'+reach(1.189207)+'；做到大三度：'+reach(1.259921)+'。';
+  if(S.eps>0.45) msg += ' ε>0.45 已经很扁，烧制易变形，建议改用"椭圆+壁厚差"组合。';
+  tip.textContent=msg;
+  saveSoon();
+}
+function aimRatio(R){
+  var need=(R-1)/S.kappa, eps, dh=0;
+  if(need<=0.6){ eps=need; }
+  else { eps=0.6; dh=(R/(1+S.kappa*eps)-1)*100; dh=Math.round(dh*10)/10; }
+  dh=Math.max(-20,Math.min(20,dh));
+  S.eps=Math.round(eps*100)/100; S.dh=dh;
+  document.getElementById('re').value=S.eps;
+  document.getElementById('rd').value=Math.round(dh);
+  renderTune();
+}
+function previewTone(f, matId, decay){
+  // 与工作台同一套物理衰减：余音随频率走 + 敲击瞬态；decay 传入时临时覆盖 440 Hz 标定值
+  var m=MAT_BY[matId]; var old=m.decay;
+  if(typeof decay==='number' && decay>0) m.decay=decay;
+  synthTone(f, matId, 'plate', null, 1.0);
+  WAVE.push(f, 0.9, performance.now()/1000, t60Of(m, f));
+  m.decay=old;
+}
+/* —— 调音台 ↔ 工作台 联动 —— */
+function updateTuneLinkBar(){
+  var fromBtn=document.getElementById('tuneFromSel');
+  var stat=document.getElementById('tuneStatus');
+  var wb=document.getElementById('tuneWrite');
+  if(!fromBtn || !stat || !wb) return;
+  var hasSel = DESIGN.sel>=0 && DESIGN.units[DESIGN.sel];
+  fromBtn.disabled = !hasSel;
+  fromBtn.textContent = hasSel ? ('← 导入工作台第 '+(DESIGN.sel+1)+' 件（'+noteOf(unitFreq(DESIGN.units[DESIGN.sel])).name+'）') : '← 先在「工作台」选中一件';
+  if(TUNE.link>=0 && DESIGN.units[TUNE.link]){
+    var u=DESIGN.units[TUNE.link];
+    stat.textContent='已载入工作台第 '+(TUNE.link+1)+' 件（'+noteOf(unitFreq(u)).name+' · '+MAT_BY[u.mat].short+'）'+(u.kind!=='plate'?' · 只载入材质，调音台只算圆片':'');
+    wb.disabled=false;
+  } else {
+    TUNE.link=-1;
+    stat.textContent='自由试算 · 不影响工作台';
+    wb.disabled=true;
+  }
+}
+function loadUnitToTune(i){
+  var u=DESIGN.units[i]; if(!u) return;
+  var m=MAT_BY[u.mat], c=unitConst(u);
+  S.mat=m.id; S.E=c.E; S.rho=c.rho; S.nu=c.nu;
+  if(u.kind==='plate'){ S.a=Math.round((u.a*u.mul)*10)/10; S.h=Math.round(u.h*10)/10; }
+  document.getElementById('ra').value=S.a; document.getElementById('rh').value=S.h;
+  syncMatUI();
+  TUNE.link=i;
+  renderTune(); updateTuneLinkBar();
+  toast('已载入工作台第 '+(i+1)+' 件');
+  switchTab('tune');
+}
+function writeTuneBack(){
+  var i=TUNE.link, u=DESIGN.units[i];
+  if(!u){ TUNE.link=-1; updateTuneLinkBar(); return; }
+  var f=plateFreq(S.E,S.rho,S.nu,S.a,S.h)*S.karc;
+  var nc={mat:S.mat, kind:'plate', midi:Math.round(noteOf(f).midi), mul:1, h:S.h, a:solvePlateA(f,S.E,S.rho,S.nu,S.h)};
+  if(u.px!==undefined) nc.px=u.px;
+  if(u.py!==undefined) nc.py=u.py;
+  if(u.deg) nc.deg=u.deg;
+  var m=MAT_BY[S.mat];
+  if(Math.abs(S.E-m.E)>1e-9) nc.E=S.E;
+  if(Math.abs(S.rho-m.rho)>1) nc.rho=S.rho;
+  if(Math.abs(S.nu-m.nu)>1e-9) nc.nu=S.nu;
+  DESIGN.units[i]=nc; DESIGN.sel=i;
+  commit(); renderAll(); strike(nc,null,0.9);
+  toast('已写回工作台第 '+(i+1)+' 件（'+noteOf(f).name+'）', '撤销', undo);
+}
+
+/* =====================================================================
+   13. 制样表
+   ===================================================================== */
+var SCALES = {
+  '5':{name:'五声', steps:[0,2,4,7,9], names:['宫','商','角','徵','羽']},
+  '6a':{name:'六声·加清角', steps:[0,2,4,5,7,9], names:['宫','商','角','清角','徵','羽']},
+  '6b':{name:'六声·加变宫', steps:[0,2,4,7,9,11], names:['宫','商','角','徵','羽','变宫']},
+  '7':{name:'七声清乐', steps:[0,2,4,5,7,9,11], names:['宫','商','角','清角','徵','羽','变宫']},
+  '7y':{name:'七声雅乐', steps:[0,2,4,6,7,9,11], names:['宫','商','角','变徵','徵','羽','变宫']},
+  '7z':{name:'七声燕乐', steps:[0,2,4,5,7,9,10], names:['宫','商','角','清角','徵','羽','闰']},
+  '12':{name:'十二平均律', steps:[0,1,2,3,4,5,6,7,8,9,10,11], names:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']}
+};
+function buildSheet(){
+  var sc=SCALES[SHEET_SCALE];
+  var base=SHEET.base, oct=SHEET.oct, mode=SHEET.mode;
+  var custom=(SHEET.baseHz && SHEET.baseHz>=20) ? SHEET.baseHz : null;
+  var f0=custom || midiToF(12*(oct+1)+base);
+  var E=S.E,rho=S.rho,nu=S.nu,lam=lam2(MODES[0],nu),c=Math.sqrt(E*1e9/(12*rho*(1-nu*nu)));
+  var rows=[];
+  sc.steps.forEach(function(st,i){
+    var f=f0*Math.pow(2, st/12), a, h;
+    if(mode==='h'){ h=S.h; a=Math.sqrt(lam*(h/1000)*c/(2*Math.PI*f))*1000; }
+    else { a=S.a; h=f*2*Math.PI*Math.pow(a/1000,2)/(lam*c)*1000; }
+    rows.push({idx:i+1, name:(sc.names[i]||'')+' '+noteOf(f).name, f:f, a:a, h:h, eps_minor:(1.1892-1)/S.kappa, eps_major:(1.2599-1)/S.kappa});
+  });
+  var cut=0;
+  if(SHEET.maxHz && SHEET.maxHz>0){ var before=rows.length; rows=rows.filter(function(r){ return r.f<=SHEET.maxHz+1e-6; }); cut=before-rows.length; }
+  rows.forEach(function(r,i){ r.idx=i+1; });
+  lastSheet=rows;
+  var html;
+  if(!rows.length){
+    html='<div class="hint" style="padding:8px 0">音域上限 '+SHEET.maxHz+' Hz 比宫音 '+f0.toFixed(1)+' Hz 还低，一个音都放不下。把上限调高，或者留空。</div>';
+  } else {
+    html='<table><thead><tr><th>#</th><th>音位</th><th class="num">目标频率 / Hz</th><th class="num">'+(mode==='h'?'半径 a / mm':'壁厚 h / mm')+'</th><th class="num">'+(mode==='h'?'生坯 a / mm':'生坯 h / mm')+'</th><th class="num">小三度 ε</th><th class="num">大三度 ε</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var g_a=mode==='h'? r.a/(1-S.shrink/100):r.a, g_h=mode==='a'? r.h/(1-S.shrink/100):r.h;
+      html+='<tr><td>'+r.idx+'</td><td>'+r.name+'</td><td class="num">'+r.f.toFixed(1)+'</td><td class="num">'+(mode==='h'? r.a.toFixed(1):r.h.toFixed(2))+'</td><td class="num">'+(mode==='h'? g_a.toFixed(1):g_h.toFixed(2))+'</td><td class="num">'+r.eps_minor.toFixed(2)+'</td><td class="num">'+r.eps_major.toFixed(2)+'</td></tr>';
+    });
+    html+='</tbody></table>';
+  }
+  document.getElementById('sheetWrap').innerHTML=html;
+  document.getElementById('sheetParams').textContent='材料取自调音台：'+MAT_BY[S.mat].name+'（E='+S.E+' GPa · ρ='+S.rho+' · ν='+S.nu+'）｜ 宫音（起始）'+(custom? '自定义 '+f0.toFixed(2)+' Hz' : NOTE[base]+' · 第 '+oct+' 八度 = '+f0.toFixed(2)+' Hz')+(SHEET.maxHz? ' ｜ 音域上限 '+SHEET.maxHz+' Hz'+(cut? '（截掉 '+cut+' 个音）':'') : '')+' ｜ 壁厚 h='+S.h+' mm ｜ 半径 a='+S.a+' mm';
+  document.getElementById('sheetNote').textContent=(mode==='h'?'按固定壁厚 h='+S.h+' mm 反推每片半径。':'按固定半径 a='+S.a+' mm 反推每片壁厚。')+' ε 列为"把侧鼓音做到小三度 / 大三度需要把短轴压扁的比例"，按 κ='+S.kappa+' 估算。'+(custom?' 起始频率用的是你填的自定义宫音 '+f0.toFixed(2)+' Hz。':'');
+  document.getElementById('sheetTip').textContent = rows.some(function(r){ return r.eps_major>0.6; }) ? '注意：大三度一列的 ε 超过 0.60——这么扁烧制易变形，需要同时配 δh（在调音台把两侧壁厚差加上），或改用「椭圆 + 壁厚差」组合。' : '';
+  document.getElementById('shrinkShow').textContent=S.shrink+'%';
+}
+function downloadCSV(name, text){
+  try{
+    var blob=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8;'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* =====================================================================
+   14. 材料库
+   ===================================================================== */
+function renderMatTable(cat){
+  var tb=document.querySelector('#matTable tbody'); tb.innerHTML='';
+  var list=MATS.filter(function(m){ return cat==='all'||m.cat===cat; });
+  list.forEach(function(m){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><b>'+m.name+'</b></td><td>'+m.cat+'</td><td class="num">'+m.E+'</td><td class="num">'+m.rho+'</td><td class="num">'+m.nu.toFixed(3)+'</td><td class="num">'+m.decay.toFixed(2)+'</td><td>'+m.desc+'</td><td style="font-size:12px;color:var(--ink3)">'+m.src+'</td>';
+    tr.style.cursor='pointer';
+    tr.addEventListener('click', function(){ pickMaterial(m); });
+    tb.appendChild(tr);
+  });
+  document.getElementById('matCount').textContent=MATS.length;
+  document.getElementById('matShowCount').textContent='显示 '+list.length+' / '+MATS.length+' 种';
+}
+function pickMaterial(m){
+  S.mat=m.id; S.E=m.E; S.rho=m.rho; S.nu=m.nu;
+  if(m.def && m.def.plateH){ S.h=m.def.plateH; document.getElementById('rh').value=S.h; }
+  syncMatUI(); renderTune();
+  TUNE.link=-1;
+  switchTab('tune');
+  toast('已把「'+m.short+'」填进调音台');
+}
+function copyText(t){
+  function fb(){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); var ok=false;
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    ta.remove(); toast(ok?'已复制到剪贴板':'复制失败，请长按文本手动复制');
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(function(){ toast('已复制到剪贴板'); }, fb);
+  } else fb();
+}
+
+/* =====================================================================
+   15. 页签
+   ===================================================================== */
+function switchTab(t){
+  document.querySelectorAll('.tabbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.t===t); });
+  document.querySelectorAll('section.tab').forEach(function(s){ s.classList.toggle('on', s.id==='tab-'+t); });
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  if(t==='workshop'){ setTimeout(function(){ var now=performance.now()/1000; drawStage(now); drawWave(now); }, 40); }
+  else if(t==='sheet'){ buildSheet(); }
+  else if(t==='tune'){ updateTuneLinkBar(); }
+}
+function switchSub(name){
+  document.querySelectorAll('#subnav .subpill').forEach(function(b){ b.classList.toggle('on', b.dataset.sub===name); });
+  document.querySelectorAll('section.subtab').forEach(function(s){ s.classList.toggle('on', s.id==='sub-'+name); });
+}
+
+/* =====================================================================
+   16. 绑定事件
+   ===================================================================== */
+function bindEvents(){
+  // 页签
+  document.querySelectorAll('.tabbtn').forEach(function(b){ b.addEventListener('click', function(){ switchTab(b.dataset.t); }); });
+  document.getElementById('subnav').addEventListener('click', function(e){ var b=e.target.closest('button[data-sub]'); if(b) switchSub(b.dataset.sub); });
+  var fp=document.getElementById('formPills');
+  if(fp) fp.addEventListener('click', function(e){ var b=e.target.closest('button[data-form]'); if(b) setForm(b.dataset.form); });
+  var qall=document.getElementById('btnQingAll'); if(qall) qall.addEventListener('click', convertAllToQingPlates);
+  var su=document.getElementById('btnSweepUp'), sd=document.getElementById('btnSweepDown');
+  if(su) su.addEventListener('click', function(){ sweep(1); });
+  if(sd) sd.addEventListener('click', function(){ sweep(-1); });
+
+  // 撤销/重做
+  document.getElementById('btnUndo').addEventListener('click', undo);
+  document.getElementById('btnRedo').addEventListener('click', redo);
+
+  // 检查面板：关闭
+  document.getElementById('inspClose').addEventListener('click', function(){ DESIGN.sel=-1; renderAll(); });
+
+  // 清单
+  document.getElementById('unitList').addEventListener('click', function(e){
+    var row=e.target.closest('.urow'); if(!row) return;
+    DESIGN.sel=+row.dataset.i;
+    if(DESIGN.units[DESIGN.sel]) strike(DESIGN.units[DESIGN.sel], null, 0.9);
+    renderAll();
+  });
+
+  // 检查面板：点击 / 输入
+  var ED=document.getElementById('editor');
+  ED.addEventListener('click', function(e){
+    var i=DESIGN.sel, u=DESIGN.units[i]; if(!u) return;
+    var cbtn=e.target.closest('[data-cat]');
+    if(cbtn){ MATFILTER=cbtn.dataset.cat; renderEditor(); return; }
+    var chip=e.target.closest('[data-mat]');
+    if(chip){
+      if(chip.dataset.mat===u.mat) return;
+      DESIGN.units[i]=convertUnit(u, chip.dataset.mat, u.kind);
+      commit(); strike(DESIGN.units[i], null, 0.9); renderAll();
+      toast('已换成 '+MAT_BY[chip.dataset.mat].short+' · 音高保持', '撤销', undo);
+      return;
+    }
+    var kb=e.target.closest('[data-kind]');
+    if(kb){
+      if(kb.dataset.kind===u.kind) return;
+      DESIGN.units[i]=convertUnit(u, u.mat, kb.dataset.kind);
+      commit(); strike(DESIGN.units[i], null, 0.9); renderAll();
+      return;
+    }
+    var btn=e.target.closest('[data-act]'); if(!btn) return;
+    var act=btn.dataset.act;
+    if(act==='toTune'){ loadUnitToTune(i); return; }
+    if(act==='up'){ retune(u,1); strike(u,null,0.9); }
+    else if(act==='dn'){ retune(u,-1); strike(u,null,0.9); }
+    else if(act==='ordprev' && i>0){ var t=DESIGN.units[i-1]; DESIGN.units[i-1]=u; DESIGN.units[i]=t; DESIGN.sel=i-1; }
+    else if(act==='ordnext' && i<DESIGN.units.length-1){ var t2=DESIGN.units[i+1]; DESIGN.units[i+1]=u; DESIGN.units[i]=t2; DESIGN.sel=i+1; }
+    else if(act==='dup'){ dupUnit(i); return; }
+    else if(act==='del'){ DESIGN.units.splice(i,1); DESIGN.sel=-1; }
+    else return;
+    commit(); renderAll();
+  });
+  ED.addEventListener('input', function(e){
+    var act=e.target.dataset.act; if(act!=='mul' && act!=='thick' && act!=='diam') return;
+    var i=DESIGN.sel, u=DESIGN.units[i]; if(!u) return;
+    var v=parseFloat(e.target.value);
+    if(act==='mul') u.mul=v;
+    else if(act==='diam') u.D=v;
+    else if(u.kind==='plate'||u.kind==='bar') u.h=v; else u.W=v;
+    renderUnits(); renderStyleInfo();
+    var b=e.target.parentNode.querySelector('b');
+    if(b) b.textContent = (act==='mul') ? v.toFixed(2) : (act==='diam' ? v.toFixed(0)+' mm' : v.toFixed(1)+' mm');
+    commitSoon();
+  });
+
+  // 加 / 复制 / 清空 / 排版
+  document.getElementById('addPlate').addEventListener('click', function(){ addUnit('plate'); });
+  document.getElementById('addTube').addEventListener('click', function(){ addUnit('tube'); });
+  document.getElementById('addBar').addEventListener('click', function(){ addUnit('bar'); });
+  document.getElementById('addCopy').addEventListener('click', function(){
+    var i=DESIGN.sel>=0 ? DESIGN.sel : DESIGN.units.length-1;
+    if(i<0){ addUnit('plate'); return; }
+    dupUnit(i);
+  });
+  var clearArm=false, clearT=null;
+  document.getElementById('btnClear').addEventListener('click', function(){
+    var b=this;
+    if(!DESIGN.units.length){ toast('编组已经是空的'); return; }
+    if(!clearArm){
+      clearArm=true; b.textContent='再点一次确认清空'; b.classList.add('armed');
+      clearT=setTimeout(function(){ clearArm=false; b.textContent='清空编组'; b.classList.remove('armed'); }, 3000);
+      return;
+    }
+    clearTimeout(clearT); clearArm=false; b.textContent='清空编组'; b.classList.remove('armed');
+    DESIGN.units=[]; DESIGN.sel=-1; stopDemo(); commit(); renderAll();
+    toast('已清空编组', '撤销', undo);
+  });
+  // 会改动排版的按钮一律两步确认（防手滑）
+  function armClick(id, armText, idleText, fn){
+    var b=document.getElementById(id), armed=false, t=null;
+    b.addEventListener('click', function(){
+      if(!armed){
+        if(!DESIGN.units.length){ toast('编组是空的'); return; }
+        armed=true; b.classList.add('arm'); b.textContent=armText;
+        t=setTimeout(function(){ armed=false; b.classList.remove('arm'); b.textContent=idleText; }, 3500);
+        return;
+      }
+      clearTimeout(t); armed=false; b.classList.remove('arm'); b.textContent=idleText;
+      fn();
+    });
+  }
+  armClick('btnEven','再点一次：均分对齐','均分', function(){
+    DESIGN.units.forEach(function(u){ delete u.px; delete u.py; });
+    commit(); renderAll(); toast('已均分对齐','撤销',undo);
+  });
+  armClick('btnScatter','再点一次：随机散排','散排', function(){
+    var n=DESIGN.units.length; if(!n) return;
+    DESIGN.units.forEach(function(u,i){ u.px=clamp((i+0.5)/n+(Math.random()-0.5)*0.55/Math.max(1,n),0.02,0.98); u.py=Math.round(Math.random()*Math.max(20,stageMaxPy()-16)); });
+    commit(); renderAll(); toast('已随机散排','撤销',undo);
+  });
+  document.getElementById('btnRearrange').addEventListener('click', function(){
+    if(!DESIGN.units.length){ toast('编组是空的'); return; }
+    var rb0=document.getElementById('btnRearrange');
+    if(DESIGN.style!=='free' && !(ARM.rearr && Date.now()<=ARM.rearr.until)){
+      ARM.rearr={until:Date.now()+4000};
+      rb0.classList.add('arm'); rb0.textContent='再点一次：按模板重建';
+      toast('再点一次才会按模板重建当前编组（可撤销）');
+      clearTimeout(ARM.timer); ARM.timer=setTimeout(function(){ delete ARM.rearr; rb0.classList.remove('arm'); rb0.textContent='按风格重排'; }, 4000);
+      return;
+    }
+    delete ARM.rearr; clearTimeout(ARM.timer); rb0.classList.remove('arm'); rb0.textContent='按风格重排';
+    if(DESIGN.style==='free'){
+      DESIGN.units.sort(function(a,b){ return unitFreq(a)-unitFreq(b); });
+      DESIGN.sel=-1; commit(); renderAll(); toast('已按音高从低到高重排','撤销',undo);
+    } else {
+      var nm=STYLES[DESIGN.style].name;
+      if(commit.t){ clearTimeout(commit.t); commit.t=null; }
+      buildFromStyle(DESIGN.style, true, false);
+      toast('已按模板重建：'+nm,'撤销',undo);
+    }
+  });
+  document.getElementById('dlDesign').addEventListener('click', function(){
+    var st=STYLES[DESIGN.style];
+    var csv='序号,音名,频率Hz,材质,形状,主尺寸mm,厚度或壁厚mm,当前尺寸倍率\n';
+    DESIGN.units.forEach(function(u,i){
+      var f=unitFreq(u), nn=noteOf(f);
+      var main=u.kind==='plate' ? (2*u.a*u.mul) : (u.L*u.mul);
+      var th=u.kind==='plate' ? u.h : (u.kind==='tube' ? u.W : u.h);
+      csv += [i+1, nn.name, f.toFixed(1), MAT_BY[u.mat].name, KIND_CN[u.kind], main.toFixed(1), th.toFixed(1), u.mul.toFixed(2)].join(',')+'\n';
+    });
+    csv += '\n风格,'+st.name+',速度bpm,'+document.getElementById('bpm').value+',调式,'+st.mode+'\n';
+    if(downloadCSV('醴陵瓷风铃_设计表.csv', csv)) toast('已导出设计表 CSV');
+    else toast('当前环境不支持下载');
+  });
+
+  var ARM=ARM||{};
+  // 画布交互：点 = 选中 + 敲响（永不挪位）；挪位置必须先点「解锁挪位」，拖完一次自动重新上锁
+  var MOVE_UNLOCKED=false, HINT_LOCK='点一件 = 选中并敲响，不会挪位 · 挪位先点「🔒 排版已锁」 · 键盘 1–9 快速敲', HINT_UNLOCK='✋ 已解锁：按住一件拖到新位置，松手自动上锁';
+  function setMoveLock(locked){
+    MOVE_UNLOCKED=!locked;
+    var cv=document.getElementById('stage'), bt=document.getElementById('moveLock'), hn=document.getElementById('stageHint');
+    if(cv){ cv.classList.toggle('unlock', MOVE_UNLOCKED); cv.classList.remove('grabbing'); }
+    if(bt){ bt.classList.toggle('on', MOVE_UNLOCKED); bt.setAttribute('aria-pressed', MOVE_UNLOCKED?'true':'false'); bt.textContent = MOVE_UNLOCKED ? '✋ 挪位中 · 点此上锁' : '🔒 排版已锁'; }
+    if(hn) hn.textContent = MOVE_UNLOCKED ? HINT_UNLOCK : HINT_LOCK;
+  }
+  document.getElementById('moveLock').addEventListener('click', function(){
+    setMoveLock(MOVE_UNLOCKED);   // 取反：锁着 → 解锁；解锁中 → 重新上锁
+    if(MOVE_UNLOCKED) toast('已解锁：拖动一个风铃挪位，松手自动上锁');
+  });
+  (function(){
+    var cv=document.getElementById('stage');
+    function pos(e){ var r=cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top, W:r.width}; }
+    function hitAt(x,y){
+      for(var i=HITS.length-1;i>=0;i--){ var h=HITS[i]; if(x>=h.x && x<=h.x+h.w && y>=h.y && y<=h.y+h.h) return h; }
+      return null;
+    }
+    cv.addEventListener('pointerdown', function(e){
+      var p=pos(e), h=hitAt(p.x,p.y);
+      if(!h){ PICK={i:-1,sx:p.x,sy:p.y,moved:false}; DRAG=null; return; }
+      normAll(p.W);
+      PICK={i:h.i,sx:p.x,sy:p.y,moved:false};
+      if(!MOVE_UNLOCKED){ DRAG=null; return; }   // 锁着：只认「点」，绝不进入拖动
+      var u=DESIGN.units[h.i];
+      DRAG={i:h.i, dx:p.x-(26+u.px*(p.W-52)), dy:p.y-(38+u.py)};
+      try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    });
+    cv.addEventListener('pointermove', function(e){
+      if(!MOVE_UNLOCKED || !PICK || PICK.i<0 || !DRAG) return;
+      var p=pos(e), u=DESIGN.units[PICK.i]; if(!u) return;
+      if(!PICK.moved && Math.abs(p.x-PICK.sx)+Math.abs(p.y-PICK.sy)>8){ PICK.moved=true; u.dragging=true; cv.classList.add('grabbing'); }
+      if(PICK.moved){
+        u.px=clamp((p.x-DRAG.dx-26)/(p.W-52),0.01,0.99);
+        u.py=clamp(p.y-DRAG.dy-38,0,stageMaxPy());
+      }
+    });
+    function end(){
+      cv.classList.remove('grabbing');
+      if(!PICK) return;
+      if(PICK.i<0){ PICK=null; DRAG=null; return; }   // 点在空白处：什么都不改
+      var ud=DESIGN.units[PICK.i]; if(ud) ud.dragging=false;
+      if(PICK.moved){
+        commit(); renderStyleInfo(); setMoveLock(true);
+        toast('已挪位 · 排版已重新上锁', '撤销', undo);
+      } else {
+        DESIGN.sel=PICK.i;
+        if(DESIGN.units[PICK.i]) strike(DESIGN.units[PICK.i], null, 0.95);
+        renderAll();
+      }
+      DRAG=null; PICK=null;
+    }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', function(){
+      if(PICK && PICK.i>=0){ var ud=DESIGN.units[PICK.i]; if(ud) ud.dragging=false; }
+      DRAG=null; PICK=null; cv.classList.remove('grabbing');
+    });
+    setMoveLock(true);
+  })();
+
+  // 键盘
+  document.addEventListener('keydown', function(e){
+    var tag=(e.target && e.target.tagName)||'';
+    var typing = /INPUT|SELECT|TEXTAREA/.test(tag);
+    if((e.ctrlKey||e.metaKey) && (e.key==='z'||e.key==='Z')){
+      if(typing) return;
+      e.preventDefault();
+      if(e.shiftKey) redo(); else undo();
+      return;
+    }
+    if((e.ctrlKey||e.metaKey) && (e.key==='y'||e.key==='Y')){ if(typing) return; e.preventDefault(); redo(); return; }
+    if(!document.getElementById('tab-workshop').classList.contains('on')) return;
+    if(typing) return;
+    if(e.key>='1' && e.key<='9'){ var idx=+e.key-1; if(DESIGN.units[idx]) strike(DESIGN.units[idx], null, 0.95); return; }
+    if(e.key==='Escape'){
+      var pm=document.getElementById('pickMask');
+      if(pm && pm.classList.contains('open')){ closePicker(); return; }
+      DESIGN.sel=-1; renderAll(); return;
+    }
+    if(DESIGN.sel<0 || !DESIGN.units[DESIGN.sel]) return;
+    var u=DESIGN.units[DESIGN.sel];
+    var cw=document.getElementById('stage').getBoundingClientRect().width||600;
+    normAll(cw);
+    var step=e.shiftKey?0.1:0.04, pyStep=e.shiftKey?24:12, moved=false;
+    if(e.key==='ArrowLeft'){ u.px=clamp(u.px-step,0.01,0.99); moved=true; e.preventDefault(); }
+    else if(e.key==='ArrowRight'){ u.px=clamp(u.px+step,0.01,0.99); moved=true; e.preventDefault(); }
+    else if(e.key==='ArrowUp'){ u.py=clamp((u.py||0)-pyStep,0,stageMaxPy()); moved=true; e.preventDefault(); }
+    else if(e.key==='ArrowDown'){ u.py=clamp((u.py||0)+pyStep,0,stageMaxPy()); moved=true; e.preventDefault(); }
+    if(moved) commitSoon();
+  });
+
+  // 播放
+  document.getElementById('btnPlay').addEventListener('click', function(){ if(PLAY.on) stopDemo(); else startDemo(); });
+  document.getElementById('btnStop').addEventListener('click', stopDemo);
+  document.getElementById('bpm').addEventListener('input', function(e){
+    document.getElementById('bpmShow').textContent=e.target.value;
+    renderStyleInfo(); saveSoon();
+    if(PLAY.on){ stopDemo(); startDemo(); }
+  });
+  document.getElementById('trUp').addEventListener('click', function(){
+    if(!DESIGN.units.length) return;
+    DESIGN.units.forEach(function(u){ retune(u,1); }); DESIGN.trans+=1; commit(); renderAll(); toast('整体升半音');
+  });
+  document.getElementById('trDown').addEventListener('click', function(){
+    if(!DESIGN.units.length) return;
+    DESIGN.units.forEach(function(u){ retune(u,-1); }); DESIGN.trans-=1; commit(); renderAll(); toast('整体降半音');
+  });
+
+  // 风格模板
+  (function(){
+    var pills=document.getElementById('stylePills');
+    Object.keys(STYLES).forEach(function(k){
+      var st=STYLES[k], b=document.createElement('button'); b.type='button';
+      b.className='pill'+(k==='custom'?' add':''); b.dataset.s=k;
+      b.innerHTML=(k==='custom'?'＋ 自定音域':st.name)+'<small>'+(k==='custom'?'五 / 六 / 七声 · 任意音域':st.tag)+'</small>';
+      b.addEventListener('click', function(){
+        if(k==='custom'){
+          var d=document.getElementById('genDetails'); d.open=true;
+          runGenerator(false);
+          try{ d.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+          return;
+        }
+        if(DESIGN.style===k && PLAY.on){ stopDemo(); return; }
+        // 两步确认：当前已有编组时必须再点一次，防止手滑整组被换掉
+        if(!ARM.tpl || ARM.tpl.k!==k || Date.now()>ARM.tpl.until){
+          Object.keys(ARM).forEach(function(x){ if(x!=='rearr') delete ARM[x]; });
+          pills.querySelectorAll('.pill.arm').forEach(function(x){ x.classList.remove('arm'); });
+          ARM.tpl={k:k, until:Date.now()+4000};
+          b.classList.add('arm');
+          toast('再点一次「'+st.name+'」才替换当前编组（可撤销）');
+          clearTimeout(ARM.timer);
+          ARM.timer=setTimeout(function(){
+            if(ARM.tpl && ARM.tpl.k===k){ delete ARM.tpl; b.classList.remove('arm'); }
+          }, 4000);
+          return;
+        }
+        delete ARM.tpl; b.classList.remove('arm'); clearTimeout(ARM.timer);
+        buildFromStyle(k, false, true);
+        toast('已载入模板：'+st.name, '撤销', undo);
+      });
+      pills.appendChild(b);
+    });
+  })();
+
+  // 生成器
+  document.getElementById('gScaleRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    GSCALE=b.dataset.v;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    syncGenLabels(); saveSoon();
+  });
+  document.getElementById('gBaseRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    GENSEL.base=+b.dataset.v; syncGenUI(); saveSoon();
+  });
+  document.getElementById('gLowBtn').addEventListener('click', function(){
+    openPicker({title:'最低音（37 个可选）', items:midiItems(36,72), value:GENSEL.low, onPick:function(v){ GENSEL.low=+v; syncGenUI(); saveSoon(); }});
+  });
+  document.getElementById('gHighBtn').addEventListener('click', function(){
+    openPicker({title:'最高音（49 个可选）', items:midiItems(60,108), value:GENSEL.high, onPick:function(v){ GENSEL.high=+v; syncGenUI(); saveSoon(); }});
+  });
+  document.getElementById('gPlanBtn').addEventListener('click', function(){
+    openPicker({title:'材质方案（'+GPLANS.length+' 种）', items:GPLANS.map(function(p){ return {v:p.v, label:p.label, sub:p.sub}; }), value:GENSEL.plan, onPick:function(v){ GENSEL.plan=v; syncGenUI(); saveSoon(); }});
+  });
+  ['gH','gMul'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input', function(){ syncGenLabels(); saveSoon(); });
+  });
+  document.getElementById('gGo').addEventListener('click', function(){ runGenerator(false); });
+  document.getElementById('gApply').addEventListener('click', function(){ applyToCurrent(); });
+
+  // 调音台控件
+  ['ra','rh','re','rk','rd','rka','rsh'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(e){
+      var v=parseFloat(e.target.value);
+      if(id==='ra') S.a=v; if(id==='rh') S.h=v; if(id==='re') S.eps=v;
+      if(id==='rk') S.kappa=v; if(id==='rd') S.dh=v; if(id==='rka') S.karc=v; if(id==='rsh') S.shrink=v;
+      renderTune();
+      if(id==='rsh' && document.getElementById('tab-sheet').classList.contains('on')) buildSheet();
+    });
+  });
+  document.getElementById('matPick').addEventListener('click', openMatPicker);
+  document.getElementById('pickClose').addEventListener('click', closePicker);
+  document.getElementById('pickMask').addEventListener('click', function(e){ if(e.target===this) closePicker(); });
+  document.getElementById('pickTabs').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-k]'); if(!b) return;
+    PICKER.tab=b.dataset.k;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    renderPickList();
+    document.getElementById('pickList').scrollTop=0;
+  });
+  document.getElementById('setMinor').addEventListener('click', function(){ aimRatio(1.189207); });
+  document.getElementById('setMajor').addEventListener('click', function(){ aimRatio(1.259921); });
+
+  document.getElementById('playMain').addEventListener('click', function(){
+    previewTone(plateFreq(S.E,S.rho,S.nu,S.a,S.h)*S.karc, S.mat);
+  });
+  document.getElementById('playMid').addEventListener('click', function(){
+    previewTone(plateFreqFor(lam2(MODES[1],S.nu),S.E,S.rho,S.nu,S.a,S.h)*S.karc, S.mat);
+  });
+  document.getElementById('playBoth').addEventListener('click', function(){
+    var f1=plateFreq(S.E,S.rho,S.nu,S.a,S.h)*S.karc; var f2=f1*(1+S.kappa*S.eps)*(1+S.dh/100);
+    previewTone(f1,S.mat); setTimeout(function(){ previewTone(f2,S.mat); }, 1300);
+  });
+
+  // 调音台 ↔ 工作台
+  document.getElementById('tuneFromSel').addEventListener('click', function(){
+    if(DESIGN.sel<0 || !DESIGN.units[DESIGN.sel]){ toast('先到「工作台」点选一件'); return; }
+    loadUnitToTune(DESIGN.sel);
+  });
+  document.getElementById('tuneWrite').addEventListener('click', function(){
+    writeTuneBack();
+  });
+
+  // 制样表
+  document.getElementById('scaleRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    SHEET_SCALE=b.dataset.v;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    buildSheet(); saveSoon();
+  });
+  document.getElementById('baseRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    SHEET.base=+b.dataset.v; SHEET.baseHz=null; syncSheetUI(); buildSheet(); saveSoon();
+  });
+  document.getElementById('octRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    SHEET.oct=+b.dataset.v; SHEET.baseHz=null; syncSheetUI(); buildSheet(); saveSoon();
+  });
+  document.getElementById('modeRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-v]'); if(!b) return;
+    SHEET.mode=b.dataset.v; syncSheetUI(); buildSheet(); saveSoon();
+  });
+  document.getElementById('baseHz').addEventListener('input', function(e){
+    var v=parseFloat(e.target.value);
+    SHEET.baseHz=(isFinite(v)&&v>=20&&v<=20000)? v : null;
+    buildSheet(); saveSoon();
+  });
+  document.getElementById('maxHz').addEventListener('input', function(e){
+    var v=parseFloat(e.target.value);
+    SHEET.maxHz=(isFinite(v)&&v>0)? v : null;
+    buildSheet(); saveSoon();
+  });
+  document.getElementById('genSheet').addEventListener('click', function(){ buildSheet(); toast('已按当前参数重新生成制样表'); });
+  document.getElementById('dlSheet').addEventListener('click', function(){
+    if(!lastSheet) buildSheet();
+    if(!lastSheet.length){ toast('当前没有可导出的行：先放宽音域上限或换起始音'); return; }
+    var mode=SHEET.mode;
+    var csv='序号,音位,目标频率Hz,'+(mode==='h'?'半径mm,生坯半径mm':'壁厚mm,生坯壁厚mm')+',小三度所需epsilon,大三度所需epsilon\n';
+    lastSheet.forEach(function(r){
+      var g_a=mode==='h'? r.a/(1-S.shrink/100):r.a, g_h=mode==='a'? r.h/(1-S.shrink/100):r.h;
+      csv+=[r.idx,r.name,r.f.toFixed(1),(mode==='h'? r.a.toFixed(1):r.h.toFixed(2)),(mode==='h'? g_a.toFixed(1):g_h.toFixed(2)),r.eps_minor.toFixed(2),r.eps_major.toFixed(2)].join(',')+'\n';
+    });
+    if(downloadCSV('醴陵瓷风铃_制样表.csv', csv)) toast('已导出制样表 CSV');
+    else toast('当前环境不支持下载');
+  });
+
+  // 材料库
+  document.getElementById('matFilterRow').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-cat]'); if(!b) return;
+    MATTAB_CAT=b.dataset.cat;
+    this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+    renderMatTable(MATTAB_CAT);
+  });
+  document.getElementById('doInv').addEventListener('click', function(){
+    var f=parseFloat(document.getElementById('invF').value), a=parseFloat(document.getElementById('invA').value)/1000, h=parseFloat(document.getElementById('invH').value)/1000;
+    var rho=parseFloat(document.getElementById('invRho').value), nu=parseFloat(document.getElementById('invNu').value);
+    if(!(f>0&&a>0&&h>0&&rho>0&&nu>=0&&nu<0.5)){ toast('请检查输入：频率、尺寸、密度要为正数，泊松比 0–0.5'); return; }
+    var lam=lam2(MODES[0],nu); var E=12*rho*(1-nu*nu)*Math.pow(2*Math.PI*f*a*a/(lam*h),2);
+    document.getElementById('invOut').innerHTML=(E/1e9).toFixed(1)+'<small>GPa</small>';
+    document.getElementById('invC').innerHTML=Math.sqrt(E/(12*rho*(1-nu*nu))).toFixed(0)+'<small>m/s</small>';
+  });
+  document.getElementById('copyPrompt').addEventListener('click', function(){
+    copyText(document.getElementById('agentPrompt').textContent);
+  });
+}
+function addUnit(kind){
+  var u = kind==='plate' ? makeUnit('liling','plate',lastMidi(69),4.5)
+        : kind==='tube' ? makeUnit('brass','tube',lastMidi(60))
+        : makeUnit('rosewood','bar',lastMidi(67));
+  DESIGN.units.push(u); placedNew(u);
+  DESIGN.sel=DESIGN.units.length-1;
+  strike(u, null, 0.85);
+  commit(); renderAll();
+}
+function lastMidi(def){
+  var last=DESIGN.units[DESIGN.units.length-1];
+  if(!last) return def;
+  return clamp(Math.round(69+12*Math.log2(unitFreq(last)/440))+2, 36, 100);
+}
+function dupUnit(i){
+  var src=DESIGN.units[i]; if(!src) return;
+  var c=JSON.parse(JSON.stringify(cleanUnit(src)));
+  if(c.px!==undefined) c.px=clamp(c.px+0.06,0.02,0.98);
+  DESIGN.units.splice(i+1,0,c); DESIGN.sel=i+1;
+  strike(c, null, 0.85);
+  commit(); renderAll();
+}
+
+/* =====================================================================
+   17. 启动
+   ===================================================================== */
+function wrapTables(){
+  document.querySelectorAll('table').forEach(function(t){
+    var p=t.parentElement; if(!p) return;
+    var ox=getComputedStyle(p).overflowX;
+    if(ox==='auto'||ox==='scroll') return;
+    var d=document.createElement('div'); d.className='tscroll';
+    p.insertBefore(d,t); d.appendChild(t);
+  });
+}
+function placeTuneStats(){
+  var big=document.querySelector('#tab-tune .big'), grid=document.querySelector('#tab-tune .grid2');
+  if(!big||!grid) return;
+  var tuneSec=document.getElementById('tab-tune'), resCol=big.getAttribute('data-home') ? document.getElementById(big.getAttribute('data-home')) : big.parentNode;
+  if(!resCol) return;
+  if(!resCol.id){ resCol.id='tuneResCol'; }
+  big.setAttribute('data-home', resCol.id);
+  var mob=window.matchMedia('(max-width:980px)').matches;
+  if(mob){ if(big.parentNode!==tuneSec){ big.classList.add('big-fixed'); tuneSec.insertBefore(big, grid); } }
+  else { if(big.parentNode!==resCol){ big.classList.remove('big-fixed'); resCol.insertBefore(big, resCol.firstChild); } }
+}
+(function(){ var mq=window.matchMedia('(max-width:980px)'); if(mq.addEventListener) mq.addEventListener('change', placeTuneStats); else if(mq.addListener) mq.addListener(placeTuneStats); })();
+(function boot(){ wrapTables(); placeTuneStats();
+  initMatPicker();
+  syncMatUI();
+  // 宫音 / 起始音 / 八度 胶囊
+  (function(){
+    var row=document.getElementById('gBaseRow');
+    for(var i=0;i<12;i++){ var b=document.createElement('button'); b.type='button'; b.className='pill2'; b.dataset.v=i; b.textContent=NOTE[i]+(i===0?'（宫）':''); row.appendChild(b); }
+    var br=document.getElementById('baseRow');
+    for(var k=0;k<12;k++){ var bk=document.createElement('button'); bk.type='button'; bk.className='pill2'; bk.dataset.v=k; bk.textContent=NOTE[k]; br.appendChild(bk); }
+    var oc=document.getElementById('octRow');
+    for(var o=2;o<=7;o++){ var bo=document.createElement('button'); bo.type='button'; bo.className='pill2'; bo.dataset.v=o; bo.textContent=o+(o===4?'（中央C）':''); oc.appendChild(bo); }
+  })();
+  syncSheetUI();
+  renderMatTable('all');
+  bindEvents();
+  var restored = restoreState();
+  renderTune();
+  if(!restored){ buildFromStyle('war', false, false); syncGenUI(); }
+  HIST.stack=[designSnap()]; HIST.idx=0; updateHistUI();
+  syncGenLabels();
+  renderAll();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
