@@ -1,0 +1,37 @@
+name: build-clean-page
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and clean
+        run: |
+          curl -fsSL "https://kcn1q57vzo31.doubao.link/app/app_17mg2c8j30c/" -o raw.html
+          python3 - <<'PY'
+          import re
+          s = open('raw.html', encoding='utf-8', errors='ignore').read()
+          def repl(m):
+              attrs = m.group(0)[:m.group(0).find('>') + 1]
+              body = m.group(1)
+              drop = ('ccm-html-header' in attrs or 'slardar' in attrs or 'collect.js' in body or 'LogAnalyticsObject' in body or 'window.appId=' in body or 'MiaodaRuntime' in body or '__srcmap' in attrs or 'miaoda' in body.lower() or 'Slardar' in body)
+              return '' if drop else m.group(0)
+          s = re.sub(r'<script[^>]*>(.*?)</script>', repl, s, flags=re.S)
+          s = re.sub(r'\s*data-inspector-id="[^"]*"', '', s)
+          s = re.sub(r'<base\s[^>]*>', '', s)
+          s = re.sub(r'<meta\s+property="og:[^"]*"\s+content="[^"]*"\s*/?>', '', s)
+          open('index.html', 'w', encoding='utf-8').write(s)
+          PY
+          rm -f raw.html
+      - name: Commit cleaned index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Deploy cleaned single-page app" || true
+          git push
