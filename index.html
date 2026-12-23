@@ -459,10 +459,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
           <div class="seg" id="gHPresets" style="margin-top:6px">
             <button type="button" data-gh="2.2">薄胎 2.2</button>
             <button type="button" data-gh="3">折中 3.0</button>
-            <button type="button" data-gh="4.5">加厚 4.5</button>
+            <button type="button" data-gh="4.5">加厚 4.5（对照）</button>
             <button type="button" data-gh="5.5">厚片 5.5</button>
           </div>
-          <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div></div>
+          <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div>
+          <div class="hint" style="margin-top:4px">口径：<b>2.2 mm</b> = 薄胎瓷片默认（景德镇碗壁实测 2.00±0.05 mm，醴陵本料待自测*）；<b>4.5</b> = 加厚对照档（非文献默认）；瓷管壁 4–6 mm 另算；编磬是石磬 16–39 mm，不适用。</div>
+          <div class="hint" id="gHWarn" style="display:none;color:#a2552f;font-weight:600"></div></div>
         <div class="field"><label>整体尺寸倍率 <b><span id="gMShow">1.00</span>×</b></label>
           <input type="range" id="gMul" min="0.7" max="1.4" step="0.01" value="1">
           <div class="hint">整组等比缩放：音阶关系不变，音高随尺寸整体移动（片 f∝1/倍率²，放大 1.2× ≈ 降 6 个半音），用来适配工坊尺寸上限。</div></div>
@@ -560,8 +562,9 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <input type="range" id="ra" min="20" max="220" step="1" value="80">
       </div>
       <div class="field">
-        <label>壁厚 h <b><span id="vh">5.0</span> mm</b></label>
-        <input type="range" id="rh" min="1" max="20" step="0.1" value="5">
+        <label>壁厚 h <b><span id="vh">2.2</span> mm</b></label>
+        <input type="range" id="rh" min="1" max="20" step="0.1" value="2.2">
+        <div class="hint" style="margin-top:2px">醴陵薄胎瓷片默认 2.2 mm（景德镇碗壁实测 2.00±0.05 mm）；4.5 mm 只作加厚对照，不是文献默认；编磬（石磬）是 16–39 mm，别混。</div>
       </div>
       <div class="field">
         <label>椭圆化 ε = 1 − 短轴/长轴 <b><span id="ve">0.25</span></b></label>
@@ -713,7 +716,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <div class="two-col" style="gap:10px">
         <div class="field"><label>实测主音频率 f（Hz）</label><input type="number" id="invF" value="1200" step="1"></div>
         <div class="field"><label>半径 a（mm）</label><input type="number" id="invA" value="80" step="1"></div>
-        <div class="field"><label>厚度 h（mm）</label><input type="number" id="invH" value="5" step="0.1"></div>
+        <div class="field"><label>厚度 h（mm）</label><input type="number" id="invH" value="2.2" step="0.1"></div>
         <div class="field"><label>密度 ρ（kg/m³）</label><input type="number" id="invRho" value="2400" step="10"></div>
         <div class="field"><label>泊松比 ν</label><input type="number" id="invNu" value="0.20" step="0.01"></div>
       </div>
@@ -820,11 +823,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </section>
 
   <section class="subtab" id="sub-lit">
-    <p class="lead">三轮检索记录都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing。下表里的数字都是当晚页面上的原文，不沿用旧记录。</p>
+    <p class="lead">检索记录（截至 2026-12-23，共四轮）都在这里。第一轮查陶瓷板振动/双音编钟，第二轮查"换材质后的音高与音色"以及醴陵/景德镇对比；第三轮（2026-12-22 晚）是在云电脑浏览器里逐站打开官网重新查的：知网、万方、维普、Web of Science、PubScholar、OpenSign、Nature、ScienceDirect，另加 Bing；第四轮（2026-12-23）专门复查壁厚口径，见下方《壁厚复查》卡与《厚度口径一览》。下表里的数字都是当晚页面上的原文，不沿用旧记录。</p>
 <div class="card" style="border-left:3px solid #2a5f8f">
       <h3>先分清：哪些是风铃的直接依据，哪些是编磬/编钟的参照</h3>
       <p class="lead" style="margin:0">这个工作台的主形态是<b>风铃</b>。下面文献里，圆管/管钟风铃的损耗因子、泛音列、管长公式是风铃的直接依据；编钟、编磬（石/瓷磬片）的实测是“同源参照”——同属被敲的悬/架置弹性体，衰减规律相通，但编磬片架在托上、接触点吃振更多，余音比同材质的风铃短（工作台按 0.62× 估算，待实测修正）。编磬是工作台里的第二个形态，不是主角。</p>
-      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 损耗因子 → 投稿格式。</p>
+      <p class="lead-sm" style="margin:6px 0 0">资料按轮次排：第一轮（平台检索）→ 第二轮（换材质的音高与音色）→ 第三轮（浏览器逐站复查与纠错）→ 第四轮（壁厚复查）→ 损耗因子 → 投稿格式。</p>
     </div>
   <div class="card">
     <h3>八平台检索记录</h3>
@@ -857,6 +860,20 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </ol>
     <p class="lead-sm" style="margin:8px 0 6px"><b>顺带对比编磬（石磬，不是瓷）：</b>考古实测厚度普遍在 <b>1.6–3.9 cm</b>（双墩编磬 12 件 2.2–3.0 cm；平顶山战国石编磬 13 件 1.6–3.5 cm；三星堆 K8 石磬 3.3–3.6 cm；江陵彩绘石编磬 4.6–5.5 cm）。石磬是 <b>厘米级</b>，比瓷片厚一个数量级，<b>4.5 mm 对编磬来说太薄</b>，不能把两者套在一起。</p>
     <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm，厚的更沉、同音更小）；做<b>瓷管</b>时壁厚才按 4–6 mm；黄铜管 2 mm 是金属管，别混。八站里没有“醴陵瓷片 2.2 mm”或“4.5 mm”的论文原文，<b>4.5 从来不是文献数</b>。受限：万方今天一直弹滑块没进去（靠快照取到于芳全文）、WOS 登录掉了（Free View）、ScienceDirect 仍被人机验证挡。</p>
+    <h4 style="margin-top:12px">厚度口径一览（工作台里所有默认值都按这张表来）</h4>
+    <table>
+      <thead><tr><th>对象</th><th class="num">厚度</th><th>性质</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td><b>醴陵薄胎瓷片（默认）</b></td><td class="num"><b>2.2 mm</b></td><td>薄胎瓷量级</td><td>景德镇瓷碗壁实测 2.00±0.05 mm（ISJOS v14）；醴陵本料待自测*</td></tr>
+        <tr><td>醴陵瓷片 · 加厚对照档</td><td class="num">4.5 mm</td><td>工作台对照档，非文献值</td><td>原为瓷管 4–6 mm 中值误套圆片；现只作一键对照，界面会弹警示</td></tr>
+        <tr><td>建水紫陶板（论文试样）</td><td class="num">3.5 / 5.5 mm</td><td>论文实测档</td><td>陶瓷学报 2025，方板 100–200 mm，12 片实测</td></tr>
+        <tr><td>瓷拍筒 · 瓷管壁</td><td class="num">4–6 mm</td><td>论文原文（管，不是片）</td><td>于芳 2015，中国陶瓷 51(9):49–52</td></tr>
+        <tr><td>瓷马林巴音条</td><td class="num">20 mm</td><td>论文原文（条，不是片）</td><td>于芳 2015</td></tr>
+        <tr><td>黄铜管 / 金属管（工作台）</td><td class="num">2 mm</td><td>工作台默认（金属管）</td><td>金属风铃管常用 1–2 mm；与瓷管不是一回事</td></tr>
+        <tr><td><b>编磬（石磬实物）</b></td><td class="num"><b>16–39 mm</b><br>（大件到 55 mm）</td><td>考古实测，厘米级</td><td>双墩 22–30 mm；平顶山 16–35 mm；三星堆 33–36 mm；江陵大磬 46/55 mm；不适用 2.2 / 4.5 mm</td></tr>
+      </tbody>
+    </table>
+    <p class="lead-sm" style="margin:8px 0 0"><b>防呆：</b>① 旧版存档（v2，含 4.5 默认）打开时自动迁移到 2.2 体系，不再把 4.5 带回来；② 生成器把 h 拖到 ≥4.0 会亮橙色警示；③ 单件编辑器写清当前材质厚度依据；④ 换材质改回新材质默认厚度（不再把景瓷 5 / 玻璃 4 带进醴陵瓷）；⑤ 调音台与反推器默认 h 同步改 2.2。</p>
   </div>
 
   <div class="card" style="margin-top:16px;border-left:3px solid #a2552f">
@@ -1284,7 +1301,7 @@ function plateFreqFor(lam,E,rho,nu,a,h){ var am=a/1000, hm=h/1000; return lam/(2
 /* =====================================================================
    2. 全局状态
    ===================================================================== */
-var S = {mat:'liling', E:70, rho:2400, nu:0.20, a:80, h:5.0, eps:0.25, kappa:0.33, dh:0, karc:1.0, shrink:0};
+var S = {mat:'liling', E:70, rho:2400, nu:0.20, a:80, h:2.2, eps:0.25, kappa:0.33, dh:0, karc:1.0, shrink:0};
 var DESIGN = {style:'war', form:'chime', units:[], trans:0, sel:-1};
 var PLAY = {on:false, beat:0.5, sched:null, events:[], loopEnd:0, a0:0, beatOn:-1};
 var HITS = [];
@@ -1343,14 +1360,14 @@ function convertUnit(u, matId, kind){
   if(u.py!==undefined) nc.py = u.py;
   if(u.deg) nc.deg = u.deg;
   if(kind==='plate'){
-    var h = (u.kind==='plate') ? u.h : (def.plateH||5);
+    var h = (u.kind==='plate' && same) ? u.h : (def.plateH||5);
     nc.h = h; nc.a = solvePlateA(f, E, rho, nu, h);
   } else if(kind==='tube'){
-    var D = (u.kind==='tube') ? u.D : (def.tubeD||22);
-    var W = (u.kind==='tube') ? u.W : (def.tubeW||2);
+    var D = (u.kind==='tube' && same) ? u.D : (def.tubeD||22);
+    var W = (u.kind==='tube' && same) ? u.W : (def.tubeW||2);
     nc.D = D; nc.W = W; nc.L = solveTubeL(f, E, rho, D, W);
   } else {
-    var bh = (u.kind==='bar') ? u.h : (def.barH||10);
+    var bh = (u.kind==='bar' && same) ? u.h : (def.barH||10);
     nc.h = bh; nc.L = solveBarL(f, E, rho, bh);
   }
   if(same){
@@ -1594,6 +1611,12 @@ function syncGenLabels(){
   var gh=document.getElementById('gH'), gm=document.getElementById('gMul');
   if(gh) document.getElementById('gHShow').textContent=parseFloat(gh.value).toFixed(1);
   if(gm) document.getElementById('gMShow').textContent=parseFloat(gm.value).toFixed(2);
+  var gw=document.getElementById('gHWarn');
+  if(gw && gh){
+    var hv=parseFloat(gh.value);
+    gw.style.display = hv>=4 ? 'block' : 'none';
+    if(hv>=4) gw.textContent='⚠ 当前 h='+hv.toFixed(1)+' mm：加厚对照档，不是醴陵薄胎瓷默认（默认 2.2）；瓷管壁 4–6 mm 另算，编磬（石磬）16–39 mm 不适用。';
+  }
   gPreviewText();
 }
 function genUnitsFromUI(){
@@ -1730,7 +1753,7 @@ function saveNow(){
              h:+document.getElementById('gH').value, mul:+document.getElementById('gMul').value};
     var sh = {scale:SHEET_SCALE, base:SHEET.base, oct:SHEET.oct, mode:SHEET.mode, baseHz:SHEET.baseHz, maxHz:SHEET.maxHz};
     var bpmEl = document.getElementById('bpm');
-    var payload = {v:2, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
+    var payload = {v:3, design:{style:DESIGN.style, form:DESIGN.form||'chime', trans:DESIGN.trans, bpm:+bpmEl.value, units:DESIGN.units.map(cleanUnit)},
                    S:{mat:S.mat, E:S.E, rho:S.rho, nu:S.nu, a:S.a, h:S.h, eps:S.eps, kappa:S.kappa, dh:S.dh, karc:S.karc, shrink:S.shrink},
                    gen:g, sheet:sh};
     localStorage.setItem(LS_KEY, JSON.stringify(payload));
@@ -1747,7 +1770,15 @@ function restoreState(){
   try{
     var raw = localStorage.getItem(LS_KEY); if(!raw) return false;
     var d = JSON.parse(raw);
-    if(!d || d.v!==2 || !d.design || !Array.isArray(d.design.units)) return false;
+    if(!d || (d.v!==2 && d.v!==3) || !d.design || !Array.isArray(d.design.units)) return false;
+    if(d.v===2){
+      // v2 → v3：旧版醴陵瓷片是按 4.5 mm 体系存的，统一换算到 2.2 mm 体系，避免旧缓存把 4.5 又带回来
+      var hMap={4.5:2.2,5.5:2.8,4:2,3.5:1.8,3:1.6,6:3,5:2.5};
+      d.design.units.forEach(function(u){ if(u && u.mat==='liling' && u.kind==='plate' && hMap[u.h]!==undefined) u.h=hMap[u.h]; });
+      if(d.gen && Math.abs(+d.gen.h-4.5)<0.01) d.gen.h=2.2;
+      if(d.S && d.S.mat==='liling' && Math.abs(+d.S.h-5)<0.01) d.S.h=2.2;
+      d.v=3;
+    }
     var units = d.design.units.filter(validUnit);
     if(!units.length) return false;
     // 调音台参数
@@ -1989,6 +2020,10 @@ function renderEditor(){
   var tmin=isPlate?1:(isTube?0.5:4), tmax=isPlate?12:(isTube?8:30), tstep=0.1;
   var tval=isPlate?u.h:(isTube?u.W:u.h), tlabel=isPlate?'壁厚 h':(isTube?'壁厚 W':'厚 h');
   var ovr=(typeof u.E==='number'||typeof u.nu==='number')?' <span class="tag w">自定义参数</span>':'';
+  var thickNote='';
+  if(isPlate && u.mat==='liling'){ thickNote=(u.h>=4?'⚠ 加厚对照档（非文献默认）。':'')+'醴陵薄胎瓷片默认 2.2 mm（景德镇碗壁实测 2.00±0.05 mm，E待自测*）；4.5 只是加厚对照，不是文献值。'; }
+  else if(isTube && u.mat==='liling'){ thickNote='瓷管壁参考于芳 2015 瓷拍筒 4–6 mm；黄铜管 2 mm 是金属管，别混。'; }
+  else if(isPlate){ thickNote='该材质默认 '+(m.def&&m.def.plateH?m.def.plateH:'—')+' mm 为工作台设定值，非论文实测*；换材质会回到新材质默认厚度。'; }
   var cats=['all','陶瓷','玻璃','金属','木材','竹材','其他'];
   var h=''
    + '<div class="insp-top"><span class="idx">'+(i+1)+'</span><div><div class="insp-note"><b>'+nn.name+'</b><span class="hz">'+fmtHz(f)+' Hz</span>'+(u.deg?'<span class="tag b">'+u.deg+'</span>':'')+'</div>'
@@ -2001,6 +2036,7 @@ function renderEditor(){
    + '</div>'
    + '<label class="sl"><span>尺寸 × <b>'+u.mul.toFixed(2)+'</b></span><input type="range" data-act="mul" min="0.6" max="1.8" step="0.01" value="'+clamp(u.mul,0.6,1.8)+'"></label>'
    + '<label class="sl"><span>'+tlabel+' <b>'+tval.toFixed(1)+' mm</b></span><input type="range" data-act="thick" min="'+tmin+'" max="'+tmax+'" step="'+tstep+'" value="'+tval+'"></label>'
+   + (thickNote ? '<div class="hint" style="margin:-4px 0 6px'+(isPlate&&u.mat==='liling'&&u.h>=4?';color:#a2552f;font-weight:600':'')+'">'+thickNote+'</div>' : '')
    + (isTube ? '<label class="sl"><span>平均管径 Ø（=外径−壁厚） <b>'+u.D.toFixed(0)+' mm</b></span><input type="range" data-act="diam" min="8" max="60" step="1" value="'+u.D+'"></label>' : '')
    + '<div class="insp-row"><span class="lab">形状</span><div class="seg">'
    +   ['plate','tube','bar'].map(function(k){ return '<button data-kind="'+k+'" class="'+(u.kind===k?'on':'')+'">'+KIND_CN[k]+'</button>'; }).join('')
@@ -2193,7 +2229,7 @@ function renderForm(){
   var hint=document.getElementById('formHint');
   if(hint){
     hint.innerHTML = (f==='qing')
-      ? '<b>编磬：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。点「自动演示」按当前曲调在拍点上一句句敲。'
+      ? '<b>编磬（示意形态）：</b>磬片挂在木架的小钩上，接触点会吃掉一部分振动——余音按风铃的 <b>0.62×</b> 算（保守估计，待实测）；槌击瞬态更硬更实。注意：音高仍按圆片/瓷片公式估算，<b>不是仿古石磬模型</b>——瓷片默认 2.2 mm 是薄胎瓷量级；真要仿石磬实物，厚度得按 <b>16–39 mm</b>（厘米级）来，别拿 2.2 当石磬。'
       : '<b>风铃（默认）：</b>在乐团 / 室内乐里它是<b>打击乐声部</b>——什么时候响由谱和演奏员决定，不是靠风：按谱在拍点上敲单音，或手从一端一掠而过做<b>扫奏</b>（树铃式刮奏，约 0.34 秒扫完整排）。管/片只靠一根线吊着，节点几乎不吃振动，所以轻碰也能拖很长。';
   }
   var qb=document.getElementById('btnQingAll'); if(qb) qb.style.display = (f==='qing') ? '' : 'none';
@@ -2205,7 +2241,7 @@ function setForm(f){
   if(PLAY.on) stopDemo();
   DESIGN.form=f;
   commit(); renderAll();
-  toast(f==='qing' ? '切到「编磬」：木架、短钩、槌击，余音短一截' : '切回「风铃」：悬线、轻碰、余音长');
+  toast(f==='qing' ? '切到「编磬」：木架、短钩、槌击，余音短一截（示意模型；石磬实厚 16–39 mm，别套 2.2）' : '切回「风铃」：悬线、轻碰、余音长');
 }
 function convertAllToQingPlates(){
   if(!DESIGN.units.length){ toast('编组是空的：先加几件，或选个模板'); return; }
