@@ -456,6 +456,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
           <button type="button" class="pickbtn" id="gPlanBtn"><span id="gPlanName">—</span><i>选择 ▾</i></button></div>
         <div class="field"><label>瓷片壁厚 h <b><span id="gHShow">2.2</span> mm</b></label>
           <input type="range" id="gH" min="1.5" max="10" step="0.1" value="2.2">
+          <div class="seg" id="gHPresets" style="margin-top:6px">
+            <button type="button" data-gh="2.2">薄胎 2.2</button>
+            <button type="button" data-gh="3">折中 3.0</button>
+            <button type="button" data-gh="4.5">加厚 4.5</button>
+            <button type="button" data-gh="5.5">厚片 5.5</button>
+          </div>
           <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div></div>
         <div class="field"><label>整体尺寸倍率 <b><span id="gMShow">1.00</span>×</b></label>
           <input type="range" id="gMul" min="0.7" max="1.4" step="0.01" value="1">
@@ -849,6 +855,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <li><b>Jingdezhen bowl 声学实测</b>（ISJOS v14 p5）：景德镇瓷碗中段壁厚 <b>2.00±0.05 mm</b>——日用薄胎瓷的壁厚量级就在 2 mm 左右，与 2.2 mm 同档。</li>
       <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。</li>
     </ol>
+    <p class="lead-sm" style="margin:8px 0 6px"><b>顺带对比编磬（石磬，不是瓷）：</b>考古实测厚度普遍在 <b>1.6–3.9 cm</b>（双墩编磬 12 件 2.2–3.0 cm；平顶山战国石编磬 13 件 1.6–3.5 cm；三星堆 K8 石磬 3.3–3.6 cm；江陵彩绘石编磬 4.6–5.5 cm）。石磬是 <b>厘米级</b>，比瓷片厚一个数量级，<b>4.5 mm 对编磬来说太薄</b>，不能把两者套在一起。</p>
     <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm，厚的更沉、同音更小）；做<b>瓷管</b>时壁厚才按 4–6 mm；黄铜管 2 mm 是金属管，别混。八站里没有“醴陵瓷片 2.2 mm”或“4.5 mm”的论文原文，<b>4.5 从来不是文献数</b>。受限：万方今天一直弹滑块没进去（靠快照取到于芳全文）、WOS 登录掉了（Free View）、ScienceDirect 仍被人机验证挡。</p>
   </div>
 
@@ -2994,6 +3001,12 @@ function bindEvents(){
   ['gH','gMul'].forEach(function(id){
     var el=document.getElementById(id);
     el.addEventListener('input', function(){ syncGenLabels(); saveSoon(); });
+  });
+  document.querySelectorAll('#gHPresets button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var gh=document.getElementById('gH'); gh.value=b.getAttribute('data-gh');
+      gh.dispatchEvent(new Event('input',{bubbles:true}));
+    });
   });
   document.getElementById('gGo').addEventListener('click', function(){ runGenerator(false); });
   document.getElementById('gApply').addEventListener('click', function(){ applyToCurrent(); });
