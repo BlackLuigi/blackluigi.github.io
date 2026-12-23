@@ -414,6 +414,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
   </div>
 </header>
 
+<div style="max-width:1180px;margin:8px auto 0;padding:8px 14px;border:1px solid #e4c98e;background:#fcf7ea;border-radius:10px;font-size:12.5px;line-height:1.7;color:#6b4a12">
+  <b>数据口径（2026-12-23）：</b>标 <b>*</b> 的 E / ρ / ν、t60、听感参数、默认厚度是<b>估算、文献典型值或量级参考</b>，<b>不是本批实测</b>，不能直接当论文/申报数据。每个数的出处和可信度见「材料库」出处栏和「资料 → 数据体检」；做样前先敲一块自家泥料、用反推器算 E 再替换。
+</div>
+
 <main>
 <!-- ================= 工作台 ================= -->
 <section class="tab on" id="tab-workshop">
@@ -462,7 +466,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
             <button type="button" data-gh="4.5">加厚 4.5（对照）</button>
             <button type="button" data-gh="5.5">厚片 5.5</button>
           </div>
-          <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div>
+          <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。默认 2.2 mm 只是薄胎瓷量级参考，不是醴陵瓷实测定值；其它材质的默认厚度也只是演示初值，未逐项考据，得按自家泥料实测后再定。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div>
           <div class="hint" style="margin-top:4px">口径：<b>2.2 mm</b> = 薄胎瓷片默认（景德镇碗壁实测 2.00±0.05 mm，醴陵本料待自测*）；<b>4.5</b> = 加厚对照档（非文献默认）；瓷管壁 4–6 mm 另算；编磬是石磬 16–39 mm，不适用。</div>
           <div class="hint" id="gHWarn" style="display:none;color:#a2552f;font-weight:600"></div></div>
         <div class="field"><label>整体尺寸倍率 <b><span id="gMShow">1.00</span>×</b></label>
@@ -848,15 +852,38 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
     </table>
   </div>
 
+  <div class="card" style="margin-top:16px;border-left:3px solid #8a5a1a">
+    <h3>数据体检（2026-12-23）：除壁厚外，其它数据也按可信度分级</h3>
+    <p class="lead">壁厚那件事把我也吓到了，所以把工作台里所有会“说数”的地方过了一遍。每个参数只允许三种身份：<span class="tag g">A 实测/文献</span> <span class="tag b">B 手册/典型范围</span> <span class="tag w">C 估算*待实测</span>；带 <b>*</b> 的都不能直接当论文/申报数据。</p>
+    <table>
+      <thead><tr><th>数据</th><th>等级</th><th>实际情况 / 怎么来的</th></tr></thead>
+      <tbody>
+        <tr><td><b>醴陵 / 景德镇 / 龙泉 / 德化 / 汝 / 青白瓷</b> E、ρ、ν</td><td><span class="tag w">C</span></td><td>全是 <b>估算待实测</b>*：只是按原料与烧成温度推的合理量级（如醴陵 E=70、ρ=2400、ν=0.20），没有醴陵本料的公开实测。不能把 70 GPa 当“醴陵瓷实测值”写进论文。</td></tr>
+        <tr><td><b>建水紫陶</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>张隆鑫等 2025《陶瓷学报》46(2):403–410：建水红泥 ρ=2550、E=85 GPa、ν=0.184；方板 3.5/5.5 mm 实测 2093–3951 Hz、音长 0.29–0.46 s。<b>已改正：</b>原先工作台把 Bridges 2023 的“B-Mix 白炻器”数值贴成了“建水紫陶”，两者 E 差 4–7 倍，现已拆成两个独立材料，名字写明不是同一种泥。</td></tr>
+        <tr><td><b>B-Mix 白炻器</b>（素烧 / cone-6）E、ρ</td><td><span class="tag g">A</span></td><td>Bridges 2023《Ceramic Bells》实测：素烧 E=11.3 GPa、ρ=2005；cone-6 E=22.2、ρ=2180；ν 是估计*。原文明确是白色炻器 B-Mix，不是建水紫陶。</td></tr>
+        <tr><td><b>高铝瓷</b></td><td><span class="tag g">A</span><span class="tag w">C</span></td><td>E=115 GPa、ν=0.20 来自 AIP Conf. Proc. 2429, 020039；ρ=2600 是估计*。</td></tr>
+        <tr><td><b>玻璃</b> E、ρ、ν</td><td><span class="tag g">A</span></td><td>屏东科大 Harmonic Glass Plate 实测：E=67 GPa、ρ=2420.9、ν=0.23。</td></tr>
+        <tr><td><b>黄铜 / 紫铜 / 青铜 / 铝合金 / 钢</b> 等</td><td><span class="tag b">B</span></td><td>东南大学《常用材料性质参数》等手册范围取中值（例：黄铜 E 96–110、ρ 8400–8600、ν 0.34）；是手册典型值，不是本批管材实测，实际牌号/退火状态会有偏差。</td></tr>
+        <tr><td><b>木 / 竹 / 石 / 其它</b></td><td><span class="tag b">B</span><span class="tag w">C</span></td><td>多为文献范围或常用值，带 * 的是估计；使用前按同批料实测替换。</td></tr>
+        <tr><td><b>t60 / decay、amps、timbre（听感）</b></td><td><span class="tag w">C</span></td><td>全是从文献损耗因子换算的<b>听感估计</b>*，不是本批实测。紫陶论文实测音长只有 0.29–0.46 s（2093–3951 Hz），已把“偏乐观”写在备注里；金属 8–12 s、瓷/玻璃 4–5 s 同样别当实测。</td></tr>
+        <tr><td><b>各材质默认厚度</b></td><td><span class="tag w">C</span></td><td>除醴陵 2.2 mm（薄胎量级）、建水紫陶 5.5 mm（论文试样档）外，其余默认厚度都是<b>演示初值</b>，未逐项考据；换材质会重置成该材质默认，别把它当定值。</td></tr>
+        <tr><td><b>尺寸、频率、侧鼓音 ε</b></td><td><span class="tag w">C</span></td><td>薄板 Kirchhoff 理论估算，未计烧成收缩、开孔、挂绳节点、釉层、厚壁效应；建水紫陶论文验证的线性段只到 <b>h/l ≤ 10%</b>。所有尺寸下料前必须打样敲击、用反推器算 E 再重算。</td></tr>
+        <tr><td><b>编磬 / 瓷管</b></td><td><span class="tag g">A</span></td><td>编磬厚度 16–55 mm 是考古实测（石质，厘米级）；瓷管壁厚 4–6 mm 是于芳 2015 原文；都不能套进圆瓷片的 2.2 mm 公式。</td></tr>
+      </tbody>
+    </table>
+    <p class="lead-sm" style="margin:8px 0 0"><b>界面防呆：</b>顶部常驻黄色“数据口径”条；材料库每行加「含估计* / 文献手册」标签、点开备注写明估计项与“默认厚度只是初值”；生成器 h ≥ 4.0 亮橙警示；单件编辑器写当前材质厚度依据；旧版 v2 存档打开时自动从 4.5 体系迁移到 2.2。<b>还没做的事：</b>醴陵本料 E/ρ/ν、各材质默认厚度、t60 这些只能靠你/工坊实测补——工作台不编数，也不许它再装成实测。</p>
+  </div>
+
   <div class="card" style="margin-top:16px;border-left:3px solid #b8860b">
     <h3>壁厚复查（2026-12-23）：4.5 mm 的依据 & 为什么改成 2.2 mm</h3>
     <p class="lead">原先醴陵瓷片默认 <b>h 4.5 mm</b> 没在页面上写出处——它是按于芳 2015 里“瓷拍筒”瓷管壁厚 4–6 mm 的中值拍的，但那是<b>圆管</b>不是圆瓷片。本轮在云电脑浏览器里把八个站又过了一遍，把出处摊开，并把圆瓷片默认改成 <b>2.2 mm</b>。</p>
     <ol class="tight">
       <li><b>于芳. 新型瓷乐器——“瓷马林巴”“瓷拍筒”的设计研究[J]. 中国陶瓷, 2015, 51(9): 49–52.</b>（万方全文）：瓷拍筒 25 根瓷管柱，长 37–86.5 cm、直径 5.8–9.2 cm、<b>壁厚 4–6 mm</b>；瓷马林巴 54 根瓷音条，长 12–45 cm、宽 3.8–5 cm、<b>厚 20 mm</b>；烧成 1200–1350 ℃。→ 4.5 mm 落在瓷管 4–6 mm 区间中点，只能算“瓷管”依据。</li>
-      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025(2).</b>（SciOpen 全文）：方板试件与仿真用 <b>3.5 mm / 5.5 mm</b> 两档，边长 100–200 mm；E=85 GPa、ρ=2550 kg/m³、ν=0.184；12 片带调音孔乐板实测 2093–3951 Hz、f∝h（线性）、f∝1/l²。</li>
+      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025(2).</b>（SciOpen 全文）：方板试件与仿真用 <b>3.5 mm / 5.5 mm</b> 两档，边长 100–200 mm；E=85 GPa、ρ=2550 kg/m³、ν=0.184；12 片带调音孔乐板实测 2093–3951 Hz、f∝h（线性）、f∝1/l²；论文的线性公式适用边界是 <b>h/l ≤ 10%</b>，超出只能外推。</li>
       <li><b>刘辉文, 赵雪政, 董新忠. 瓷乐器声学特性的实验分析与研究[J]. 中国陶瓷, 2010, 46(8): 54–56, 73.</b>（知网/维普）：51 音瓷瓯，正文只写“各瓷盘底盘及壁的厚度相当、底盘比壁厚一些”，<b>公开文本没有给毫米数</b>。</li>
       <li><b>Jingdezhen bowl 声学实测</b>（ISJOS v14 p5）：景德镇瓷碗中段壁厚 <b>2.00±0.05 mm</b>——日用薄胎瓷的壁厚量级就在 2 mm 左右，与 2.2 mm 同档。</li>
-      <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。</li>
+      <li><b>古陶瓷残片实测厚度</b>（<a href="https://www.shturl.cc/cfdf6448b78ffb74ecbb39d9804d17ff" target="_blank">Accurate acoustic classification of visually similar monochrome porcelain fragments</a> 表 1）：越窑 4.11–10.01 mm、耀州窑 3.14–6.01 mm、湖田窑 2.14–3.31 mm、建窑 4.01–6.01 mm——日用瓷片整体 2–10 mm、薄胎/湖田段 2–3 mm，醴陵薄胎片 2.2 mm 落在这个薄段；同文 RF 也说明厚度/吸水率/窑口不同频响就不同，一个数套不了所有窑。</li>
+      <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。⚠ Bridges 用的是 <b>B-Mix 白炻器</b>，不是建水紫陶，已在材料库里拆开改名。</li>
     </ol>
     <p class="lead-sm" style="margin:8px 0 6px"><b>顺带对比编磬（石磬，不是瓷）：</b>考古实测厚度普遍在 <b>1.6–3.9 cm</b>（双墩编磬 12 件 2.2–3.0 cm；平顶山战国石编磬 13 件 1.6–3.5 cm；三星堆 K8 石磬 3.3–3.6 cm；江陵彩绘石编磬 4.6–5.5 cm）。石磬是 <b>厘米级</b>，比瓷片厚一个数量级，<b>4.5 mm 对编磬来说太薄</b>，不能把两者套在一起。</p>
     <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm，厚的更沉、同音更小）；做<b>瓷管</b>时壁厚才按 4–6 mm；黄铜管 2 mm 是金属管，别混。八站里没有“醴陵瓷片 2.2 mm”或“4.5 mm”的论文原文，<b>4.5 从来不是文献数</b>。受限：万方今天一直弹滑块没进去（靠快照取到于芳全文）、WOS 登录掉了（Free View）、ScienceDirect 仍被人机验证挡。</p>
@@ -866,7 +893,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <tbody>
         <tr><td><b>醴陵薄胎瓷片（默认）</b></td><td class="num"><b>2.2 mm</b></td><td>薄胎瓷量级</td><td>景德镇瓷碗壁实测 2.00±0.05 mm（ISJOS v14）；醴陵本料待自测*</td></tr>
         <tr><td>醴陵瓷片 · 加厚对照档</td><td class="num">4.5 mm</td><td>工作台对照档，非文献值</td><td>原为瓷管 4–6 mm 中值误套圆片；现只作一键对照，界面会弹警示</td></tr>
-        <tr><td>建水紫陶板（论文试样）</td><td class="num">3.5 / 5.5 mm</td><td>论文实测档</td><td>陶瓷学报 2025，方板 100–200 mm，12 片实测</td></tr>
+        <tr><td>古瓷片（越/耀/湖田/建窑）</td><td class="num">2.1–10.0 mm</td><td>出土瓷片实测</td><td>越窑 4.1–10.0；耀州 3.1–6.0；湖田 2.1–3.3；建窑 4.0–6.0 mm</td></tr>
+        <tr><td>建水紫陶板（论文试样）</td><td class="num">3.5 / 5.5 mm</td><td>论文实测档</td><td>陶瓷学报 2025，方板 100–200 mm，12 片实测；材料 E=85/ρ=2550/ν=0.184</td></tr>
         <tr><td>瓷拍筒 · 瓷管壁</td><td class="num">4–6 mm</td><td>论文原文（管，不是片）</td><td>于芳 2015，中国陶瓷 51(9):49–52</td></tr>
         <tr><td>瓷马林巴音条</td><td class="num">20 mm</td><td>论文原文（条，不是片）</td><td>于芳 2015</td></tr>
         <tr><td>黄铜管 / 金属管（工作台）</td><td class="num">2 mm</td><td>工作台默认（金属管）</td><td>金属风铃管常用 1–2 mm；与瓷管不是一回事</td></tr>
@@ -979,7 +1007,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
 反推：E = 12ρ(1−ν²)·(2π f a²/(λ² h))²（圆板）
 
 【材料默认（GPa，kg/m³）】
-醴陵瓷 E≈70 ρ2400 ν0.20*；景德镇瓷 E≈68 ρ2380 ν0.21*；建水紫陶素烧 11.3/2005；紫陶釉烧 22.2/2180；高铝瓷 115/2600；玻璃 67/2420/0.23；黄铜 100/8500/0.34；紫铜 110/8900/0.34；青铜 110/8800；铝 70/2700；玫瑰木 16/1050；桐木 8/300；毛竹 15/780。（带*为估计）
+醴陵瓷 E≈70 ρ2400 ν0.20*；景德镇瓷 E≈68 ρ2380 ν0.21*；建水紫陶 85/2550/0.184（论文值）；白炻器 B-Mix 素烧 11.3/2005、cone-6 22.2/2180（Bridges，不是紫陶）；高铝瓷 115/2600；玻璃 67/2420/0.23；黄铜 100/8500/0.34；紫铜 110/8900/0.34；青铜 110/8800；铝 70/2700；玫瑰木 16/1050；桐木 8/300；毛竹 15/780。（带*为估计）
 
 【回答要求】
 1) 给音高或尺寸 → 算出基频、音名、音分误差；给材质改换时，同步重算尺寸（保音高）或频率（保尺寸）。
@@ -1084,14 +1112,18 @@ var MATS = [
    amps:[1,0.26,0.09,0.035], decay:4.2, def:{plateH:5}, tim:{b:.72,s:.68,w:.45,m:.50}, col:['#f7f4ef','#e3e0d8','#8a9bb0'],
    desc:'清雅温润，比醴陵略柔、余音略短。',
    src:'景德镇陶瓷大学：瓷石+高岭土二元配方，1280–1330 ℃ 还原，莫来石+玻璃相，气孔极少；E/ρ/ν 为估计*'},
-  {id:'zs_raw', cat:'陶瓷', name:'建水紫陶 · 素烧（≈1065 ℃）', short:'紫陶素', E:11.3, rho:2005, nu:0.25,
+  {id:'bmix_raw', cat:'陶瓷', name:'白炻器 B-Mix · 素烧（≈1065 ℃）', short:'白炻素', E:11.3, rho:2005, nu:0.25,
    amps:[1,0.12,0.03,0.0], decay:0.55, def:{plateH:6}, tim:{b:.25,s:.15,w:.70,m:.05}, col:['#c9826b','#b8705a','#5a2f1f'],
-   desc:'闷、短、土感，像敲一块厚瓦片。',
-   src:'Bridges 2023 实测 E=11.3 GPa、ρ=2005；ν 为估计*；《陶瓷学报》2025 同窑类紫陶板实测音长仅 0.29–0.46 s，本行余音为偏乐观估值*'},
-  {id:'zs_fire', cat:'陶瓷', name:'建水紫陶 · 釉烧 cone-6（≈1220 ℃）', short:'紫陶釉', E:22.2, rho:2180, nu:0.22,
+   desc:'闷、短、土感，像敲一块厚瓦片（素烧胎）。',
+   src:'Bridges 2023《Ceramic Bells》：B-Mix 白炻器实测 E=11.3 GPa、ρ=2005 kg/m³；ν 为估计*；⚠ 这是白炻器，不是建水紫陶（建水红泥 E=85 GPa，别混）'},
+  {id:'bmix_fire', cat:'陶瓷', name:'白炻器 B-Mix · 釉烧 cone-6（≈1220 ℃）', short:'白炻釉', E:22.2, rho:2180, nu:0.22,
    amps:[1,0.20,0.06,0.02], decay:1.6, def:{plateH:6}, tim:{b:.45,s:.40,w:.60,m:.15}, col:['#d99a7c','#c88a6a','#6a3a26'],
-   desc:'亮了一些，但还是陶的厚实感。',
-   src:'Bridges 2023 实测 E=22.2 GPa、ρ=2180；ν 为估计*；《陶瓷学报》2025 同窑类紫陶板实测音长仅 0.29–0.46 s，本行余音为偏乐观估值*'},
+   desc:'亮了一些，但还是炻器的厚实感。',
+   src:'Bridges 2023：B-Mix 白炻器 cone-6 实测 E=22.2 GPa、ρ=2180；ν 为估计*；⚠ 不是建水紫陶'},
+  {id:'jianshui', cat:'陶瓷', name:'建水紫陶（红泥 · 釉烧）', short:'建水紫陶', E:85, rho:2550, nu:0.184,
+   amps:[1,0.22,0.07,0.02], decay:2.0, def:{plateH:5.5}, tim:{b:.72,s:.62,w:.45,m:.35}, col:['#d6a084','#b9775b','#5f3321'],
+   desc:'红泥紫陶，硬、亮、余音中等；论文实测音长只有 0.29–0.46 s，别当长余音。',
+   src:'张隆鑫等 2025《陶瓷学报》46(2):403–410：建水红泥 ρ=2550 kg/m³、E=85 GPa、ν=0.184（论文值）；方板 3.5/5.5 mm、100–200 mm，12 片实测 2093–3951 Hz、音长 0.29–0.46 s、音准误差<3 Hz；t60@440 取 2.0 s 为换算估计*'},
   {id:'alu_cer', cat:'陶瓷', name:'高铝瓷（1250 ℃）', short:'高铝瓷', E:115, rho:2600, nu:0.20,
    amps:[1,0.34,0.15,0.07], decay:5.5, def:{plateH:4}, tim:{b:.95,s:.90,w:.15,m:.75}, col:['#f4f8fa','#d8e4ec','#7c93a6'],
    desc:'最硬最脆：极亮、穿透强、余音很长。',
@@ -2447,7 +2479,8 @@ function setTuneMat(id){
 function syncMatUI(){
   var m=MAT_BY[S.mat];
   var pickName=document.getElementById('matPickName'); if(pickName) pickName.textContent=m.name;
-  document.getElementById('matNote').textContent=m.src;
+  var mstar=m.src.indexOf('*')>=0;
+  document.getElementById('matNote').innerHTML=(mstar?'<span class="tag w" style="margin-right:4px">含估计*</span>':'<span class="tag g" style="margin-right:4px">文献/手册</span>')+m.src+' ｜ <b>默认厚度/参数只是初值，不是本批实测；做样前先实测自家泥料。</b>';
   var box=document.getElementById('matEdit');
   box.innerHTML='<div class="two-col" style="gap:10px">'
     + '<div class="field"><label>E（GPa）</label><input type="number" id="inE" step="0.1" value="'+S.E.toFixed(2)+'"></div>'
@@ -2668,7 +2701,9 @@ function renderMatTable(cat){
   var list=MATS.filter(function(m){ return cat==='all'||m.cat===cat; });
   list.forEach(function(m){
     var tr=document.createElement('tr');
-    tr.innerHTML='<td><b>'+m.name+'</b></td><td>'+m.cat+'</td><td class="num">'+m.E+'</td><td class="num">'+m.rho+'</td><td class="num">'+m.nu.toFixed(3)+'</td><td class="num">'+m.decay.toFixed(2)+'</td><td>'+m.desc+'</td><td style="font-size:12px;color:var(--ink3)">'+m.src+'</td>';
+    var star=m.src.indexOf('*')>=0;
+    var badge=star?'<span class="tag w" style="margin-right:4px">含估计*</span>':'<span class="tag g" style="margin-right:4px">文献/手册</span>';
+    tr.innerHTML='<td><b>'+m.name+'</b></td><td>'+m.cat+'</td><td class="num">'+m.E+'</td><td class="num">'+m.rho+'</td><td class="num">'+m.nu.toFixed(3)+'</td><td class="num">'+m.decay.toFixed(2)+'</td><td>'+m.desc+'</td><td style="font-size:12px;color:var(--ink3)">'+badge+m.src+'</td>';
     tr.style.cursor='pointer';
     tr.addEventListener('click', function(){ pickMaterial(m); });
     tb.appendChild(tr);
