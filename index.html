@@ -454,8 +454,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
           <button type="button" class="pickbtn" id="gHighBtn"><span id="gHighName">—</span><i>选择 ▾</i></button></div>
         <div class="field"><label>材质方案</label>
           <button type="button" class="pickbtn" id="gPlanBtn"><span id="gPlanName">—</span><i>选择 ▾</i></button></div>
-        <div class="field"><label>瓷片壁厚 h <b><span id="gHShow">4.5</span> mm</b></label>
-          <input type="range" id="gH" min="2" max="10" step="0.5" value="4.5">
+        <div class="field"><label>瓷片壁厚 h <b><span id="gHShow">2.2</span> mm</b></label>
+          <input type="range" id="gH" min="1.5" max="10" step="0.1" value="2.2">
           <div class="hint">薄的片同音要更大，厚的片同音更小（只作用于瓷/玻璃片）。要更低更沉：加厚壁 + 选「铿锵」或「全金属管」。</div></div>
         <div class="field"><label>整体尺寸倍率 <b><span id="gMShow">1.00</span>×</b></label>
           <input type="range" id="gMul" min="0.7" max="1.4" step="0.01" value="1">
@@ -735,7 +735,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
       <div class="tip">没有检索到"醴陵 vs 景德镇同尺寸瓷片声学参数"的直接对照实测（知网「醴陵 陶瓷 乐器」仅 2 条，都是美术教育/设计文化）。所以上表"预计音色"是按原料与烧成文献推的，<b>不能直接当结论写</b>，必须做下面这个对比实验。</div>
       <h4>对比实验（可直接写进申报书）</h4>
       <ol class="tight">
-        <li><b>取样</b>：醴陵、景德镇同规格泥各 6 片，同一尺寸：圆片 a=80 mm、h=5 mm（另各做 3 片 h=6 mm 做厚度对照）。</li>
+        <li><b>取样</b>：醴陵、景德镇同规格泥各 6 片，同一尺寸：圆片 a=80 mm、h=2.2 mm（另各做 3 片 h=3.0 mm 做厚度对照）。</li>
         <li><b>测</b>：① 基频 f（录敲击，取主峰）→ 用反推公式算 E；② 衰减时间 T60；③ 泛音比 (0,1)/(2,0) 与理论 1.55 的偏差；④ 称重算 ρ。</li>
         <li><b>比</b>：两组均值±标准差 + 双样本 t 检验；再画"亮度（高频能量占比）–余音（T60）"散点图，谁亮谁润一目了然。</li>
         <li><b>用</b>：结果直接决定——主音瓷片用醴陵还是景德镇；抒情风格的低音大瓷盘用谁；抗战风格的瓷片打点用谁。</li>
@@ -837,6 +837,19 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);fo
         <tr><td>浏览器通用检索（Bing）</td><td>醴陵瓷 弹性模量 声学 检测 陶瓷 乐器</td><td class="num">144,000</td><td><span class="tag g">可用</span>前 10 条全是醴陵城市、旅游、百科、政府网，没有一条声学实测——"醴陵瓷缺公开声学数据"这个判断站得住</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="card" style="margin-top:16px;border-left:3px solid #b8860b">
+    <h3>壁厚复查（2026-12-23）：4.5 mm 的依据 & 为什么改成 2.2 mm</h3>
+    <p class="lead">原先醴陵瓷片默认 <b>h 4.5 mm</b> 没在页面上写出处——它是按于芳 2015 里“瓷拍筒”瓷管壁厚 4–6 mm 的中值拍的，但那是<b>圆管</b>不是圆瓷片。本轮在云电脑浏览器里把八个站又过了一遍，把出处摊开，并把圆瓷片默认改成 <b>2.2 mm</b>。</p>
+    <ol class="tight">
+      <li><b>于芳. 新型瓷乐器——“瓷马林巴”“瓷拍筒”的设计研究[J]. 中国陶瓷, 2015, 51(9): 49–52.</b>（万方全文）：瓷拍筒 25 根瓷管柱，长 37–86.5 cm、直径 5.8–9.2 cm、<b>壁厚 4–6 mm</b>；瓷马林巴 54 根瓷音条，长 12–45 cm、宽 3.8–5 cm、<b>厚 20 mm</b>；烧成 1200–1350 ℃。→ 4.5 mm 落在瓷管 4–6 mm 区间中点，只能算“瓷管”依据。</li>
+      <li><b>张隆鑫, 张文斌, 徐晗, 马亚星. 基于有限元的建水紫陶振动特性应用研究[J]. 陶瓷学报, 2025(2).</b>（SciOpen 全文）：方板试件与仿真用 <b>3.5 mm / 5.5 mm</b> 两档，边长 100–200 mm；E=85 GPa、ρ=2550 kg/m³、ν=0.184；12 片带调音孔乐板实测 2093–3951 Hz、f∝h（线性）、f∝1/l²。</li>
+      <li><b>刘辉文, 赵雪政, 董新忠. 瓷乐器声学特性的实验分析与研究[J]. 中国陶瓷, 2010, 46(8): 54–56, 73.</b>（知网/维普）：51 音瓷瓯，正文只写“各瓷盘底盘及壁的厚度相当、底盘比壁厚一些”，<b>公开文本没有给毫米数</b>。</li>
+      <li><b>Jingdezhen bowl 声学实测</b>（ISJOS v14 p5）：景德镇瓷碗中段壁厚 <b>2.00±0.05 mm</b>——日用薄胎瓷的壁厚量级就在 2 mm 左右，与 2.2 mm 同档。</li>
+      <li><b>Bridges 2023 陶瓷钟/锣</b>：板件厚 7 mm 量级；新华网景德镇薄胎“蛋壳瓷”&lt;1 mm；景德镇瓷笛行业报告壁厚 1.2–1.6 mm（内径 1.8–2.2 cm）。</li>
+    </ol>
+    <p class="lead-sm" style="margin:8px 0 0"><b>结论：</b>圆瓷片取 <b>2.2 mm</b>（薄胎量级；界面滑块可调 1.5–12 mm，厚的更沉、同音更小）；做<b>瓷管</b>时壁厚才按 4–6 mm；黄铜管 2 mm 是金属管，别混。八站里没有“醴陵瓷片 2.2 mm”或“4.5 mm”的论文原文，<b>4.5 从来不是文献数</b>。受限：万方今天一直弹滑块没进去（靠快照取到于芳全文）、WOS 登录掉了（Free View）、ScienceDirect 仍被人机验证挡。</p>
   </div>
 
   <div class="card" style="margin-top:16px;border-left:3px solid #a2552f">
@@ -1040,9 +1053,9 @@ var PARTIALS = {plate:[1,1.551,2.304,4.023,6.15], tube:[1,2.756,5.404,8.933,13.3
 var KIND_CN = {plate:'片', tube:'管', bar:'条'};
 var MATS = [
   {id:'liling', cat:'陶瓷', name:'醴陵釉下五彩瓷（薄胎硬质瓷）', short:'醴陵瓷', E:70, rho:2400, nu:0.20,
-   amps:[1,0.30,0.12,0.05], decay:4.8, def:{plateH:4.5}, tim:{b:.85,s:.80,w:.30,m:.60}, col:['#f2f7fb','#cfe0ee','#3f74a3'],
+   amps:[1,0.30,0.12,0.05], decay:4.8, def:{plateH:2.2}, tim:{b:.85,s:.80,w:.30,m:.60}, col:['#f2f7fb','#cfe0ee','#3f74a3'],
    desc:'亮、脆、余音长，带一点金属感——"声如磬"的主力。',
-   src:'醴陵瓷器地标：SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原；E/ρ/ν 为待实测估计*'},
+   src:'醴陵瓷器地标：SiO₂ 64–72%、Al₂O₃ 19–26%、1370±50 ℃ 还原；E/ρ/ν 为待实测估计*；板厚默认 2.2 mm（薄胎瓷壁厚量级：景德镇碗壁实测 2.00±0.05 mm、建水紫陶板 3.5/5.5 mm；醴陵瓷片 2.2 mm 待自测*）'},
   {id:'jdz', cat:'陶瓷', name:'景德镇绢云母质瓷', short:'景瓷', E:68, rho:2380, nu:0.21,
    amps:[1,0.26,0.09,0.035], decay:4.2, def:{plateH:5}, tim:{b:.72,s:.68,w:.45,m:.50}, col:['#f7f4ef','#e3e0d8','#8a9bb0'],
    desc:'清雅温润，比醴陵略柔、余音略短。',
@@ -1491,8 +1504,8 @@ var STYLES = {
     desc:'《歌唱祖国》（王莘 词曲）开头"五星红旗迎风飘扬，胜利歌声多么响亮；歌唱我们亲爱的祖国，从今走向繁荣富强"，按常见简谱整理、节奏取整。',
     build:function(){ return [
       {mat:'brass',kind:'tube',midi:55},{mat:'brass',kind:'tube',midi:60},{mat:'brass',kind:'tube',midi:62},
-      {mat:'liling',kind:'plate',midi:64,h:4.5},{mat:'liling',kind:'plate',midi:65,h:4.5},{mat:'liling',kind:'plate',midi:67,h:4.5},
-      {mat:'liling',kind:'plate',midi:69,h:4.5},{mat:'liling',kind:'plate',midi:72,h:4} ]; },
+      {mat:'liling',kind:'plate',midi:64,h:2.2},{mat:'liling',kind:'plate',midi:65,h:2.2},{mat:'liling',kind:'plate',midi:67,h:2.2},
+      {mat:'liling',kind:'plate',midi:69,h:2.2},{mat:'liling',kind:'plate',midi:72,h:2} ]; },
     sched: schedFromStr('55:0.5:0.7 55:0.5:0.7 60:0.5 67:0.5 64:0.5 60:0.5 67:0.75 69:0.5 67:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.5 69:0.5 67:1.5 72:0.5 67:0.25 67:0.25 72:0.5 72:0.5 69:0.5 69:0.25 67:0.25 65:0.75 69:0.5 62:0.25 62:0.25 67:0.5 67:0.25 69:0.25 67:0.5 65:0.5 64:0.5 62:0.5 60:2')
   },
   liqing:{ key:'liqing', name:'抒情 · 月下流水 ·《茉莉花》', tag:'慢板 / 瓷 + 玻璃 + 竹', bpm:72, mode:'五声羽调（C 宫）',
@@ -1500,8 +1513,8 @@ var STYLES = {
     order:'由低到高，材质相间：大瓷片托底、玻璃片点高音、竹管插在中间。',
     desc:'江苏民歌《茉莉花》"好一朵美丽的茉莉花……满园花草香也香不过它"，按常见简谱整理；纯五声（1 2 3 5 6），节奏取整。',
     build:function(){ return [
-      {mat:'liling',kind:'plate',midi:60,h:3},{mat:'glass',kind:'plate',midi:62,h:4},{mat:'jdz',kind:'plate',midi:64,h:4.5},
-      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:4},{mat:'glass',kind:'plate',midi:72,h:4} ]; },
+      {mat:'liling',kind:'plate',midi:60,h:1.6},{mat:'glass',kind:'plate',midi:62,h:4},{mat:'jdz',kind:'plate',midi:64,h:4.5},
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:2},{mat:'glass',kind:'plate',midi:72,h:4} ]; },
     sched: schedFromStr('64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:1.5 67:0.5 67:0.5 67:0.5 64:0.5 67:0.5 67:0.5 67:0.5 67:0.5 67:1.5 64:0.5 62:0.5 64:0.5 67:0.5 64:0.5 62:0.5 60:0.5 60:0.5 62:0.5 60:2 64:0.5 64:0.5 67:0.5 69:0.5 72:0.5 72:0.5 69:0.5 67:0.5 67:0.5 69:0.5 67:2')
   },
   zen:{ key:'zen', name:'禅意 · 瓷磬青岚 ·《送别》', tag:'散板 / 瓷为主 + 竹', bpm:66, mode:'七声（含变宫、清角）· C 宫',
@@ -1509,9 +1522,9 @@ var STYLES = {
     order:'由低到高：最低的大瓷片托底，竹管在 G4 做"气口"，玻璃片放在最高处。',
     desc:'李叔同《送别》"长亭外，古道边，芳草碧连天……"，按常见简谱整理，节奏取整。',
     build:function(){ return [
-      {mat:'liling',kind:'plate',midi:60,h:4},{mat:'liling',kind:'plate',midi:62,h:4.5},{mat:'liling',kind:'plate',midi:64,h:4.5},
-      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:4},{mat:'liling',kind:'plate',midi:71,h:3.5},
-      {mat:'jdz',kind:'plate',midi:72,h:5},{mat:'glass',kind:'plate',midi:74,h:4},{mat:'liling',kind:'plate',midi:76,h:4},
+      {mat:'liling',kind:'plate',midi:60,h:2},{mat:'liling',kind:'plate',midi:62,h:2.2},{mat:'liling',kind:'plate',midi:64,h:2.2},
+      {mat:'bamboo',kind:'tube',midi:67},{mat:'liling',kind:'plate',midi:69,h:2},{mat:'liling',kind:'plate',midi:71,h:1.8},
+      {mat:'jdz',kind:'plate',midi:72,h:5},{mat:'glass',kind:'plate',midi:74,h:4},{mat:'liling',kind:'plate',midi:76,h:2},
       {mat:'glass',kind:'plate',midi:77,h:3.5} ]; },
     sched: schedFromStr('67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 72:0.5 74:0.5 76:0.5 74:0.5 72:0.5 74:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5 69:0.5 72:0.5 72:1.5 71:0.5 69:0.5 71:0.5 72:1.5 69:0.5 71:0.5 72:0.5 69:0.5 69:0.5 67:0.5 64:0.5 60:0.5 62:2 67:0.5 64:0.25 67:0.25 72:1.5 69:0.5 72:0.5 67:1.5 67:0.5 74:0.5 76:0.5 77:0.5 71:0.5 72:1.5')
   },
@@ -1521,7 +1534,7 @@ var STYLES = {
     desc:'《孤勇者》（唐恬词、钱雷曲、陈奕迅唱）副歌整段，按常见简谱整理、八分音符为一拍、末音拖长；原曲 1=B，这里移到 1=C 方便风铃演奏（A4–A5）。',
     build:function(){ return [
       {mat:'brass',kind:'tube',midi:69},{mat:'brass',kind:'tube',midi:71},{mat:'brass',kind:'tube',midi:72},
-      {mat:'liling',kind:'plate',midi:74,h:4.5},{mat:'liling',kind:'plate',midi:76,h:4.5},{mat:'liling',kind:'plate',midi:79,h:4.5},
+      {mat:'liling',kind:'plate',midi:74,h:2.2},{mat:'liling',kind:'plate',midi:76,h:2.2},{mat:'liling',kind:'plate',midi:79,h:2.2},
       {mat:'glass',kind:'plate',midi:81,h:4} ]; },
     sched: schedFromStr('69:0.5:0.75 71:0.5:0.75 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 69:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 71:0.5 72:0.5 74:0.5 71:0.5 72:0.5 72:0.5 72:0.5 74:0.5 76:0.5 74:0.5 76:0.5 74:0.5 76:0.5 76:0.5 74:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:1 76:0.5 79:0.5 76:0.5 79:0.5 76:0.5 79:0.5 81:0.5 76:0.5 79:0.5 79:0.5 79:1 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:2.5 79:0.5 79:0.5 76:0.5 74:0.5 74:0.5 72:0.5 76:0.5 74:0.5 74:0.5 72:0.5 72:0.5 69:3')
   },
@@ -2011,54 +2024,54 @@ function mixCycRule(list, hFor){
 var MIXDIRS = {
   war: [
     {v:'A', label:'铜管领奏（模板原配）',
-     desc:'低音 3 根黄铜管定调 → 中高音 5 片醴陵薄胎瓷片（h 4–4.5）。亮、硬、铿锵，铜管是骨架。',
-     rule:function(u,r,n){ return r<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r>=n-1?4:4.5)}; }},
+     desc:'低音 3 根黄铜管定调 → 中高音 5 片醴陵薄胎瓷片（h 2.0–2.2）。亮、硬、铿锵，铜管是骨架。',
+     rule:function(u,r,n){ return r<3 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r>=n-1?2:2.2)}; }},
     {v:'B', label:'一铜定音 · 其余全瓷',
-     desc:'只留最低一根黄铜管压阵，其余全换醴陵瓷片，低音两片加厚到 h 5.5 补浑厚。省铜管、整体更“瓷”。',
-     rule:function(u,r,n){ return r===0 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r<3?5.5:4.5)}; }},
+     desc:'只留最低一根黄铜管压阵，其余全换醴陵瓷片，低音两片加厚到 h 2.8 补浑厚。省铜管、整体更“瓷”。',
+     rule:function(u,r,n){ return r===0 ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:(r<3?2.8:2.2)}; }},
     {v:'C', label:'全瓷铿锵',
-     desc:'整组不掺金属：低音用厚胎（h 6）大瓷片扛低频，高音薄胎（h 4）。全套陶瓷、成本最低，但没有铜管那股金属亮感。',
-     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<Math.max(1,Math.round(n/3))?6:4)}; }}
+     desc:'整组不掺金属：低音用厚胎（h 3.0）大瓷片扛低频，高音薄胎（h 2.0）。全套陶瓷、成本最低，但没有铜管那股金属亮感。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<Math.max(1,Math.round(n/3))?3:2)}; }}
   ],
   liqing: [
     {v:'A', label:'瓷·玻璃·竹 相间',
      desc:'由低到高循环：醴陵瓷片 → 玻璃片 → 景德镇瓷片 → 竹管。瓷托底、玻璃点高音、竹在中间透气。',
-     rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id,r){ return id==='jdz'?4.5:(r===0?3:4); })},
+     rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id,r){ return id==='jdz'?4.5:(r===0?1.6:2); })},
     {v:'B', label:'瓷为主 · 玻璃点睛',
-     desc:'中低音全用醴陵瓷片（h 4），只最高两件换玻璃片提亮。温润里带一点亮，不放竹。',
-     rule:function(u,r,n){ return r>=n-2 ? {mat:'glass',kind:'plate',h:4} : {mat:'liling',kind:'plate',h:4}; }},
+     desc:'中低音全用醴陵瓷片（h 2.0），只最高两件换玻璃片提亮。温润里带一点亮，不放竹。',
+     rule:function(u,r,n){ return r>=n-2 ? {mat:'glass',kind:'plate',h:4} : {mat:'liling',kind:'plate',h:2}; }},
     {v:'C', label:'竹韵流水 · 瓷底竹中',
      desc:'最低两件醴陵瓷片托底，中间两件竹管，高音两件玻璃片。更空、更慢。',
-     rule:function(u,r,n){ if(r<2) return {mat:'liling',kind:'plate',h:3.5}; if(r<4) return {mat:'bamboo',kind:'tube'}; return {mat:'glass',kind:'plate',h:4}; }}
+     rule:function(u,r,n){ if(r<2) return {mat:'liling',kind:'plate',h:1.8}; if(r<4) return {mat:'bamboo',kind:'tube'}; return {mat:'glass',kind:'plate',h:4}; }}
   ],
   zen: [
     {v:'A', label:'瓷片为主 · 竹作气口',
      desc:'醴陵瓷片打底；约三分之一处放一根竹管作气口，约三分之二处放一件景德镇瓷片，最高两件换玻璃片。',
-     rule:function(u,r,n){ if(r===3) return {mat:'bamboo',kind:'tube'}; if(r===6) return {mat:'jdz',kind:'plate',h:5}; if(r===7) return {mat:'glass',kind:'plate',h:4}; if(r===9) return {mat:'glass',kind:'plate',h:3.5}; return {mat:'liling',kind:'plate',h:(r===1||r===2?4.5:(r===5?3.5:4))}; }},
+     rule:function(u,r,n){ if(r===3) return {mat:'bamboo',kind:'tube'}; if(r===6) return {mat:'jdz',kind:'plate',h:5}; if(r===7) return {mat:'glass',kind:'plate',h:4}; if(r===9) return {mat:'glass',kind:'plate',h:3.5}; return {mat:'liling',kind:'plate',h:(r===1||r===2?2.2:(r===5?1.8:2))}; }},
     {v:'B', label:'全瓷片（不掺玻璃竹）',
-     desc:'全部醴陵瓷片：低音厚胎 h 5、高音薄胎 h 3.5。最沉、余音长、音色最统一。',
-     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<n/3?5:3.5)}; }},
+     desc:'全部醴陵瓷片：低音厚胎 h 2.5、高音薄胎 h 1.8。最沉、余音长、音色最统一。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<n/3?2.5:1.8)}; }},
     {v:'C', label:'竹瓷二重 · 瓷底竹间',
      desc:'由低到高瓷片 ↔ 竹管隔一件一换，不放玻璃。更空、更“木”。',
-     rule:mixCycRule(['liling','bamboo'], function(){ return 4; })}
+     rule:mixCycRule(['liling','bamboo'], function(){ return 2; })}
   ],
   free: [
     {v:'A', label:'铜管起句 · 瓷片接副歌（模板原配）',
      desc:'低音 3 根黄铜管起句，中音 3 片醴陵瓷片接副歌，最高 1 片玻璃。',
-     rule:function(u,r,n){ if(r<3) return {mat:'brass',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:4.5}; }},
+     rule:function(u,r,n){ if(r<3) return {mat:'brass',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:2.2}; }},
     {v:'B', label:'全瓷自奏',
-     desc:'整组醴陵瓷片：低音两件厚胎 h 5.5，其余 h 4.5。统一、便宜。',
-     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<2?5.5:4.5)}; }},
+     desc:'整组醴陵瓷片：低音两件厚胎 h 2.8，其余 h 2.2。统一、便宜。',
+     rule:function(u,r,n){ return {mat:'liling',kind:'plate',h:(r<2?2.8:2.2)}; }},
     {v:'C', label:'瓷 + 不锈钢管',
      desc:'低音两件不锈钢管（亮、硬、传得远）起句，其余醴陵瓷片，最高一件玻璃。',
-     rule:function(u,r,n){ if(r<2) return {mat:'steel',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:4.5}; }}
+     rule:function(u,r,n){ if(r<2) return {mat:'steel',kind:'tube'}; if(r>=n-1) return {mat:'glass',kind:'plate',h:4}; return {mat:'liling',kind:'plate',h:2.2}; }}
   ],
   custom: [
-    {v:'C1', label:'全醴陵瓷片', desc:'整组醴陵釉下五彩瓷薄胎片（h 4.5）。最统一、成本最好算。', rule:mixCycRule(['liling'], function(){ return 4.5; })},
-    {v:'C2', label:'醴陵瓷 + 景德镇瓷 交替', desc:'两窑瓷片由低到高交替，声音接近、釉色有层次。', rule:mixCycRule(['liling','jdz'], function(){ return 4.5; })},
-    {v:'C3', label:'醴陵瓷 + 玻璃 交替', desc:'瓷片托底、玻璃片点高音；玻璃更亮、余音更短。', rule:mixCycRule(['liling','glass'], function(){ return 4; })},
-    {v:'C4', label:'瓷 + 玻璃 + 景德镇 + 竹', desc:'四样循环：瓷 → 玻璃 → 景瓷 → 竹管，层次最多。', rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id){ return id==='jdz'?4.5:4; })},
-    {v:'C5', label:'低音铜管 + 高音瓷片', desc:'较低的一半用黄铜管起句，较高的一半用醴陵瓷片。', rule:function(u,r,n){ return r<Math.ceil(n/2) ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:4.5}; }},
+    {v:'C1', label:'全醴陵瓷片', desc:'整组醴陵釉下五彩瓷薄胎片（h 2.2）。最统一、成本最好算。', rule:mixCycRule(['liling'], function(){ return 2.2; })},
+    {v:'C2', label:'醴陵瓷 + 景德镇瓷 交替', desc:'两窑瓷片由低到高交替，声音接近、釉色有层次。', rule:mixCycRule(['liling','jdz'], function(){ return 2.2; })},
+    {v:'C3', label:'醴陵瓷 + 玻璃 交替', desc:'瓷片托底、玻璃片点高音；玻璃更亮、余音更短。', rule:mixCycRule(['liling','glass'], function(id){ return id==='liling'?2.2:4; })},
+    {v:'C4', label:'瓷 + 玻璃 + 景德镇 + 竹', desc:'四样循环：瓷 → 玻璃 → 景瓷 → 竹管，层次最多。', rule:mixCycRule(['liling','glass','jdz','bamboo'], function(id){ return id==='jdz'?4.5:(id==='glass'?4:2.2); })},
+    {v:'C5', label:'低音铜管 + 高音瓷片', desc:'较低的一半用黄铜管起句，较高的一半用醴陵瓷片。', rule:function(u,r,n){ return r<Math.ceil(n/2) ? {mat:'brass',kind:'tube'} : {mat:'liling',kind:'plate',h:2.2}; }},
     {v:'C6', label:'全金属管（黄铜 / 不锈钢交替）', desc:'整组金属管：黄铜温、不锈钢亮。', rule:mixCycRule(['brass','steel'])},
     {v:'C7', label:'全木条（玫瑰木 / 枫木 / 云杉）', desc:'整组木条：声音短、干、暖，像木琴。', rule:mixCycRule(['rosewood','maple','spruce'])}
   ]
@@ -3091,7 +3104,7 @@ function bindEvents(){
   });
 }
 function addUnit(kind){
-  var u = kind==='plate' ? makeUnit('liling','plate',lastMidi(69),4.5)
+  var u = kind==='plate' ? makeUnit('liling','plate',lastMidi(69),2.2)
         : kind==='tube' ? makeUnit('brass','tube',lastMidi(60))
         : makeUnit('rosewood','bar',lastMidi(67));
   DESIGN.units.push(u); placedNew(u);
